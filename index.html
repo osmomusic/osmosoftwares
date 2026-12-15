@@ -925,8 +925,9 @@ ${(docBody||[]).map((para)=>`<p style="margin:0 0 14px;font-size:16px;line-heigh
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let firstRender = true;
 function enhance() {
-  if (RM || comp.state.noanim) { document.documentElement.classList.remove("js-anim"); return; }
-  document.documentElement.classList.add("js-anim");
+  const off = RM || comp.state.noanim;
+  document.documentElement.classList.toggle("js-anim", !off);
+  if (off || !firstRender) return;
   const sel = "main h2, main .lead, .card, .pill, .hero h1, .hero .btn, .hv";
   const els = [...document.querySelectorAll(sel)].filter(e => !e.closest(".track"));
   const io = new IntersectionObserver((ents) => ents.forEach(en => {
@@ -976,15 +977,47 @@ addEventListener("scroll", () => {
   document.documentElement.classList.toggle("scrolled", scrollY > 20);
   const hero = document.getElementById("top"); if (hero && !RM) hero.style.setProperty("--py", Math.min(scrollY, 900) * .25 + "px");
 }, { passive: true });
-let lastCat = null;
+let mounted = false;
+const RUNTIME = ["rv", "in"];
+const cls = (n) => n.getAttribute("class") || "";
+const keyOf = (n) => n.id || (/(^|\s)(panel|lmenu)(\s|$)/.test(cls(n)) ? cls(n).split(/\s+/).filter(c => c && !RUNTIME.includes(c)).join(" ") : "");
+const same = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.nodeName === b.nodeName && keyOf(a) === keyOf(b)));
+function stash(root) { if (root.nodeType !== 1) return; root.__tpl = root.getAttribute("style"); root.querySelectorAll("*").forEach(n => { n.__tpl = n.getAttribute("style"); }); }
+function morph(from, to) {
+  if (from.nodeType !== 1) { if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue; return; }
+  [...from.attributes].forEach(a => { const n = a.name; if (to.hasAttribute(n) || n === "style" || n === "class" || (n.startsWith("data-") && n !== "data-on")) return; from.removeAttribute(n); });
+  [...to.attributes].forEach(a => { const n = a.name, v = a.value;
+    if (n === "style") { if (from.__tpl !== v) from.setAttribute("style", v); return; }
+    if (n === "class") { const extra = RUNTIME.filter(c => from.classList.contains(c)), nv = extra.length ? v + " " + extra.join(" ") : v; if (cls(from) !== nv) from.setAttribute("class", nv); return; }
+    if (from.getAttribute(n) !== v) from.setAttribute(n, v); });
+  if (!to.hasAttribute("style") && from.__tpl != null) from.removeAttribute("style");
+  from.__tpl = to.getAttribute("style");
+  if (!to.hasAttribute("class") && from.hasAttribute("class")) { const extra = RUNTIME.filter(c => from.classList.contains(c)); if (extra.length) from.setAttribute("class", extra.join(" ")); else from.removeAttribute("class"); }
+  if (from.nodeName === "INPUT" && from.type === "checkbox" && to.hasAttribute("data-on")) from.checked = to.hasAttribute("checked");
+  morphKids(from, to);
+}
+function morphKids(from, to) {
+  let f = from.firstChild, t = to.firstChild;
+  while (t) {
+    const tNext = t.nextSibling;
+    if (f && same(f, t)) { morph(f, t); f = f.nextSibling; }
+    else {
+      let m = null;
+      if (f && t.nodeType === 1 && (keyOf(t) || (f.nodeType === 1 && keyOf(f)))) for (let x = f.nextSibling; x; x = x.nextSibling) if (same(x, t)) { m = x; break; }
+      if (m) { while (f !== m) { const n = f.nextSibling; from.removeChild(f); f = n; } morph(f, t); f = f.nextSibling; }
+      else { from.insertBefore(t, f); stash(t); }
+    }
+    t = tNext;
+  }
+  while (f) { const n = f.nextSibling; from.removeChild(f); f = n; }
+}
 function render() {
   REG = [];
   const V = comp.renderVals();
   const y = window.scrollY;
-  let keep = null; try { const tr0 = document.querySelector(".track"), a0 = tr0 && tr0.getAnimations && tr0.getAnimations()[0]; if (a0 && lastCat === comp.state.cat) keep = a0.currentTime; } catch (e) {}
-  lastCat = comp.state.cat;
-  document.getElementById("app").innerHTML = view(V);
-  try { const tr1 = document.querySelector(".track"), a1 = keep != null && tr1 && tr1.getAnimations && tr1.getAnimations()[0]; if (a1) a1.currentTime = keep; } catch (e) {}
+  const app = document.getElementById("app"), html = view(V);
+  if (!mounted) { app.innerHTML = html; stash(app); mounted = true; }
+  else { const tpl = document.createElement("template"); tpl.innerHTML = html; morphKids(app, tpl.content); }
   document.documentElement.lang = V.lang; document.documentElement.dir = V.t.dir; document.documentElement.style.background = V.theme === "dark" ? "#060A14" : "#F6F7FB"; document.querySelector('meta[name=theme-color]') && (document.querySelector('meta[name=theme-color]').content = V.theme === "dark" ? "#060A14" : "#F6F7FB");
   window.scrollTo(0, y);
   enhance();
@@ -1000,7 +1033,7 @@ document.addEventListener("keydown", (e) => {
 });
 function sendFromInput() {
   const el = document.getElementById("chatIn"); if (!el) return;
-  comp.state.chatInput = el.value; const V = comp.renderVals(); V.sendChat();
+  comp.state.chatInput = el.value; const V = comp.renderVals(); V.sendChat(); el.value = "";
   const again = document.getElementById("chatIn"); if (again) again.focus();
 }
 document.addEventListener("click", (e) => { if (e.target.closest("[data-send]")) sendFromInput(); });
