@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osmo Softwares – פיתוח תוכנה, אתרים ופתרונות AI</title>
+<meta name="description" content="Osmo Softwares – סטודיו לפיתוח אתרים, מערכות פרומו לאמנים, פלאגיני אודיו ומערכות חכמות לעסקים, בשילוב טכנולוגיות AI.">
+<meta property="og:title" content="Osmo Softwares">
+<meta property="og:description" content="Software &amp; AI Studio – websites, artist promo systems, audio plugins and smart business systems.">
+<meta property="og:image" content="images/hero.jpg">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&amp;family=Noto+Sans:wght@300;400;600;700;800&amp;family=Noto+Sans+Arabic:wght@300;400;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#080A18}
+a{color:#7DD3FC;text-decoration:none}a:hover{text-decoration:underline}
+.ttl{margin:0;font-size:42px;font-weight:800;line-height:1.1;color:#fff}.ttl::after{content:'.';color:#22D3EE}
+.grad{background:linear-gradient(90deg,#C084FC,#818CF8 45%,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(167,139,250,.28);border-radius:18px}
+.lift{transition:transform .18s,box-shadow .18s,border-color .18s}.lift:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.6)!important;box-shadow:0 18px 40px -16px rgba(124,58,237,.55)}
+.hero{background:linear-gradient(var(--hd),#080A18 0%,rgba(8,10,24,.94) 45%,rgba(8,10,24,.5) 72%,rgba(8,10,24,.2)),url(images/hero.jpg) var(--hp) center/cover no-repeat}
+*:focus-visible{outline:3px solid #22D3EE!important;outline-offset:3px}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:50;padding:12px 18px;background:#fff;color:#111;font-weight:700;border-radius:8px}.skip:focus{top:12px}
+.track{animation:marqR 45s linear infinite}.track.ltr{animation-name:marqL}.marq:hover .track,.marq:focus-within .track,.na .track,.track.still{animation:none!important}
+@keyframes marqR{from{transform:translateX(0)}to{transform:translateX(50%)}}@keyframes marqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hc,.hc *{background:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;-webkit-text-fill-color:#fff}.hc a,.hc a *{color:#FFE14D!important;-webkit-text-fill-color:#FFE14D}
+.ul a{text-decoration:underline!important;text-underline-offset:3px}
+.rf,.rf *{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em}
+.na *{transition:none!important}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<script>
+class DCLogic { constructor(p) { this.props = p || {}; } setState(o) { Object.assign(this.state, o); render(); } }
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'he', cat: 'all', a11yOpen: false, size: 0, hc: false, gray: false, links: false, font: false, noanim: false, cookie: 'banner', ana: false, mkt: false, doc: null, chatOpen: false, msgs: [], chatInput: '' }; }
+  renderVals() {
+    const TX = {
+      he: {
+        dir: "rtl",
+        arrow: "←",
+        langName: "עברית",
+        skip: "דילוג לתוכן הראשי",
+        nav: ["אודות", "באוויר", "פרומו לאמנים", "תיק עבודות", "טכנולוגיות"],
+        talk: "בואו נדבר",
+        heroSub: "פיתוח אתרים ומערכות ווב, פתרונות פרומו לאמנים, פלאגיני אודיו ומערכות חכמות לניהול ולתזמון העבודה – בשילוב טכנולוגיות בינה מלאכותית (AI) מתקדמות, משלב האפיון ועד השקה מלאה.",
+        heroBtn1: "לפרויקטים באוויר",
+        heroBtn2: "דברו איתנו",
+        aboutT: "קצת עלינו",
+        aboutP: "Osmo Softwares הוא סטודיו לפיתוח תוכנה שהוקם ב-2024 בהובלת רפאל אוסמו – מפיק ו-DJ עם יותר מ-25 שנות ניסיון בתעשיית המוזיקה האלקטרונית. החיבור בין עולם המוזיקה לעולם הטכנולוגיה מאפשר לנו להבין לעומק את הצרכים של אמנים, לייבלים ועסקים, ולתרגם אותם למוצרים שעובדים באמת. אנו משלבים פיתוח קוד מקצועי עם כלי AI מתקדמים, ומלווים כל פרויקט מהאפיון ועד ההשקה – אתרים ומערכות ווב, כלי פרומו למוזיקה ותוכנות אודיו מקצועיות.",
+        stats: ["שנות ניסיון בתעשיית המוזיקה", "אתרים פעילים", "מערכות פרומו לאמנים", "פרויקטים בתיק העבודות"],
+        liveT: "פרויקטים באוויר",
+        liveP: "מוצרים מוגמרים שפועלים ברשת – היכנסו והתרשמו.",
+        enter: "לכניסה לאתר",
+        enterSiddur: "לכניסה לסידור",
+        finalDev: "בשלבי פיתוח אחרונים",
+        live: "באוויר",
+        dev: "בפיתוח",
+        reversal: {"kicker": "פרויקט דגל · אתר סוכנות", "desc": "אתר תדמית מלא לסוכנות ייצוג ובוקינג של אמני טראנס ומוזיקה אלקטרונית – דף בית, עמוד אישי לכל אמן, מערכת ריליסים וטופס בוקינג. הסוכנות מייצגת את YAHEL, ‏Rafael Osmo, ‏Robert Gitelman ו-L-Run.", "points": [["רוסטר אמנים", "עמוד ייעודי לכל אמן, כולל חיפוש"], ["טופס בוקינג", "בחירת אמן, תאריך, עיר ופרטי האירוע"], ["עמודי ריליס", "Landing Page ייעודי לכל ריליס"], ["שיתוף בקליק", "WhatsApp, ‏Telegram, ‏Facebook ו-X"]]},
+        siddur: {"name": "סידור חב״ד לליקויי ראייה", "kicker": "פרויקט דגל · נגישות", "desc": "סידור \"תהלת ה׳\" בנוסח חב״ד, חינמי ונגיש לכולם ברשת – עם ניקוד מלא והקראה קולית, כך שגם אנשים עם לקות ראייה יכולים להתפלל באופן עצמאי.", "points": [["הקראה קולית", "בקול המובנה של המכשיר"], ["ניקוד מלא", "בכל נוסח התפילות"], ["מותאם לשעות היום", "שחרית, מנחה וערבית מוצגות אוטומטית"], ["נגיש מכל מקום", "ללא התקנה, מכל טלפון ומחשב"]]},
+        clicka: {"name": "הקליקה", "desc": "פלטפורמה קהילתית: אנשים. חיבורים. קהילה."},
+        rafael: {"name": "האתר הרשמי של Rafael Osmo", "desc": "אתר אמן מקיף: ריליסים, הלייבל Osmo Music, הפודקאסט Unrated, לוח הופעות ופרטי קשר לבוקינג ולתקשורת."},
+        epk: {"name": "EPK – Rafael Osmo", "desc": "Press Kit דיגיטלי למזמיני הופעות: ביוגרפיה, מוזיקה, מיקסים, כתבות ובוקינג – כולל קובץ PDF להורדה."},
+        promoT: "פרומו לאמנים",
+        promoP: "עמודי נחיתה, מערכות ריליסים ו-EPK – כל מה שאמן צריך כדי להפיץ את המוזיקה שלו ולהיסגר להופעות.",
+        releases: {"kicker": "דוגמה חיה · Reversal Agency", "name": "מערכת עמודי ריליס", "cta": "לכל עמודי הריליס", "desc": "כל ריליס מקבל Landing Page משלו – עטיפה, נגנים מוטמעים וקישורים לכל הפלטפורמות. עמוד אחד שהאמן משתף עם כולם.", "points": [["סטרימינג", "Spotify · Apple Music · YouTube Music"], ["חנויות", "Beatport · iTunes · Volumo"], ["נגנים מוטמעים", "Spotify ו-YouTube בתוך העמוד"], ["טקסט מוכן לפוסט", "כולל כפתור העתקה"], ["ייצוא ל-PDF", "לשליחה ללייבלים ולמועדונים"]]},
+        epkP: {"kicker": "דוגמה חיה · Rafael Osmo", "name": "פיתוח EPK – Press Kit דיגיטלי", "cta": "לצפייה ב-EPK", "desc": "EPK הוא כרטיס הביקור של האמן מול מועדונים, פסטיבלים, לייבלים ותקשורת – עמוד אחד שבו מזמין ההופעה מוצא כל מה שהוא צריך.", "points": [["ביוגרפיה ותמונות", "סיפור האמן, פורטרט ותמונות מהופעות"], ["מוזיקה", "ריליסים עם קישורים ל-Spotify ול-Beatport"], ["מיקסים ורדיו", "SoundCloud, ‏YouTube ותוכנית הרדיו"], ["תקשורת ובוקינג", "DJs תומכים, ציטוט מראיון ופנייה ישירה לסוכנות"], ["PDF דו־לשוני", "EPK להורדה באנגלית ובעברית"]]},
+        advT: "היתרונות שלנו",
+        adv: [["מהרעיון ועד מוצר מוגמר", "אפיון, פיתוח, בדיקות והשקה על דומיין ייעודי."], ["פיתוח מהיר ומקצועי", "שילוב של פיתוח קוד מסורתי ב-Python, ‏C++, ‏JavaScript, ‏TypeScript, ‏React ו-SQL עם כלי AI מובילים כמו Claude ו-Codex – קיצור משמעותי של זמני הפיתוח, בלי להתפשר על איכות ויציבות."], ["מכירים את עולם המוזיקה מבפנים", "25 שנה כמפיק ו-DJ – כל כלי נולד מצורך אמיתי באולפן ובבוקינג."], ["אבטחה, פרטיות ונגישות מובנות", "כל מוצר נבנה מהיסוד עם אבטחת מידע, מדיניות פרטיות ונגישות לפי התקן – לא כתוספת בדיעבד."]],
+        projT: "תיק עבודות",
+        projP: "מבחר מהעבודות שלנו – חלקן כבר באוויר וחלקן בשלבי פיתוח.",
+        all: "הכול",
+        cats: {"biz": "מערכות לעסקים", "dev": "כלי פיתוח", "web": "אתרים", "vst": "VST PLUGINS", "desktop": "כלי עזר ל-DJ", "ai": "סוכני AI"},
+        pn: ["קבלן – מערכת CRM / ERP לקבלנים", "הקניון הגדול לקורקינטים", "SLOPGATE", "VIBEFLARE", "OPENPRIM", "Reversal Agency", "סידור חב״ד לליקויי ראייה", "Rafael Osmo – האתר הרשמי", "EPK – Rafael Osmo", "הקליקה", "כל החדשות", "מבזק", "OSMO AI Detector", "DUALCORE AUDIO", "Osmo Key & BPM", "סוכן בוקינג חכם", "Osmo Mail Tracker"],
+        pd: ["ניהול פרויקטים ויחידות דיור, קטלוג מוצרים ובקשות רכש – מערכת אחת שמנהלת את כל תהליך העבודה של הקבלן.", "לוח יד שנייה לקורקינטים חשמליים של INOKIM, לצד חלפים ואביזרים חדשים.", "שער Code Policy דטרמיניסטי שעוצר קוד AI באיכות נמוכה לפני שהוא נכנס לבסיס הקוד – Rust, ‏Node ו-TypeScript, קוד פתוח.", "AI Gateway בהתקנה עצמית על Cloudflare Workers – אפליקציית צ׳אט, CLI ו-API תואם OpenAI, בחשבון ה-Cloudflare שלכם.", "ספריית חבילות TypeScript לשימוש חוזר בבניית אפליקציות ווב: הזדהות, חיוב, חיפוש, העלאת קבצים ותרגום.", "אתר סוכנות ייצוג ובוקינג לאמני טראנס: רוסטר, עמודי ריליס וטופס הזמנה.", "סידור \"תהלת ה׳\" עם ניקוד מלא והקראה קולית – siddurchabad.co.il.", "אתר אמן מקיף: ריליסים, לייבל, פודקאסט, לוח הופעות ויצירת קשר.", "Press Kit דיגיטלי ודו־לשוני למזמיני הופעות, כולל PDF להורדה.", "פלטפורמה קהילתית: אנשים. חיבורים. קהילה – בשלבי פיתוח אחרונים.", "נגן רדיו ישראלי – חדשות, מוזיקה, יהדות ותחנות אזוריות – בעיצוב רדיו רטרו.", "מרכז מבזקים וכתבות מאתרי החדשות המובילים בישראל, במקום אחד.", "זיהוי טראקים שנוצרו ב-AI, מלינק או מקובץ WAV.", "גרוב Kick+Bass מוכן על ערוץ MIDI אחד, בשיתוף יהל שרמן.", "זיהוי סולם ו-BPM, הוספתם לשם הקובץ, ו\"מטה קסם\" שמסדר את הסט לפי סולם.", "סוכן שמאתר הזדמנויות להופעות באירופה, בישראל וביבשת אמריקה, ושולח פניות באופן אוטומטי.", "תוסף Chrome שמראה אם מייל שנשלח מ-Gmail נפתח ונקרא."],
+        stackT: "טכנולוגיות",
+        su: ["כלי Desktop, סוכנים ועיבוד אודיו", "פלאגיני VST3 ל-Ableton ולכל DAW", "אתרים, נגנים ואפליקציות ווב", "מערכות ווב בקנה מידה גדול", "ממשקים ואתרים, כולל תמיכה מלאה ב-RTL", "אפליקציות Desktop ל-Windows 11", "הפיכת כלי Python לתוכנה עצמאית ל-Windows", "בניית פלאגינים ומתקיני Setup.exe", "אוטומציה מעל Gmail ושירותי Google", "השקת אתרים על דומיין ייעודי", "ממשקי משתמש מתקדמים ומערכות ניהול", "מסדי נתונים למערכות עסקיות ו-CRM", "עיבוד וניגון אודיו בדפדפן", "תוספים לדפדפן Chrome", "עיבוד והמרה של קבצי וידאו ואודיו", "אוטומציה, סקריפטים ומתקינים", "כלי CLI מהירים ובטוחים", "שרתים ו-API בענן, ללא ניהול שרת"],
+        contactT: "בואו נדבר",
+        contactP: "אתר, מערכת פרומו, EPK, פלאגין או מערכת לניהול העסק – ספרו לנו מה אתם צריכים, ונחזור אליכם עם הצעה מותאמת.",
+        mobile: "נייד",
+        office: "משרד",
+        fName: "שם מלא",
+        fPhone: "טלפון",
+        fMsg: "ספרו לנו על הפרויקט",
+        fConsent: "קראתי את מדיניות הפרטיות ואני מסכים/ה לה",
+        fSend: "שליחה",
+        rights: "© 2026 Osmo Softwares · כל הזכויות שמורות",
+        docLinks: ["מדיניות פרטיות", "הצהרת נגישות", "מדיניות עוגיות"],
+        ck: {"text": "האתר משתמש בעוגיות (Cookies) כדי לפעול כראוי, לשפר את חוויית הגלישה ולנתח את השימוש בו. אפשר לאשר הכול, להסתפק בעוגיות ההכרחיות או לבחור בהגדרות.", "accept": "אישור הכול", "reject": "רק הכרחיות", "settings": "הגדרות", "save": "שמירת הבחירה", "nec": "הכרחיות", "necD": "חיוניות לפעולת האתר – פעילות תמיד", "ana": "סטטיסטיקה", "anaD": "מסייעות לנו להבין כיצד משתמשים באתר", "mkt": "שיווק", "mktD": "התאמה אישית של תוכן ופרסום", "more": "למדיניות העוגיות"},
+        a11y: {"open": "תפריט נגישות", "title": "נגישות", "bigger": "הגדלת טקסט", "smaller": "הקטנת טקסט", "contrast": "ניגודיות גבוהה", "gray": "גווני אפור", "links": "הדגשת קישורים", "font": "גופן קריא", "anim": "עצירת אנימציות", "reset": "איפוס הגדרות", "statement": "הצהרת נגישות", "close": "סגירה"},
+        langLabel: "שפה",
+        docs: {
+          privacy: ["מדיניות פרטיות", [
+            "Osmo Softwares (\"אנחנו\") מכבדת את פרטיות המשתמשים באתר osmosoftwares.co.il. מדיניות זו מסבירה איזה מידע נאסף, כיצד נעשה בו שימוש ומהן זכויותיך.",
+            "מידע שנאסף: פרטים שמסרת מרצונך בטופס יצירת הקשר (שם, טלפון ותוכן הפנייה), וכן מידע טכני כללי ועוגיות בהתאם לבחירתך בבאנר העוגיות.",
+            "שימוש במידע: לחזרה אליך בעקבות פנייתך, למתן שירותים שביקשת, לשיפור האתר ולעמידה בדרישות הדין. איננו מוכרים מידע אישי לצדדים שלישיים.",
+            "העברת מידע: המידע עשוי להישמר אצל ספקי שירות (אחסון, דוא״ל ואנליטיקה) המחויבים לשמירה על סודיות, רק במידה הנדרשת לצורך מתן השירות.",
+            "אבטחה ושמירה: אנו נוקטים אמצעי אבטחה סבירים ושומרים את המידע רק לפרק הזמן הנדרש למטרות שלשמן נאסף.",
+            "זכויותיך: בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, באפשרותך לעיין במידע עליך, לבקש לתקנו או למחוק אותו, ולבטל הסכמה לעוגיות בכל עת.",
+            "יצירת קשר: Osmo Softwares, טלפון 054-6615619, משרד 04-6777810, דוא״ל rafi.osmo@gmail.com. עדכון אחרון: דצמבר 2026."]],
+          a11y: ["הצהרת נגישות", [
+            "Osmo Softwares רואה חשיבות רבה במתן שירות שוויוני לכלל הגולשים, ופועלת להנגשת האתר לאנשים עם מוגבלות בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות ולתקנות הנגישות לשירות (התשע״ג-2013).",
+            "האתר מותאם לתקן הישראלי 5568 ולהנחיות WCAG ברמה AA, ונבדק בדפדפנים הנפוצים, במחשב ובנייד.",
+            "התאמות שבוצעו: ניווט מלא במקלדת וקישור \"דלג לתוכן\", מבנה כותרות תקין, טקסט חלופי לתמונות, תוויות לשדות הטופס, ניגודיות צבעים תקינה, תמיכה בקוראי מסך, והגדרת שפה וכיוון לכל שפה באתר.",
+            "תפריט הנגישות מאפשר: הגדלה והקטנה של הטקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות.",
+            "ייתכן שחלקים מסוימים, כמו תוכן מאתרים חיצוניים המקושרים מהאתר, אינם נגישים במלואם. אנו ממשיכים לשפר את הנגישות באופן שוטף.",
+            "רכז הנגישות: רפאל אוסמו, טלפון 054-6615619, דוא״ל rafi.osmo@gmail.com. נשמח לקבל פניות והצעות לשיפור. עדכון אחרון: דצמבר 2026."]],
+          cookies: ["מדיניות עוגיות", [
+            "עוגיות הן קבצי טקסט קטנים שנשמרים בדפדפן ומאפשרים לאתר לזכור את העדפותיך.",
+            "עוגיות הכרחיות: נדרשות לפעולה תקינה של האתר, כמו שמירת בחירת השפה, הגדרות הנגישות והסכמתך לעוגיות. הן פעילות תמיד.",
+            "עוגיות סטטיסטיקה: עוזרות לנו להבין כיצד משתמשים באתר, באופן מצרפי. מופעלות רק באישורך.",
+            "עוגיות שיווק: משמשות להתאמת תוכן ופרסום. מופעלות רק באישורך.",
+            "אפשר לשנות את הבחירה בכל עת דרך באנר העוגיות או בהגדרות הדפדפן. עדכון אחרון: דצמבר 2026."]]
+        }
+      },
+      en: {
+        dir: "ltr", arrow: "→", langName: "English", skip: "Skip to main content",
+        nav: ["About", "Live", "Artist promo", "Projects", "Technologies"], talk: "Let's talk",
+        heroSub: "Websites, artist promotion systems, audio plugins and advanced work-scheduling and management systems – built with cutting-edge AI, from specification to full launch.",
+        heroBtn1: "See our live work", heroBtn2: "Contact us",
+        aboutT: "About us",
+        aboutP: "Osmo Softwares is a software development studio founded in 2024 and led by Rafael Osmo – a producer and DJ with more than 25 years in the electronic music industry. Bridging the worlds of music and technology lets us truly understand what artists, labels and businesses need, and turn it into products that actually work. We combine professional coding with advanced AI tools and guide every project from specification to launch – websites and web systems, music promotion tools and professional audio software.",
+        stats: ["Years in the music industry", "Live websites", "Artist promo systems", "Projects in portfolio"],
+        liveT: "Live", liveP: "Finished projects running online – click and try.", enter: "Visit site", enterSiddur: "Open the Siddur", finalDev: "Final development stage", live: "Live", dev: "In development",
+        reversal: { kicker: "Featured project · Agency website", desc: "A complete website for a trance and electronic music booking and artist representation agency – home page, a page for every artist, a release system and a booking form. The agency represents YAHEL, Rafael Osmo, Robert Gitelman and L-Run.",
+          points: [["Artist roster", "A page per artist, with search"], ["Booking form", "Artist, date, city and event details"], ["Release pages", "A landing page for every release"], ["Quick sharing", "WhatsApp, Telegram, Facebook and X"]] },
+        siddur: { name: "Chabad Siddur for the Visually Impaired", kicker: "Featured project · Accessibility", desc: "The Tehillat Hashem siddur in Chabad nusach, free and open online – with full vowel marks and read-aloud, so people with visual impairments can pray independently.",
+          points: [["Read-aloud", "Using the device's own voice"], ["Full vowel marks", "Across all prayers"], ["By time of day", "Shacharit, Mincha and Maariv arrange themselves"], ["Accessible to all", "No install, on any phone or computer"]] },
+        clicka: { name: "HaClicka", desc: "A community website: People. Connections. Community." },
+        rafael: { name: "Rafael Osmo – Official Website", desc: "A full artist website: releases, the Osmo Music label, the Unrated podcast, shows and booking and press contacts." },
+        epk: { name: "EPK – Rafael Osmo", desc: "A digital press kit for promoters: biography, music, mixes, press and booking, with a downloadable PDF." },
+        promoT: "Artist promo", promoP: "Landing pages, release systems and EPKs – everything an artist needs to spread the music and get booked.",
+        releases: { kicker: "Live example · Reversal Agency", name: "Release page system", cta: "All release pages", desc: "Every release gets its own landing page – artwork, embedded players and links to every platform. One page the artist sends to everyone.",
+          points: [["Streaming", "Spotify · Apple Music · YouTube Music"], ["Stores", "Beatport · iTunes · Volumo"], ["Embedded players", "Spotify and YouTube on the page"], ["Ready post text", "With a copy button"], ["Save as PDF", "To send to labels and clubs"]] },
+        epkP: { kicker: "Live example · Rafael Osmo", name: "EPK development – digital press kit", cta: "View the EPK", desc: "An EPK is an artist's business card for clubs, festivals, labels and media – one page where a promoter finds everything they need.",
+          points: [["Bio and photos", "The artist's story, portrait and live shots"], ["Music", "Releases linked to Spotify and Beatport"], ["Mixes and radio", "SoundCloud, YouTube and the radio show"], ["Press and booking", "Supporting DJs, an interview quote and agency contact"], ["PDF, two languages", "Downloadable EPK in English and Hebrew"]] },
+        advT: "Why us",
+        adv: [["From idea to finished product", "Specification, development, testing and launch on your own domain."], ["Fast, professional development", "Traditional development in Python, C++, JavaScript, TypeScript, React and SQL combined with leading AI tools such as Claude and Codex – significantly shorter timelines without compromising quality or stability."], ["We know music from the inside", "25 years as a producer and DJ – our tools come from real needs in the studio and in booking."], ["Security, privacy and accessibility built in", "Every product is built from the ground up with security, a privacy policy and standards-based accessibility – never as an afterthought."]],
+        projT: "Projects", projP: "A selection of our work – some live, some in development.", all: "All",
+        cats: { biz: "Business systems", dev: "Developer tools", web: "Websites", vst: "VST PLUGINS", desktop: "DJ tools", ai: "Agents & AI" },
+        pn: ["KABLAN – CRM / ERP for Contractors", "The Big Scooter Mall", "SLOPGATE", "VIBEFLARE", "OPENPRIM", "Reversal Agency", "Chabad Siddur for the Visually Impaired", "Rafael Osmo – Official Website", "EPK – Rafael Osmo", "HaClicka", "Kol HaHadashot", "Mivzak", "OSMO AI Detector", "DUALCORE AUDIO", "Osmo Key & BPM", "Gig Booking Agent", "Osmo Mail Tracker"],
+        pd: ["Projects and units, product catalog and purchase requests – one system for a contractor's entire workflow.", "A second-hand marketplace for INOKIM electric scooters, with new parts and accessories.", "A deterministic, language-neutral code-policy gate that keeps low-quality AI-generated code out of your codebase – Rust, Node and TypeScript, open source.", "A self-hosted AI gateway on Cloudflare Workers – web chat app, CLI and an OpenAI-compatible API, running in your own Cloudflare account.", "A collection of reusable TypeScript packages for building web apps: authentication, billing, search, file uploads and localization.", "A booking and representation agency site for trance artists: roster, release pages and booking form.", "The Tehillat Hashem siddur with full vowel marks and read-aloud – siddurchabad.co.il.", "A full artist website: releases, label, podcast, shows and contact.", "A bilingual digital press kit for promoters, with a downloadable PDF.", "A community website: People. Connections. Community – in final development.", "An Israeli radio player: news, music, religious and regional, in a retro radio design.", "A hub of breaking news and articles from Israel's leading news sites.", "Detects AI-generated tracks from a link or a WAV file.", "A ready kick+bass groove on one MIDI channel, with Yahel Sherman.", "Detects key and BPM, adds them to the file name, and a \"magic wand\" orders your set.", "Finds gigs in Europe, Israel and the Americas and sends outreach.", "A Chrome extension that shows whether a Gmail message was read."],
+        stackT: "Technologies",
+        su: ["Desktop tools, agents and audio processing", "VST3 plugins for Ableton and any DAW", "Websites, players and web apps", "Large web systems", "Interfaces and websites, including RTL", "Desktop apps for Windows 11", "Turning Python tools into standalone Windows apps", "Building plugins and Setup.exe installers", "Automation on Gmail and Google", "Publishing websites on custom domains", "Advanced user interfaces and admin systems", "Databases for business systems and CRM", "Audio processing and playback in the browser", "Chrome browser extensions", "Video and audio processing and conversion", "Automation, scripts and installers", "Fast, safe command-line tools", "Cloud servers and APIs without managing a server"],
+        contactT: "Let's talk", contactP: "A website, promo system, EPK, plugin or business management system – tell us what you need and we'll get back to you.", mobile: "Mobile", office: "Office",
+        fName: "Full name", fPhone: "Phone", fMsg: "What is the project about?", fConsent: "I have read and agree to the privacy policy", fSend: "Send",
+        rights: "© 2026 Osmo Softwares · All rights reserved", docLinks: ["Privacy policy", "Accessibility statement", "Cookie policy"],
+        ck: { text: "We use cookies to make the site work properly, improve your browsing experience and analyse usage. You can accept all, reject non-essential cookies or choose your settings.", accept: "Accept all", reject: "Essential only", settings: "Settings", save: "Save my choice", nec: "Essential", necD: "Required for the site to work – always on", ana: "Analytics", anaD: "Help us understand how the site is used", mkt: "Marketing", mktD: "Personalised content and advertising", more: "Cookie policy" },
+        a11y: { open: "Accessibility menu", title: "Accessibility", bigger: "Larger text", smaller: "Smaller text", contrast: "High contrast", gray: "Grayscale", links: "Highlight links", font: "Readable font", anim: "Stop animations", reset: "Reset settings", statement: "Accessibility statement", close: "Close" },
+        langLabel: "Language",
+        docs: {
+          privacy: ["Privacy policy", [
+            "Osmo Softwares (\"we\") respects the privacy of visitors to osmosoftwares.co.il. This policy explains what information we collect, how we use it and what your rights are.",
+            "Information we collect: details you choose to give us in the contact form (name, phone and message), plus general technical information and cookies according to your choice in the cookie banner.",
+            "How we use it: to respond to your enquiry, provide services you requested, improve the site and meet legal requirements. We do not sell personal information to third parties.",
+            "Sharing: information may be stored with service providers (hosting, email and analytics) bound by confidentiality, only as needed to provide the service.",
+            "Security and retention: we take reasonable security measures and keep information only as long as needed for the purposes for which it was collected.",
+            "Your rights: under Israel's Protection of Privacy Law, 1981, you may access, correct or delete your information and withdraw cookie consent at any time.",
+            "Contact: Osmo Softwares, mobile +972-54-6615619, office +972-4-6777810, email rafi.osmo@gmail.com. Last updated: December 2026."]],
+          a11y: ["Accessibility statement", [
+            "Osmo Softwares is committed to equal service for all visitors and works to make this site accessible to people with disabilities, in line with Israel's Equal Rights for Persons with Disabilities Law and its service accessibility regulations (2013).",
+            "The site follows Israeli Standard 5568 and the WCAG guidelines at level AA, and is tested on common browsers, desktop and mobile.",
+            "Adjustments made: full keyboard navigation and a \"skip to content\" link, a correct heading structure, alternative text for images, labelled form fields, sufficient colour contrast, screen reader support, and the right language and direction for every language on the site.",
+            "The accessibility menu lets you enlarge or reduce text, switch to high contrast or grayscale, highlight links, use a readable font and stop animations.",
+            "Some parts, such as content on external sites linked from here, may not be fully accessible. We keep improving accessibility on an ongoing basis.",
+            "Accessibility coordinator: Rafael Osmo, +972-54-6615619, email rafi.osmo@gmail.com. We welcome feedback and suggestions. Last updated: December 2026."]],
+          cookies: ["Cookie policy", [
+            "Cookies are small text files stored in your browser that let a site remember your preferences.",
+            "Essential cookies: needed for the site to work, such as remembering your language, accessibility settings and cookie choice. Always on.",
+            "Analytics cookies: help us understand, in aggregate, how the site is used. Only with your consent.",
+            "Marketing cookies: used to personalise content and advertising. Only with your consent.",
+            "You can change your choice at any time through the cookie banner or your browser settings. Last updated: December 2026."]]
+        }
+      },
+      ru: {
+        dir: "ltr", arrow: "→", langName: "Русский", skip: "Перейти к основному содержанию",
+        nav: ["О нас", "Онлайн", "Промо для артистов", "Проекты", "Технологии"], talk: "Связаться",
+        heroSub: "Разработка сайтов, систем продвижения для артистов, аудиоплагинов и современных систем управления и планирования рабочего времени – с применением передовых технологий ИИ, от технического задания до полного запуска.",
+        heroBtn1: "Наши работы онлайн", heroBtn2: "Связаться с нами",
+        aboutT: "О нас",
+        aboutP: "Osmo Softwares – студия разработки ПО, основанная в 2024 году под руководством Рафаэля Осмо – продюсера и диджея с более чем 25-летним опытом в индустрии электронной музыки. Сочетание мира музыки и мира технологий позволяет нам глубоко понимать потребности артистов, лейблов и бизнеса и превращать их в продукты, которые действительно работают. Мы совмещаем профессиональную разработку с передовыми инструментами ИИ и ведём каждый проект от технического задания до запуска – сайты и веб-системы, инструменты продвижения музыки и профессиональное аудио-ПО.",
+        stats: ["Лет в музыкальной индустрии", "Сайтов онлайн", "Промо-систем для артистов", "Проектов в портфолио"],
+        liveT: "Онлайн", liveP: "Готовые проекты, работающие в сети, – нажмите и попробуйте.", enter: "Перейти на сайт", enterSiddur: "Открыть сидур", finalDev: "Финальный этап разработки", live: "Онлайн", dev: "В разработке",
+        reversal: { kicker: "Ключевой проект · Сайт агентства", desc: "Полноценный сайт агентства по букингу и представлению артистов транса и электронной музыки: главная страница, страница каждого артиста, система релизов и форма бронирования. Агентство представляет YAHEL, Rafael Osmo, Robert Gitelman и L-Run.",
+          points: [["Ростер артистов", "Страница каждого артиста с поиском"], ["Форма букинга", "Артист, дата, город и детали события"], ["Страницы релизов", "Лендинг для каждого релиза"], ["Быстрый шеринг", "WhatsApp, Telegram, Facebook и X"]] },
+        siddur: { name: "Сидур Хабад для людей с нарушением зрения", kicker: "Ключевой проект · Доступность", desc: "Сидур «Теилат Ашем» по нусаху Хабад, бесплатно и онлайн – с полной огласовкой и озвучиванием, чтобы люди с нарушением зрения могли молиться самостоятельно.",
+          points: [["Озвучивание", "Голосом самого устройства"], ["Полная огласовка", "Во всех молитвах"], ["По времени суток", "Шахарит, Минха и Маарив – автоматически"], ["Доступно всем", "Без установки, на любом телефоне и компьютере"]] },
+        clicka: { name: "HaClicka", desc: "Сайт сообщества: люди, связи, сообщество." },
+        rafael: { name: "Rafael Osmo – официальный сайт", desc: "Полноценный сайт артиста: релизы, лейбл Osmo Music, подкаст Unrated, выступления и контакты для букинга и прессы." },
+        epk: { name: "EPK – Rafael Osmo", desc: "Цифровой пресс-кит для организаторов: биография, музыка, миксы, пресса и букинг, с PDF для скачивания." },
+        promoT: "Промо для артистов", promoP: "Лендинги, системы релизов и EPK – всё, что нужно артисту, чтобы продвигать музыку и получать выступления.",
+        releases: { kicker: "Живой пример · Reversal Agency", name: "Система страниц релизов", cta: "Все страницы релизов", desc: "Каждый релиз получает собственный лендинг: обложка, встроенные плееры и ссылки на все платформы. Одна страница, которую артист отправляет всем.",
+          points: [["Стриминг", "Spotify · Apple Music · YouTube Music"], ["Магазины", "Beatport · iTunes · Volumo"], ["Встроенные плееры", "Spotify и YouTube на странице"], ["Готовый текст поста", "С кнопкой копирования"], ["Сохранение в PDF", "Для лейблов и клубов"]] },
+        epkP: { kicker: "Живой пример · Rafael Osmo", name: "Разработка EPK – цифровой пресс-кит", cta: "Открыть EPK", desc: "EPK – визитная карточка артиста для клубов, фестивалей, лейблов и СМИ: одна страница, где организатор находит всё необходимое.",
+          points: [["Биография и фото", "История артиста, портрет и фото с выступлений"], ["Музыка", "Релизы со ссылками на Spotify и Beatport"], ["Миксы и радио", "SoundCloud, YouTube и радиошоу"], ["Пресса и букинг", "Поддержка диджеев, цитата из интервью и контакт агентства"], ["PDF, два языка", "EPK для скачивания на английском и иврите"]] },
+        advT: "Преимущества",
+        adv: [["От идеи до готового продукта", "Техническое задание, разработка, тестирование и запуск на собственном домене."], ["Быстрая и профессиональная разработка", "Классическая разработка на Python, C++, JavaScript, TypeScript, React и SQL в сочетании с ведущими инструментами ИИ, такими как Claude и Codex, – значительно сокращает сроки без ущерба для качества и стабильности."], ["Понимаем музыку изнутри", "25 лет как продюсер и диджей – инструменты рождаются из реальных задач студии и букинга."], ["Безопасность, конфиденциальность и доступность", "Каждый продукт с самого начала создаётся с защитой данных, политикой конфиденциальности и доступностью по стандарту – а не «потом»."]],
+        projT: "Проекты", projP: "Избранные работы – часть уже онлайн, часть в разработке.", all: "Все",
+        cats: { biz: "Бизнес-системы", dev: "Инструменты разработки", web: "Сайты", vst: "VST PLUGINS", desktop: "Инструменты для DJ", ai: "Агенты и ИИ" },
+        pn: ["KABLAN – CRM / ERP для подрядчиков", "Большой маркет самокатов", "SLOPGATE", "VIBEFLARE", "OPENPRIM", "Reversal Agency", "Сидур Хабад для людей с нарушением зрения", "Rafael Osmo – официальный сайт", "EPK – Rafael Osmo", "HaClicka", "Kol HaHadashot", "Mivzak", "OSMO AI Detector", "DUALCORE AUDIO", "Osmo Key & BPM", "Агент по букингу", "Osmo Mail Tracker"],
+        pd: ["Проекты и квартиры, каталог товаров и заявки на закупку – одна система для всего рабочего процесса подрядчика.", "Площадка подержанных электросамокатов INOKIM с новыми запчастями и аксессуарами.", "Детерминированный, независимый от языка шлюз политики кода, который не пускает некачественный ИИ-код в репозиторий – Rust, Node и TypeScript, открытый код.", "Самостоятельно размещаемый ИИ-шлюз на Cloudflare Workers: веб-чат, CLI и API, совместимый с OpenAI, в вашем аккаунте Cloudflare.", "Набор переиспользуемых TypeScript-пакетов для веб-приложений: аутентификация, биллинг, поиск, загрузка файлов и локализация.", "Сайт агентства букинга для транс-артистов: ростер, страницы релизов и форма бронирования.", "Сидур «Теилат Ашем» с полной огласовкой и озвучиванием – siddurchabad.co.il.", "Полноценный сайт артиста: релизы, лейбл, подкаст, выступления и контакты.", "Двуязычный цифровой пресс-кит для организаторов с PDF для скачивания.", "Сайт сообщества: люди, связи, сообщество – на финальном этапе разработки.", "Израильский радиоплеер: новости, музыка, религия и регионы, в ретро-дизайне.", "Агрегатор срочных новостей и статей с ведущих новостных сайтов Израиля.", "Распознаёт треки, созданные ИИ, по ссылке или WAV-файлу.", "Готовый грув кик+бас на одном MIDI-канале, совместно с Яэлем Шерманом.", "Определяет тональность и BPM, добавляет их в имя файла, а «волшебная палочка» выстраивает сет.", "Ищет выступления в Европе, Израиле и Америке и отправляет предложения.", "Расширение Chrome, показывающее, прочитано ли письмо из Gmail."],
+        stackT: "Технологии",
+        su: ["Десктоп-инструменты, агенты и обработка звука", "Плагины VST3 для Ableton и любой DAW", "Сайты, плееры и веб-приложения", "Крупные веб-системы", "Интерфейсы и сайты, включая RTL", "Десктоп-приложения для Windows 11", "Превращение Python-инструментов в отдельные программы для Windows", "Сборка плагинов и установщиков Setup.exe", "Автоматизация в Gmail и Google", "Публикация сайтов на собственном домене", "Продвинутые интерфейсы и системы управления", "Базы данных для бизнес-систем и CRM", "Обработка и воспроизведение звука в браузере", "Расширения для браузера Chrome", "Обработка и конвертация видео и аудио", "Автоматизация, скрипты и установщики", "Быстрые и надёжные CLI-инструменты", "Облачные серверы и API без управления сервером"],
+        contactT: "Связаться", contactP: "Сайт, промо-система, EPK, плагин или система управления бизнесом – расскажите, что нужно, и мы свяжемся с вами.", mobile: "Мобильный", office: "Офис",
+        fName: "Полное имя", fPhone: "Телефон", fMsg: "О чём проект?", fConsent: "Я прочитал(а) и принимаю политику конфиденциальности", fSend: "Отправить",
+        rights: "© 2026 Osmo Softwares · Все права защищены", docLinks: ["Политика конфиденциальности", "Заявление о доступности", "Политика cookie"],
+        ck: { text: "Мы используем файлы cookie для корректной работы сайта, улучшения удобства и анализа использования. Вы можете принять все, отклонить необязательные или выбрать настройки.", accept: "Принять все", reject: "Только необходимые", settings: "Настройки", save: "Сохранить выбор", nec: "Необходимые", necD: "Нужны для работы сайта – всегда включены", ana: "Аналитика", anaD: "Помогают понять, как используется сайт", mkt: "Маркетинг", mktD: "Персонализация контента и рекламы", more: "Политика cookie" },
+        a11y: { open: "Меню доступности", title: "Доступность", bigger: "Крупнее текст", smaller: "Мельче текст", contrast: "Высокий контраст", gray: "Оттенки серого", links: "Выделить ссылки", font: "Читаемый шрифт", anim: "Остановить анимацию", reset: "Сбросить настройки", statement: "Заявление о доступности", close: "Закрыть" },
+        langLabel: "Язык",
+        docs: {
+          privacy: ["Политика конфиденциальности", [
+            "Osmo Softwares («мы») уважает конфиденциальность посетителей сайта osmosoftwares.co.il. В этой политике описано, какие данные мы собираем, как их используем и каковы ваши права.",
+            "Какие данные мы собираем: сведения, которые вы добровольно указываете в форме обратной связи (имя, телефон и текст обращения), а также общие технические данные и файлы cookie в соответствии с вашим выбором в баннере.",
+            "Как мы их используем: чтобы ответить на обращение, оказать запрошенные услуги, улучшить сайт и выполнить требования закона. Мы не продаём персональные данные третьим лицам.",
+            "Передача данных: данные могут храниться у поставщиков услуг (хостинг, почта, аналитика), обязанных соблюдать конфиденциальность, – только в необходимом объёме.",
+            "Безопасность и хранение: мы принимаем разумные меры защиты и храним данные только столько, сколько нужно для целей их сбора.",
+            "Ваши права: согласно израильскому Закону о защите частной жизни 1981 года вы можете получить доступ к своим данным, исправить или удалить их и в любой момент отозвать согласие на cookie.",
+            "Контакты: Osmo Softwares, мобильный +972-54-6615619, офис +972-4-6777810, эл. почта rafi.osmo@gmail.com. Обновлено: декабрь 2026."]],
+          a11y: ["Заявление о доступности", [
+            "Osmo Softwares стремится обеспечить равный сервис для всех посетителей и делает сайт доступным для людей с инвалидностью в соответствии с израильским законом о равных правах людей с инвалидностью и правилами доступности услуг (2013).",
+            "Сайт соответствует израильскому стандарту 5568 и рекомендациям WCAG уровня AA и проверен в популярных браузерах на компьютере и мобильных устройствах.",
+            "Что сделано: полная навигация с клавиатуры и ссылка «Перейти к содержанию», корректная структура заголовков, альтернативный текст для изображений, подписи полей формы, достаточный цветовой контраст, поддержка экранных дикторов и правильные язык и направление текста для каждого языка сайта.",
+            "Меню доступности позволяет увеличить или уменьшить текст, включить высокий контраст или оттенки серого, выделить ссылки, выбрать читаемый шрифт и остановить анимацию.",
+            "Некоторые части, например содержимое внешних сайтов по ссылкам, могут быть доступны не полностью. Мы постоянно улучшаем доступность.",
+            "Координатор по доступности: Рафаэль Осмо, +972-54-6615619, эл. почта rafi.osmo@gmail.com. Будем рады отзывам и предложениям. Обновлено: декабрь 2026."]],
+          cookies: ["Политика cookie", [
+            "Файлы cookie – небольшие текстовые файлы, которые сохраняются в браузере и позволяют сайту запоминать ваши настройки.",
+            "Необходимые cookie: нужны для работы сайта, например чтобы запомнить язык, настройки доступности и ваш выбор cookie. Всегда включены.",
+            "Аналитические cookie: помогают в обобщённом виде понять, как используется сайт. Только с вашего согласия.",
+            "Маркетинговые cookie: используются для персонализации контента и рекламы. Только с вашего согласия.",
+            "Вы можете изменить выбор в любое время через баннер cookie или настройки браузера. Обновлено: декабрь 2026."]]
+        }
+      },
+      ar: {
+        dir: "rtl", arrow: "←", langName: "العربية", skip: "تخطَّ إلى المحتوى الرئيسي",
+        nav: ["من نحن", "مشاريع منشورة", "ترويج للفنانين", "المشاريع", "التقنيات"], talk: "تواصلوا معنا",
+        heroSub: "تطوير مواقع إلكترونية، وأنظمة ترويج للفنانين، وإضافات صوتية، وأنظمة متقدمة لإدارة وتخطيط أوقات العمل – باستخدام أحدث تقنيات الذكاء الاصطناعي، من التخطيط حتى الإطلاق الكامل.",
+        heroBtn1: "أعمالنا المنشورة", heroBtn2: "اتصلوا بنا",
+        aboutT: "من نحن",
+        aboutP: "Osmo Softwares استوديو لتطوير البرمجيات تأسس عام 2024 بقيادة رفائيل أوسمو – منتج ودي جي يتمتع بأكثر من 25 عامًا من الخبرة في صناعة الموسيقى الإلكترونية. يتيح لنا الجمع بين عالم الموسيقى وعالم التكنولوجيا فهم احتياجات الفنانين وشركات الإنتاج والأعمال بعمق، وتحويلها إلى منتجات تعمل فعلًا. نجمع بين البرمجة الاحترافية وأدوات الذكاء الاصطناعي المتقدمة، ونرافق كل مشروع من التخطيط حتى الإطلاق – مواقع وأنظمة ويب، وأدوات ترويج للموسيقى، وبرمجيات صوتية احترافية.",
+        stats: ["عامًا في صناعة الموسيقى", "مواقع منشورة", "أنظمة ترويج للفنانين", "مشروعًا في المحفظة"],
+        liveT: "منشور الآن", liveP: "مشاريع مكتملة تعمل على الإنترنت – اضغطوا وجرّبوا.", enter: "زيارة الموقع", enterSiddur: "فتح السيدور", finalDev: "في المرحلة النهائية من التطوير", live: "منشور", dev: "قيد التطوير",
+        reversal: { kicker: "مشروع رئيسي · موقع وكالة", desc: "موقع متكامل لوكالة حجز وتمثيل فنّاني موسيقى الترانس والموسيقى الإلكترونية: صفحة رئيسية، وصفحة لكل فنان، ونظام إصدارات، ونموذج حجز. تمثّل الوكالة YAHEL وRafael Osmo وRobert Gitelman وL-Run.",
+          points: [["قائمة الفنانين", "صفحة لكل فنان مع بحث"], ["نموذج الحجز", "الفنان والتاريخ والمدينة وتفاصيل الحدث"], ["صفحات الإصدارات", "صفحة هبوط لكل إصدار"], ["مشاركة سريعة", "واتساب وتيليغرام وفيسبوك وX"]] },
+        siddur: { name: "سيدور حباد لضعاف البصر", kicker: "مشروع رئيسي · إتاحة", desc: "سيدور «تهلات هشم» وفق نوسح حباد، مجاني ومتاح للجميع على الإنترنت – مع تشكيل كامل وقراءة صوتية، ليتمكن ضعاف البصر من الصلاة باستقلالية.",
+          points: [["قراءة صوتية", "بصوت الجهاز نفسه"], ["تشكيل كامل", "في جميع الصلوات"], ["حسب وقت اليوم", "ترتيب تلقائي لصلوات الصباح والظهر والمساء"], ["متاح للجميع", "دون تثبيت، من أي هاتف أو حاسوب"]] },
+        clicka: { name: "HaClicka", desc: "موقع مجتمعي: أشخاص. علاقات. مجتمع." },
+        rafael: { name: "Rafael Osmo – الموقع الرسمي", desc: "موقع فنان متكامل: الإصدارات، وعلامة Osmo Music، وبودكاست Unrated، والعروض، وجهات الاتصال للحجز والصحافة." },
+        epk: { name: "EPK – Rafael Osmo", desc: "ملف صحفي رقمي لمنظمي العروض: سيرة ذاتية وموسيقى وميكسات وصحافة وحجز، مع ملف PDF للتنزيل." },
+        promoT: "ترويج للفنانين", promoP: "صفحات هبوط وأنظمة إصدارات وملفات EPK – كل ما يحتاجه الفنان لنشر موسيقاه والحصول على حجوزات.",
+        releases: { kicker: "مثال حي · Reversal Agency", name: "نظام صفحات الإصدارات", cta: "جميع صفحات الإصدارات", desc: "يحصل كل إصدار على صفحة هبوط خاصة به – الغلاف ومشغّلات مدمجة وروابط لكل المنصات. صفحة واحدة يرسلها الفنان للجميع.",
+          points: [["البث", "Spotify · Apple Music · YouTube Music"], ["المتاجر", "Beatport · iTunes · Volumo"], ["مشغّلات مدمجة", "Spotify ويوتيوب داخل الصفحة"], ["نص منشور جاهز", "مع زر نسخ"], ["حفظ بصيغة PDF", "للإرسال إلى الشركات والنوادي"]] },
+        epkP: { kicker: "مثال حي · Rafael Osmo", name: "تطوير EPK – ملف صحفي رقمي", cta: "عرض الـ EPK", desc: "الـ EPK هو بطاقة تعريف الفنان أمام النوادي والمهرجانات وشركات الإنتاج والإعلام – صفحة واحدة يجد فيها منظم العروض كل ما يحتاجه.",
+          points: [["السيرة والصور", "قصة الفنان وصورة شخصية وصور من العروض"], ["الموسيقى", "إصدارات بروابط إلى Spotify وBeatport"], ["الميكسات والراديو", "SoundCloud ويوتيوب والبرنامج الإذاعي"], ["الصحافة والحجز", "دي جي داعمون واقتباس من مقابلة وتواصل مع الوكالة"], ["PDF بلغتين", "ملف للتنزيل بالإنجليزية والعبرية"]] },
+        advT: "لماذا نحن",
+        adv: [["من الفكرة إلى منتج مكتمل", "تخطيط وتطوير واختبار وإطلاق على نطاق خاص بكم."], ["تطوير سريع واحترافي", "الجمع بين البرمجة التقليدية بلغات Python وC++ وJavaScript وTypeScript وReact وSQL وأدوات الذكاء الاصطناعي الرائدة مثل Claude وCodex – يختصر وقت التطوير كثيرًا دون المساس بالجودة والاستقرار."], ["نفهم الموسيقى من الداخل", "25 عامًا كمنتج ودي جي – أدواتنا تنبع من احتياجات حقيقية في الاستوديو والحجوزات."], ["أمان وخصوصية وإتاحة مدمجة", "يُبنى كل منتج من الأساس مع أمن المعلومات وسياسة الخصوصية والإتاحة وفق المعايير – لا كإضافة لاحقة."]],
+        projT: "المشاريع", projP: "مختارات من أعمالنا – بعضها منشور وبعضها قيد التطوير.", all: "الكل",
+        cats: { biz: "أنظمة للأعمال", dev: "أدوات للمطورين", web: "مواقع", vst: "VST PLUGINS", desktop: "أدوات للدي جي", ai: "وكلاء وذكاء اصطناعي" },
+        pn: ["KABLAN – نظام CRM / ERP للمقاولين", "المول الكبير للسكوترات", "SLOPGATE", "VIBEFLARE", "OPENPRIM", "Reversal Agency", "سيدور حباد لضعاف البصر", "Rafael Osmo – الموقع الرسمي", "EPK – Rafael Osmo", "HaClicka", "Kol HaHadashot", "Mivzak", "OSMO AI Detector", "DUALCORE AUDIO", "Osmo Key & BPM", "وكيل حجز العروض", "Osmo Mail Tracker"],
+        pd: ["إدارة المشاريع والوحدات وكتالوج المنتجات وطلبات الشراء – نظام واحد لكامل سير عمل المقاول.", "سوق للسكوترات الكهربائية المستعملة من INOKIM مع قطع غيار وإكسسوارات جديدة.", "بوابة سياسات كود حتمية ومستقلة عن اللغة تمنع وصول الكود الرديء المولّد بالذكاء الاصطناعي إلى المستودع – Rust وNode وTypeScript، مفتوحة المصدر.", "بوابة ذكاء اصطناعي مستضافة ذاتيًا على Cloudflare Workers – تطبيق محادثة ويب وCLI وواجهة API متوافقة مع OpenAI، في حساب Cloudflare الخاص بكم.", "مجموعة حزم TypeScript قابلة لإعادة الاستخدام لبناء تطبيقات الويب: المصادقة والفوترة والبحث ورفع الملفات والترجمة.", "موقع وكالة حجز وتمثيل لفناني الترانس: قائمة الفنانين وصفحات الإصدارات ونموذج الحجز.", "سيدور «تهلات هشم» بتشكيل كامل وقراءة صوتية – siddurchabad.co.il.", "موقع فنان متكامل: إصدارات وعلامة موسيقية وبودكاست وعروض وتواصل.", "ملف صحفي رقمي ثنائي اللغة لمنظمي العروض مع PDF للتنزيل.", "موقع مجتمعي: أشخاص. علاقات. مجتمع – في المرحلة النهائية من التطوير.", "مشغّل راديو إسرائيلي: أخبار وموسيقى ودين ومحطات محلية بتصميم راديو كلاسيكي.", "مركز للأخبار العاجلة والمقالات من أبرز المواقع الإخبارية في إسرائيل.", "يكشف المقاطع المولَّدة بالذكاء الاصطناعي من رابط أو ملف WAV.", "إيقاع كيك وباص جاهز على قناة MIDI واحدة، بالتعاون مع يهال شيرمان.", "يكتشف المقام وسرعة BPM ويضيفهما إلى اسم الملف، و«العصا السحرية» ترتّب المجموعة.", "يبحث عن عروض في أوروبا وإسرائيل والأمريكتين ويرسل طلبات التواصل.", "إضافة لكروم تُظهر ما إذا كانت رسالة Gmail قد قُرئت."],
+        stackT: "التقنيات",
+        su: ["أدوات سطح المكتب والوكلاء ومعالجة الصوت", "إضافات VST3 لـ Ableton ولأي DAW", "مواقع ومشغّلات وتطبيقات ويب", "أنظمة ويب كبيرة", "واجهات ومواقع، بما في ذلك RTL", "تطبيقات سطح المكتب لـ Windows 11", "تحويل أدوات Python إلى برامج مستقلة لـ Windows", "بناء الإضافات ومثبّتات Setup.exe", "الأتمتة على Gmail وGoogle", "نشر المواقع على نطاق خاص", "واجهات مستخدم متقدمة وأنظمة إدارة", "قواعد بيانات لأنظمة الأعمال وCRM", "معالجة الصوت وتشغيله في المتصفح", "إضافات لمتصفح كروم", "معالجة وتحويل ملفات الفيديو والصوت", "أتمتة وسكربتات ومثبّتات", "أدوات سطر أوامر سريعة وآمنة", "خوادم وواجهات API سحابية دون إدارة خادم"],
+        contactT: "تواصلوا معنا", contactP: "موقع أو نظام ترويج أو EPK أو إضافة صوتية أو نظام لإدارة الأعمال – أخبرونا بما تحتاجونه وسنعود إليكم.", mobile: "جوال", office: "مكتب",
+        fName: "الاسم الكامل", fPhone: "الهاتف", fMsg: "عمّ يدور المشروع؟", fConsent: "قرأت سياسة الخصوصية وأوافق عليها", fSend: "إرسال",
+        rights: "© 2026 Osmo Softwares · جميع الحقوق محفوظة", docLinks: ["سياسة الخصوصية", "بيان الإتاحة", "سياسة ملفات تعريف الارتباط"],
+        ck: { text: "نستخدم ملفات تعريف الارتباط (Cookies) لضمان عمل الموقع بشكل صحيح وتحسين تجربة التصفح وتحليل الاستخدام. يمكنكم قبول الكل أو رفض غير الضرورية أو اختيار الإعدادات.", accept: "قبول الكل", reject: "الضرورية فقط", settings: "الإعدادات", save: "حفظ الاختيار", nec: "ضرورية", necD: "مطلوبة لعمل الموقع – مفعّلة دائمًا", ana: "إحصائية", anaD: "تساعدنا على فهم كيفية استخدام الموقع", mkt: "تسويقية", mktD: "تخصيص المحتوى والإعلانات", more: "سياسة ملفات تعريف الارتباط" },
+        a11y: { open: "قائمة الإتاحة", title: "الإتاحة", bigger: "تكبير النص", smaller: "تصغير النص", contrast: "تباين عالٍ", gray: "تدرج رمادي", links: "إبراز الروابط", font: "خط سهل القراءة", anim: "إيقاف الحركة", reset: "إعادة الضبط", statement: "بيان الإتاحة", close: "إغلاق" },
+        langLabel: "اللغة",
+        docs: {
+          privacy: ["سياسة الخصوصية", [
+            "تحترم Osmo Softwares («نحن») خصوصية زوار موقع osmosoftwares.co.il. توضح هذه السياسة المعلومات التي نجمعها وكيفية استخدامها وحقوقكم.",
+            "المعلومات التي نجمعها: البيانات التي تقدمونها طوعًا في نموذج التواصل (الاسم والهاتف ونص الرسالة)، إضافة إلى معلومات تقنية عامة وملفات تعريف الارتباط وفق اختياركم في الشريط.",
+            "كيفية الاستخدام: للرد على استفساركم وتقديم الخدمات المطلوبة وتحسين الموقع والامتثال للقانون. لا نبيع المعلومات الشخصية لأطراف ثالثة.",
+            "مشاركة المعلومات: قد تُحفظ المعلومات لدى مزودي خدمات (الاستضافة والبريد والتحليلات) ملتزمين بالسرية، وبالقدر اللازم فقط.",
+            "الأمان والاحتفاظ: نتخذ تدابير أمان معقولة ونحتفظ بالمعلومات فقط للمدة اللازمة لأغراض جمعها.",
+            "حقوقكم: وفق قانون حماية الخصوصية الإسرائيلي لعام 1981 يحق لكم الاطلاع على معلوماتكم وتصحيحها أو حذفها وسحب الموافقة على ملفات تعريف الارتباط في أي وقت.",
+            "التواصل: Osmo Softwares، جوال ‎+972-54-6615619، مكتب ‎+972-4-6777810، بريد إلكتروني rafi.osmo@gmail.com. آخر تحديث: ديسمبر 2026."]],
+          a11y: ["بيان الإتاحة", [
+            "تلتزم Osmo Softwares بتقديم خدمة متساوية لجميع الزوار، وتعمل على إتاحة الموقع للأشخاص ذوي الإعاقة وفق قانون المساواة في الحقوق للأشخاص ذوي الإعاقة وأنظمة إتاحة الخدمات (2013).",
+            "يتوافق الموقع مع المعيار الإسرائيلي 5568 وإرشادات WCAG بمستوى AA، وقد جرى فحصه على المتصفحات الشائعة في الحاسوب والهاتف.",
+            "التعديلات المنفذة: تنقل كامل بلوحة المفاتيح ورابط «تخطَّ إلى المحتوى»، وبنية عناوين سليمة، ونص بديل للصور، وتسميات لحقول النموذج، وتباين ألوان كافٍ، ودعم قارئات الشاشة، وتحديد اللغة والاتجاه لكل لغة في الموقع.",
+            "تتيح قائمة الإتاحة تكبير النص وتصغيره، والتباين العالي، والتدرج الرمادي، وإبراز الروابط، والخط سهل القراءة، وإيقاف الحركة.",
+            "قد لا تكون بعض الأجزاء، مثل محتوى المواقع الخارجية المرتبطة، متاحة بالكامل. نواصل تحسين الإتاحة باستمرار.",
+            "منسق الإتاحة: رفائيل أوسمو، ‎+972-54-6615619، بريد إلكتروني rafi.osmo@gmail.com. نرحب بملاحظاتكم واقتراحاتكم. آخر تحديث: ديسمبر 2026."]],
+          cookies: ["سياسة ملفات تعريف الارتباط", [
+            "ملفات تعريف الارتباط ملفات نصية صغيرة تُحفظ في المتصفح وتتيح للموقع تذكّر تفضيلاتكم.",
+            "الملفات الضرورية: لازمة لعمل الموقع، مثل تذكّر اللغة وإعدادات الإتاحة واختياركم بشأن الملفات. مفعّلة دائمًا.",
+            "الملفات الإحصائية: تساعدنا على فهم استخدام الموقع بشكل إجمالي. بموافقتكم فقط.",
+            "الملفات التسويقية: تُستخدم لتخصيص المحتوى والإعلانات. بموافقتكم فقط.",
+            "يمكنكم تغيير اختياركم في أي وقت عبر الشريط أو إعدادات المتصفح. آخر تحديث: ديسمبر 2026."]]
+        }
+      },
+      fr: {
+        dir: "ltr", arrow: "→", langName: "Français", skip: "Aller au contenu principal",
+        nav: ["À propos", "En ligne", "Promo artistes", "Projets", "Technologies"], talk: "Parlons-en",
+        heroSub: "Développement de sites web, de systèmes de promotion pour artistes, de plugins audio et de systèmes avancés de gestion et de planification du temps de travail – avec les technologies d'IA les plus avancées, du cahier des charges au lancement complet.",
+        heroBtn1: "Nos réalisations en ligne", heroBtn2: "Nous contacter",
+        aboutT: "À propos",
+        aboutP: "Osmo Softwares est un studio de développement logiciel fondé en 2024 et dirigé par Rafael Osmo – producteur et DJ fort de plus de 25 ans dans l'industrie de la musique électronique. Le lien entre l'univers de la musique et celui de la technologie nous permet de comprendre en profondeur les besoins des artistes, des labels et des entreprises, et de les transformer en produits qui fonctionnent vraiment. Nous associons un développement professionnel aux outils d'IA les plus avancés et accompagnons chaque projet, du cahier des charges au lancement – sites et systèmes web, outils de promotion musicale et logiciels audio professionnels.",
+        stats: ["Ans dans l'industrie musicale", "Sites en ligne", "Systèmes de promo pour artistes", "Projets en portfolio"],
+        liveT: "En ligne", liveP: "Des projets terminés et en ligne – cliquez et essayez.", enter: "Voir le site", enterSiddur: "Ouvrir le Siddour", finalDev: "Phase finale de développement", live: "En ligne", dev: "En développement",
+        reversal: { kicker: "Projet phare · Site d'agence", desc: "Un site complet pour une agence de booking et de représentation d'artistes trance et électro : page d'accueil, page pour chaque artiste, système de sorties et formulaire de réservation. L'agence représente YAHEL, Rafael Osmo, Robert Gitelman et L-Run.",
+          points: [["Roster d'artistes", "Une page par artiste, avec recherche"], ["Formulaire de booking", "Artiste, date, ville et détails de l'événement"], ["Pages de sorties", "Une page d'atterrissage par sortie"], ["Partage rapide", "WhatsApp, Telegram, Facebook et X"]] },
+        siddur: { name: "Siddour Habad pour malvoyants", kicker: "Projet phare · Accessibilité", desc: "Le siddour Tehilat Hachem selon le rite Habad, gratuit et en ligne – avec vocalisation complète et lecture à voix haute, pour que les personnes malvoyantes puissent prier en autonomie.",
+          points: [["Lecture à voix haute", "Avec la voix de l'appareil"], ["Vocalisation complète", "Dans toutes les prières"], ["Selon l'heure", "Cha'harit, Min'ha et Arvit s'organisent seuls"], ["Accessible à tous", "Sans installation, sur tout téléphone ou ordinateur"]] },
+        clicka: { name: "HaClicka", desc: "Un site communautaire : des personnes, des liens, une communauté." },
+        rafael: { name: "Rafael Osmo – site officiel", desc: "Un site d'artiste complet : sorties, label Osmo Music, podcast Unrated, dates et contacts booking et presse." },
+        epk: { name: "EPK – Rafael Osmo", desc: "Un dossier de presse numérique pour les organisateurs : biographie, musique, mixes, presse et booking, avec PDF téléchargeable." },
+        promoT: "Promo artistes", promoP: "Pages d'atterrissage, systèmes de sorties et EPK – tout ce dont un artiste a besoin pour diffuser sa musique et décrocher des dates.",
+        releases: { kicker: "Exemple en ligne · Reversal Agency", name: "Système de pages de sorties", cta: "Toutes les pages de sorties", desc: "Chaque sortie a sa propre page d'atterrissage – pochette, lecteurs intégrés et liens vers toutes les plateformes. Une seule page que l'artiste envoie à tous.",
+          points: [["Streaming", "Spotify · Apple Music · YouTube Music"], ["Boutiques", "Beatport · iTunes · Volumo"], ["Lecteurs intégrés", "Spotify et YouTube sur la page"], ["Texte de post prêt", "Avec bouton de copie"], ["Export PDF", "À envoyer aux labels et aux clubs"]] },
+        epkP: { kicker: "Exemple en ligne · Rafael Osmo", name: "Développement d'EPK – dossier de presse numérique", cta: "Voir l'EPK", desc: "L'EPK est la carte de visite de l'artiste auprès des clubs, festivals, labels et médias – une seule page où l'organisateur trouve tout ce qu'il lui faut.",
+          points: [["Bio et photos", "L'histoire de l'artiste, portrait et photos live"], ["Musique", "Sorties avec liens Spotify et Beatport"], ["Mixes et radio", "SoundCloud, YouTube et l'émission radio"], ["Presse et booking", "DJ qui soutiennent, citation d'interview et contact agence"], ["PDF, deux langues", "EPK téléchargeable en anglais et en hébreu"]] },
+        advT: "Nos atouts",
+        adv: [["De l'idée au produit fini", "Cahier des charges, développement, tests et mise en ligne sur votre domaine."], ["Développement rapide et professionnel", "Le développement classique en Python, C++, JavaScript, TypeScript, React et SQL associé aux meilleurs outils d'IA comme Claude et Codex – des délais nettement réduits sans compromis sur la qualité et la stabilité."], ["La musique, de l'intérieur", "25 ans comme producteur et DJ – nos outils naissent de vrais besoins en studio et en booking."], ["Sécurité, confidentialité et accessibilité intégrées", "Chaque produit est conçu dès le départ avec la sécurité, une politique de confidentialité et une accessibilité conforme aux normes – jamais en option."]],
+        projT: "Projets", projP: "Une sélection de nos travaux – certains en ligne, d'autres en développement.", all: "Tous",
+        cats: { biz: "Systèmes métier", dev: "Outils de développement", web: "Sites web", vst: "VST PLUGINS", desktop: "Outils DJ", ai: "Agents & IA" },
+        pn: ["KABLAN – CRM / ERP pour entrepreneurs", "Le Grand Mall des Trottinettes", "SLOPGATE", "VIBEFLARE", "OPENPRIM", "Reversal Agency", "Siddour Habad pour malvoyants", "Rafael Osmo – site officiel", "EPK – Rafael Osmo", "HaClicka", "Kol HaHadashot", "Mivzak", "OSMO AI Detector", "DUALCORE AUDIO", "Osmo Key & BPM", "Agent de booking", "Osmo Mail Tracker"],
+        pd: ["Projets et logements, catalogue produits et demandes d'achat – un seul système pour tout le flux de travail de l'entrepreneur.", "Une place de marché de trottinettes électriques INOKIM d'occasion, avec pièces et accessoires neufs.", "Une barrière de règles de code déterministe et indépendante du langage, qui empêche le code IA de mauvaise qualité d'entrer dans votre dépôt – Rust, Node et TypeScript, open source.", "Une passerelle IA auto-hébergée sur Cloudflare Workers – chat web, CLI et API compatible OpenAI, dans votre propre compte Cloudflare.", "Une collection de packages TypeScript réutilisables pour créer des applications web : authentification, facturation, recherche, envoi de fichiers et localisation.", "Un site d'agence de booking pour artistes trance : roster, pages de sorties et formulaire de réservation.", "Le siddour Tehilat Hachem avec vocalisation complète et lecture à voix haute – siddurchabad.co.il.", "Un site d'artiste complet : sorties, label, podcast, dates et contact.", "Un dossier de presse numérique bilingue pour les organisateurs, avec PDF.", "Un site communautaire : des personnes, des liens, une communauté – en phase finale.", "Un lecteur radio israélien : infos, musique, religion et régional, au design rétro.", "Un agrégateur de flashs et d'articles des principaux sites d'info israéliens.", "Détecte les morceaux générés par IA à partir d'un lien ou d'un fichier WAV.", "Un groove kick+basse prêt sur un seul canal MIDI, avec Yahel Sherman.", "Détecte la tonalité et le BPM, les ajoute au nom du fichier, et une « baguette magique » ordonne le set.", "Trouve des dates en Europe, en Israël et aux Amériques et envoie les prises de contact.", "Une extension Chrome qui indique si un e-mail Gmail a été lu."],
+        stackT: "Technologies",
+        su: ["Outils de bureau, agents et traitement audio", "Plugins VST3 pour Ableton et toute DAW", "Sites, lecteurs et applications web", "Grands systèmes web", "Interfaces et sites, y compris RTL", "Applications de bureau pour Windows 11", "Transformer des outils Python en logiciels Windows autonomes", "Compilation de plugins et d'installateurs Setup.exe", "Automatisation sur Gmail et Google", "Mise en ligne de sites sur un domaine propre", "Interfaces avancées et systèmes de gestion", "Bases de données pour systèmes métier et CRM", "Traitement et lecture audio dans le navigateur", "Extensions pour le navigateur Chrome", "Traitement et conversion vidéo et audio", "Automatisation, scripts et installateurs", "Outils en ligne de commande rapides et sûrs", "Serveurs et API cloud sans gérer de serveur"],
+        contactT: "Parlons-en", contactP: "Site, système de promo, EPK, plugin ou système de gestion d'entreprise – dites-nous ce dont vous avez besoin et nous vous recontacterons.", mobile: "Mobile", office: "Bureau",
+        fName: "Nom complet", fPhone: "Téléphone", fMsg: "De quoi parle le projet ?", fConsent: "J'ai lu et j'accepte la politique de confidentialité", fSend: "Envoyer",
+        rights: "© 2026 Osmo Softwares · Tous droits réservés", docLinks: ["Politique de confidentialité", "Déclaration d'accessibilité", "Politique de cookies"],
+        ck: { text: "Nous utilisons des cookies pour assurer le bon fonctionnement du site, améliorer votre navigation et analyser son utilisation. Vous pouvez tout accepter, refuser les cookies non essentiels ou choisir vos paramètres.", accept: "Tout accepter", reject: "Essentiels uniquement", settings: "Paramètres", save: "Enregistrer mon choix", nec: "Essentiels", necD: "Nécessaires au fonctionnement du site – toujours actifs", ana: "Statistiques", anaD: "Nous aident à comprendre l'usage du site", mkt: "Marketing", mktD: "Contenus et publicités personnalisés", more: "Politique de cookies" },
+        a11y: { open: "Menu d'accessibilité", title: "Accessibilité", bigger: "Agrandir le texte", smaller: "Réduire le texte", contrast: "Contraste élevé", gray: "Niveaux de gris", links: "Souligner les liens", font: "Police lisible", anim: "Arrêter les animations", reset: "Réinitialiser", statement: "Déclaration d'accessibilité", close: "Fermer" },
+        langLabel: "Langue",
+        docs: {
+          privacy: ["Politique de confidentialité", [
+            "Osmo Softwares (« nous ») respecte la vie privée des visiteurs du site osmosoftwares.co.il. Cette politique explique quelles informations nous collectons, comment nous les utilisons et quels sont vos droits.",
+            "Informations collectées : les données que vous fournissez volontairement dans le formulaire de contact (nom, téléphone et message), ainsi que des informations techniques générales et des cookies selon votre choix dans le bandeau.",
+            "Utilisation : répondre à votre demande, fournir les services demandés, améliorer le site et respecter la loi. Nous ne vendons pas de données personnelles à des tiers.",
+            "Partage : les données peuvent être hébergées chez des prestataires (hébergement, e-mail, statistiques) tenus à la confidentialité, uniquement dans la mesure nécessaire.",
+            "Sécurité et conservation : nous prenons des mesures de sécurité raisonnables et ne conservons les données que le temps nécessaire aux finalités de leur collecte.",
+            "Vos droits : conformément à la loi israélienne de 1981 sur la protection de la vie privée, vous pouvez accéder à vos données, les rectifier ou les supprimer, et retirer votre consentement aux cookies à tout moment.",
+            "Contact : Osmo Softwares, mobile +972-54-6615619, bureau +972-4-6777810, e-mail rafi.osmo@gmail.com. Dernière mise à jour : décembre 2026."]],
+          a11y: ["Déclaration d'accessibilité", [
+            "Osmo Softwares s'engage à offrir un service égal à tous les visiteurs et rend ce site accessible aux personnes en situation de handicap, conformément à la loi israélienne sur l'égalité des droits des personnes handicapées et à ses règlements d'accessibilité des services (2013).",
+            "Le site suit la norme israélienne 5568 et les recommandations WCAG de niveau AA, et il est testé sur les navigateurs courants, sur ordinateur et mobile.",
+            "Adaptations réalisées : navigation complète au clavier et lien « Aller au contenu », structure de titres correcte, texte alternatif pour les images, champs de formulaire étiquetés, contraste des couleurs suffisant, compatibilité avec les lecteurs d'écran, et langue et sens de lecture adaptés à chaque langue du site.",
+            "Le menu d'accessibilité permet d'agrandir ou de réduire le texte, d'activer le contraste élevé ou les niveaux de gris, de souligner les liens, d'utiliser une police lisible et d'arrêter les animations.",
+            "Certaines parties, comme le contenu des sites externes liés, peuvent ne pas être entièrement accessibles. Nous améliorons l'accessibilité en continu.",
+            "Référent accessibilité : Rafael Osmo, +972-54-6615619, e-mail rafi.osmo@gmail.com. Vos retours et suggestions sont les bienvenus. Dernière mise à jour : décembre 2026."]],
+          cookies: ["Politique de cookies", [
+            "Les cookies sont de petits fichiers texte enregistrés dans votre navigateur qui permettent au site de mémoriser vos préférences.",
+            "Cookies essentiels : nécessaires au fonctionnement du site, par exemple pour mémoriser la langue, les réglages d'accessibilité et votre choix de cookies. Toujours actifs.",
+            "Cookies statistiques : nous aident à comprendre, de manière agrégée, l'utilisation du site. Uniquement avec votre accord.",
+            "Cookies marketing : servent à personnaliser les contenus et la publicité. Uniquement avec votre accord.",
+            "Vous pouvez modifier votre choix à tout moment via le bandeau cookies ou les paramètres de votre navigateur. Dernière mise à jour : décembre 2026."]]
+        }
+      }
+    };
+    const CH = {
+      he: { wa: "שיחה בוואטסאפ", waMsg: "שלום Osmo Software, אשמח לקבל הצעת מחיר לפרויקט", chat: "צ׳אט שירות לקוחות", title: "שירות לקוחות Osmo", online: "זמינים לשאלות", hello: "שלום! איך אפשר לעזור? אפשר לבחור נושא או לכתוב לנו.",
+        q: ["בקשת הצעת מחיר", "אילו שירותים אתם מציעים?", "כמה זמן לוקח פיתוח?", "תמיכה בפרויקט קיים", "שיחה עם נציג"],
+        a: ["בשמחה! ספרו לנו בקצרה על הפרויקט – סוג המערכת, מה חשוב לכם ומתי תרצו לעלות לאוויר. אפשר גם לשלוח את הפרטים ישירות בוואטסאפ ונחזור עם הצעת מחיר.",
+          "אנחנו מפתחים אתרים ומערכות ווב, מערכות CRM / ERP לעסקים, מערכות פרומו ו-EPK לאמנים, פלאגיני VST, כלי עזר ל-DJ וסוכנים חכמים מבוססי AI.",
+          "משך הפיתוח תלוי בהיקף הפרויקט. אחרי שיחת אפיון קצרה נחזור אליכם עם הערכת זמנים ומחיר מסודרת.",
+          "נשמח לעזור. כתבו כאן את שם הפרויקט ומה צריך לתקן או לשפר, או התקשרו ל-054-6615619.",
+          "אפשר להמשיך איתנו בוואטסאפ, או להתקשר: נייד 054-6615619, משרד 04-6777810."],
+        thanks: "תודה! ההודעה שלכם מוכנה לשליחה – לחצו על הכפתור והיא תישלח ישירות אלינו בוואטסאפ, ונחזור אליכם בהקדם.", ph: "כתבו הודעה…", send: "שליחה", toWa: "שליחה בוואטסאפ" },
+      en: { wa: "Chat on WhatsApp", waMsg: "Hello Osmo Software, I would like a quote for a project", chat: "Customer service chat", title: "Osmo customer service", online: "Here to help", hello: "Hi! How can we help? Pick a topic or write to us.",
+        q: ["Request a quote", "What services do you offer?", "How long does development take?", "Support for an existing project", "Talk to a person"],
+        a: ["Happy to help! Tell us briefly about the project – the type of system, what matters to you and when you'd like to launch. You can also send the details on WhatsApp and we'll come back with a quote.",
+          "We build websites and web systems, CRM / ERP systems for businesses, promo systems and EPKs for artists, VST plugins, DJ tools and AI-powered agents.",
+          "Timelines depend on the scope of the project. After a short discovery call we'll send you a clear time and price estimate.",
+          "We're glad to help. Write the project name and what needs fixing or improving here, or call +972-54-6615619.",
+          "You can continue with us on WhatsApp or call: mobile +972-54-6615619, office +972-4-6777810."],
+        thanks: "Thank you! Your message is ready – tap the button to send it straight to us on WhatsApp, and we'll get back to you soon.", ph: "Type a message…", send: "Send", toWa: "Send on WhatsApp" },
+      ru: { wa: "Написать в WhatsApp", waMsg: "Здравствуйте, Osmo Software! Хочу получить расчёт стоимости проекта", chat: "Чат поддержки клиентов", title: "Поддержка Osmo", online: "Готовы помочь", hello: "Здравствуйте! Чем можем помочь? Выберите тему или напишите нам.",
+        q: ["Запросить расчёт стоимости", "Какие услуги вы предлагаете?", "Сколько длится разработка?", "Поддержка существующего проекта", "Связаться с менеджером"],
+        a: ["С удовольствием! Кратко расскажите о проекте: тип системы, что для вас важно и когда планируете запуск. Можно также отправить детали в WhatsApp – мы пришлём расчёт.",
+          "Мы разрабатываем сайты и веб-системы, CRM / ERP для бизнеса, промо-системы и EPK для артистов, VST-плагины, инструменты для DJ и агентов на основе ИИ.",
+          "Сроки зависят от объёма проекта. После короткого обсуждения мы пришлём понятную оценку сроков и стоимости.",
+          "Будем рады помочь. Напишите здесь название проекта и что нужно исправить или улучшить, или позвоните: +972-54-6615619.",
+          "Можно продолжить в WhatsApp или позвонить: мобильный +972-54-6615619, офис +972-4-6777810."],
+        thanks: "Спасибо! Сообщение готово – нажмите кнопку, чтобы отправить его нам в WhatsApp, и мы скоро ответим.", ph: "Введите сообщение…", send: "Отправить", toWa: "Отправить в WhatsApp" },
+      ar: { wa: "محادثة عبر واتساب", waMsg: "مرحبًا Osmo Software، أرغب في الحصول على عرض سعر لمشروع", chat: "محادثة خدمة العملاء", title: "خدمة عملاء Osmo", online: "جاهزون للمساعدة", hello: "مرحبًا! كيف يمكننا المساعدة؟ اختاروا موضوعًا أو اكتبوا لنا.",
+        q: ["طلب عرض سعر", "ما الخدمات التي تقدمونها؟", "كم يستغرق التطوير؟", "دعم لمشروع قائم", "التحدث مع ممثل"],
+        a: ["بكل سرور! أخبرونا باختصار عن المشروع: نوع النظام وما يهمكم وموعد الإطلاق المطلوب. يمكنكم أيضًا إرسال التفاصيل عبر واتساب وسنعود إليكم بعرض سعر.",
+          "نطوّر مواقع وأنظمة ويب، وأنظمة CRM / ERP للأعمال، وأنظمة ترويج وملفات EPK للفنانين، وإضافات VST، وأدوات للدي جي، ووكلاء أذكياء قائمين على الذكاء الاصطناعي.",
+          "تعتمد مدة التطوير على حجم المشروع. بعد مكالمة تخطيط قصيرة سنرسل لكم تقديرًا واضحًا للوقت والسعر.",
+          "يسعدنا المساعدة. اكتبوا هنا اسم المشروع وما يجب إصلاحه أو تحسينه، أو اتصلوا على ‎+972-54-6615619.",
+          "يمكنكم المتابعة معنا عبر واتساب أو الاتصال: جوال ‎+972-54-6615619، مكتب ‎+972-4-6777810."],
+        thanks: "شكرًا! رسالتكم جاهزة – اضغطوا على الزر لإرسالها إلينا مباشرة عبر واتساب، وسنعود إليكم قريبًا.", ph: "اكتبوا رسالة…", send: "إرسال", toWa: "إرسال عبر واتساب" },
+      fr: { wa: "Discuter sur WhatsApp", waMsg: "Bonjour Osmo Software, je souhaite un devis pour un projet", chat: "Chat service client", title: "Service client Osmo", online: "À votre écoute", hello: "Bonjour ! Comment pouvons-nous vous aider ? Choisissez un sujet ou écrivez-nous.",
+        q: ["Demander un devis", "Quels services proposez-vous ?", "Combien de temps dure un développement ?", "Support d'un projet existant", "Parler à un conseiller"],
+        a: ["Avec plaisir ! Décrivez brièvement votre projet : le type de système, ce qui compte pour vous et la date de lancement souhaitée. Vous pouvez aussi envoyer les détails sur WhatsApp et nous reviendrons vers vous avec un devis.",
+          "Nous développons des sites et systèmes web, des CRM / ERP pour les entreprises, des systèmes de promo et des EPK pour artistes, des plugins VST, des outils DJ et des agents basés sur l'IA.",
+          "Les délais dépendent de l'ampleur du projet. Après un court échange de cadrage, nous vous envoyons une estimation claire des délais et du prix.",
+          "Avec plaisir. Indiquez ici le nom du projet et ce qu'il faut corriger ou améliorer, ou appelez le +972-54-6615619.",
+          "Vous pouvez continuer avec nous sur WhatsApp ou appeler : mobile +972-54-6615619, bureau +972-4-6777810."],
+        thanks: "Merci ! Votre message est prêt – appuyez sur le bouton pour nous l'envoyer directement sur WhatsApp, et nous vous répondrons rapidement.", ph: "Écrivez un message…", send: "Envoyer", toWa: "Envoyer sur WhatsApp" }
+    };
+    const lang = this.state.lang, t = TX[lang], S = this.state, set = (o) => this.setState(o);
+    const rtl = t.dir === 'rtl';
+    const langs = [['he', 'עב'], ['en', 'EN'], ['ru', 'RU'], ['ar', 'ع'], ['fr', 'FR']].map(([code, short]) => ({
+      code, short, name: TX[code].langName, on: code === lang, pick: () => set({ lang: code }),
+      style: 'min-width:40px;min-height:36px;padding:0 10px;border-radius:999px;border:0;font:700 14px Assistant,Arial,sans-serif;cursor:pointer;' + (code === lang ? 'background:linear-gradient(90deg,#9333EA,#2563EB);color:#fff' : 'background:transparent;color:#fff')
+    }));
+    const pts = (a) => a.map(([a1, b1]) => ({ a: a1, b: b1 }));
+    const featured = [
+      { kicker: t.reversal.kicker, name: 'Reversal Agency', desc: t.reversal.desc, points: pts(t.reversal.points), url: 'https://reversalagency.com', cta: t.enter },
+      { kicker: t.siddur.kicker, name: t.siddur.name, desc: t.siddur.desc, points: pts(t.siddur.points), url: 'https://siddurchabad.co.il', cta: t.enterSiddur }
+    ];
+    const liveSmall = [
+      { name: t.rafael.name, desc: t.rafael.desc, url: 'https://www.rafaelosmo.com/' },
+      { name: t.epk.name, desc: t.epk.desc, url: 'https://www.rafaelosmo.com/epk/' }
+    ];
+    const promo = [
+      Object.assign({}, t.releases, { url: 'https://www.reversalagency.com/releases/', points: pts(t.releases.points) }),
+      Object.assign({}, t.epkP, { url: 'https://www.rafaelosmo.com/epk/', points: pts(t.epkP.points) })
+    ];
+    const META = [
+      ['biz', 1, 'images/kablan.jpg'], ['web', 1, 'images/kanyon.jpg'],
+      ['dev', 0, 'images/slopgate.jpg'], ['dev', 0, 'images/vibeflare.jpg'], ['dev', 0, 'images/openprim.jpg'],
+      ['web', 0, 'images/reversal.jpg'], ['web', 0, 'images/siddur.jpg'],
+      ['web', 0, 'images/rafael.jpg'], ['web', 0, 'images/epk.jpg'],
+      ['web', 1, 'images/clicka.jpg'], ['web', 1, 'images/radio.jpg'],
+      ['web', 1, 'images/mivzak.jpg'], ['ai', 1, 'images/aidet.jpg'],
+      ['vst', 1, 'images/dualcore.jpg'], ['desktop', 1, 'images/keybpm.jpg'],
+      ['ai', 1, 'images/booking.jpg'], ['ai', 1, 'images/mailtrk.jpg']
+    ];
+    const all = META.map(([cat, dev, img], i) => ({
+      cat, img, name: t.pn[i].toUpperCase(), desc: t.pd[i], catLabel: t.cats[cat], badge: dev ? t.dev : t.live,
+      badgeStyle: 'padding:2px 10px;border-radius:999px;' + (dev ? 'background:rgba(168,85,247,.2);color:#E9D5FF' : 'background:rgba(34,211,238,.16);color:#A5F3FC')
+    }));
+    const cur = S.cat;
+    const shownList = cur === 'all' ? all : all.filter(p => p.cat === cur);
+    const filters = ['all'].concat(Object.keys(t.cats)).map(k => ({
+      label: k === 'all' ? t.all : t.cats[k], on: k === cur,
+      count: k === 'all' ? all.length : all.filter(p => p.cat === k).length,
+      pick: () => set({ cat: k }),
+      style: 'min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;' + (k === cur ? 'background:linear-gradient(90deg,#9333EA,#2563EB);color:#fff;border:1.5px solid transparent' : 'background:rgba(255,255,255,.04);color:#fff;border:1.5px solid rgba(167,139,250,.4)')
+    }));
+    const moving = shownList.length >= 2;
+    const loop = moving ? (function (l) { while (l.length < 6) l = l.concat(shownList); return l.concat(l); })(shownList.slice()) : shownList;
+    const names = ['Python', 'C++ / JUCE', 'JavaScript', 'TypeScript', 'HTML / CSS', 'Electron / Node', 'PyInstaller', 'CMake', 'Apps Script', 'GitHub Pages', 'React', 'SQL', 'Web Audio API', 'Chrome Extensions', 'FFmpeg', 'PowerShell / Bash', 'Rust', 'Cloudflare Workers'];
+    const tg = (key) => () => set({ [key]: !S[key] });
+    const optStyle = (on) => 'min-height:48px;padding:6px 8px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;' + (on ? 'background:#0055A0;color:#fff;border:2px solid #0055A0' : 'background:#F4F6F9;color:#111;border:2px solid #D5DAE1');
+    const a11yOpts = [
+      { label: t.a11y.bigger + ' +', on: S.size > 0, act: () => set({ size: Math.min(3, S.size + 1) }) },
+      { label: t.a11y.smaller + ' −', on: false, act: () => set({ size: Math.max(0, S.size - 1) }) },
+      { label: t.a11y.contrast, on: S.hc, act: tg('hc') },
+      { label: t.a11y.gray, on: S.gray, act: tg('gray') },
+      { label: t.a11y.links, on: S.links, act: tg('links') },
+      { label: t.a11y.font, on: S.font, act: tg('font') },
+      { label: t.a11y.anim, on: S.noanim, act: tg('noanim') },
+      { label: t.a11y.reset, on: false, act: () => set({ size: 0, hc: false, gray: false, links: false, font: false, noanim: false }) }
+    ].map(o => Object.assign(o, { style: optStyle(o.on) }));
+    const c = CH[lang];
+    const bubble = (me) => 'max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.55;' + (me ? 'align-self:flex-end;background:#0077A8;color:#fff' : 'align-self:flex-start;background:#fff;color:#111;border:1px solid #E1E5EA');
+    const wa = (txt) => 'https://wa.me/972546615619?text=' + encodeURIComponent(txt);
+    const msgs = [{ me: false, text: c.hello }].concat(S.msgs.map(m => ({ me: m.me, wa: !!m.wa,
+        waHref: wa(m.waText != null ? c.waMsg.split(',')[0] + ',\n' + m.waText : m.waQ != null ? c.waMsg.split(',')[0] + ' – ' + c.q[m.waQ] : c.waMsg),
+        text: m.text != null ? m.text : m.q != null ? c.q[m.q] : m.a != null ? c.a[m.a] : c.thanks })))
+      .map(m => Object.assign(m, { style: bubble(m.me) }));
+    const sendChat = () => { const v = (S.chatInput || '').trim(); if (!v) return; set({ chatInput: '', msgs: S.msgs.concat([{ me: true, text: v }, { me: false, thanks: true, wa: true, waText: v }]) }); };
+    const ICONS = {"biz": "M10 3h4v4h-4z M4 17h4v4H4z M16 17h4v4h-4z M12 7v5 M6 17v-3h12v3", "dev": "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16", "web": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18", "vst": "M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4", "desktop": "M4 15v-3a8 8 0 0 1 16 0v3 M4 15h3v6H4z M17 15h3v6h-3z", "ai": "M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"};
+    const docKeys = ['privacy', 'a11y', 'cookies'];
+    const doc = S.doc ? t.docs[S.doc] : null;
+    return {
+      t, lang, langs, navLabel: t.nav[0], adv: pts(t.adv),
+      heroVars: rtl ? '--hd:270deg;--hp:left' : '--hd:90deg;--hp:right',
+      services: Object.keys(t.cats).map(k => ({ label: t.cats[k], icon: ICONS[k], pick: () => set({ cat: k }) })),
+      fontStack: lang === 'ar' ? "'Noto Sans Arabic',Assistant,sans-serif" : lang === 'ru' ? "'Noto Sans',Arial,sans-serif" : "Assistant,'Noto Sans',Arial,sans-serif",
+      rootClass: [S.hc && 'hc', S.links && 'ul', S.font && 'rf', S.noanim && 'na'].filter(Boolean).join(' '),
+      zoom: String([1, 1.12, 1.25, 1.4][S.size]), filter: S.gray ? 'grayscale(1)' : 'none',
+      nav: ['#about', '#live', '#promo', '#projects', '#stack'].map((href, i) => ({ href, label: t.nav[i] })),
+      stats: [{ value: '25+', label: t.stats[0] }, { value: String(featured.length + liveSmall.length + 1), label: t.stats[1] }, { value: String(promo.length), label: t.stats[2] }, { value: String(all.length), label: t.stats[3] }],
+      featured, liveSmall, promo, filters, loop,
+      trackClass: 'track' + (rtl ? '' : ' ltr') + (moving ? '' : ' still'),
+      stack: names.map((name, i) => ({ name, use: t.su[i] })),
+      docLinks: docKeys.map((k, i) => ({ label: t.docLinks[i], open: () => set({ doc: k }) })),
+      a11yOpen: S.a11yOpen, toggleA11y: tg('a11yOpen'), a11yOpts, openA11yDoc: () => set({ doc: 'a11y', a11yOpen: false }),
+      showCookie: S.cookie !== 'done', ckSettings: S.cookie === 'settings', ana: S.ana, mkt: S.mkt,
+      toggleAna: tg('ana'), toggleMkt: tg('mkt'),
+      ckAccept: () => set({ cookie: 'done', ana: true, mkt: true }),
+      ckReject: () => set({ cookie: 'done', ana: false, mkt: false }),
+      ckSecond: S.cookie === 'settings' ? () => set({ cookie: 'done' }) : () => set({ cookie: 'settings' }),
+      ckSecondLabel: S.cookie === 'settings' ? t.ck.save : t.ck.settings,
+      openCookieDoc: () => set({ doc: 'cookies' }),
+      c, waUrl: 'https://wa.me/972546615619?text=' + encodeURIComponent(c.waMsg),
+      chatOpen: S.chatOpen, toggleChat: tg('chatOpen'), msgs, chatInput: S.chatInput, sendChat,
+      onChatInput: (e) => set({ chatInput: e.target.value }), onChatKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } },
+      quick: c.q.map((label, i) => ({ label, pick: () => set({ msgs: S.msgs.concat([{ me: true, q: i }, { me: false, a: i, wa: true, waQ: i }]) }) })),
+      showDoc: !!doc, docTitle: doc ? doc[0] : '', docBody: doc ? doc[1] : [], closeDoc: () => set({ doc: null })
+    };
+  }
+}
+
+const H = (v) => String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let REG = [];
+const comp = new Component({});
+try { const saved = JSON.parse(localStorage.getItem("osmo-prefs") || "{}"); Object.assign(comp.state, saved); } catch (e) {}
+function view(V) {
+  const h = H, reg = (fn) => { REG.push(fn); return REG.length - 1; };
+  with (V) { return `<div>
+<div dir="${h(t.dir)}" lang="${h(lang)}" class="${h(rootClass)}" style="font-family:${h(fontStack)};color:#E5E7F5;background:#080A18;position:relative;zoom:${h(zoom)};filter:${h(filter)}">
+<a href="#main" class="skip">${h(t.skip)}</a>
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(8,10,24,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(167,139,250,.18)">
+<nav aria-label="${h(navLabel)}" style="max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 30px">
+<a href="#top" dir="ltr" aria-label="Osmo Softwares" style="display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none">
+<svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset=".55" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle cx="18" cy="20" r="13" fill="none" stroke="url(#lg)" stroke-width="7"/><path d="M58 9.5c-2.5-2.6-6-3.5-9.5-3.5-5.5 0-9.5 2.8-9.5 7.2 0 9.3 18.5 4.6 18.5 13.6 0 4.4-4.2 7.2-9.8 7.2-4 0-7.6-1.3-10.2-4" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round"/></svg>
+<span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:27px;font-weight:800;letter-spacing:.02em">OSMO</span><span style="font-size:11.5px;font-weight:300;letter-spacing:.42em;margin-top:4px;color:#D8DCF0">SOFTWARES</span></span>
+</a>
+<span aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.15)"></span>
+<div style="display:flex;flex-wrap:wrap;gap:26px;margin-inline-start:auto;font-size:17px;font-weight:600">
+${(nav||[]).map((n)=>`<a href="${h(n.href)}" style="color:#fff;padding:6px 0">${h(n.label)}</a>`).join("")}
+</div>
+<div role="group" aria-label="${h(t.langLabel)}" style="display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(167,139,250,.25)">
+${(langs||[]).map((lg)=>`<button type="button" lang="${h(lg.code)}" aria-label="${h(lg.name)}" aria-pressed="${h(lg.on)}" data-on="${reg(lg.pick)}" style="${h(lg.style)}">${h(lg.short)}</button>`).join("")}
+</div>
+<a href="#contact" style="display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:1.5px solid #A78BFA;color:#fff;font-weight:700;font-size:16px;text-decoration:none">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 L3 10.5 L10 13.5 L13.5 21 Z"/><path d="M21 3 L10 13.5"/></svg>${h(t.talk)}</a>
+</nav>
+</header>
+
+<main id="main">
+<section id="top" class="hero" style="${h(heroVars)}">
+<div style="max-width:1280px;margin:0 auto;padding:120px 28px 70px;display:flex;flex-direction:column;gap:56px">
+<div style="max-width:660px;display:flex;flex-direction:column;gap:22px">
+<div dir="ltr" style="display:flex;align-items:center;gap:16px;align-self:flex-start;font-size:15px;font-weight:600;letter-spacing:.24em;color:#E5E7F5"><span aria-hidden="true" style="width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,#A855F7,#22D3EE)"></span>SOFTWARE &amp; AI STUDIO</div>
+<h1 dir="ltr" style="margin:0;font-size:76px;font-weight:800;line-height:1.02;color:#fff;letter-spacing:.01em;text-align:start">OSMO <span class="grad">SOFTWARE</span></h1>
+<p style="margin:0;font-size:21px;line-height:1.7;color:#D3D8EA">${h(t.heroSub)}</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
+<a href="#live" style="display:flex;align-items:center;gap:10px;padding:15px 32px;border-radius:999px;background:linear-gradient(90deg,#9333EA,#6D28D9);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(147,51,234,.7)">${h(t.heroBtn1)} ${h(t.arrow)}</a>
+<a href="#contact" style="display:flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);color:#fff;font-weight:600;font-size:18px;text-decoration:none">${h(t.heroBtn2)}</a>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px">
+${(services||[]).map((sv)=>`
+<a href="#projects" data-on="${reg(sv.pick)}" class="glass lift" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 14px;text-align:center;color:#fff;text-decoration:none;background:rgba(14,16,40,.72);backdrop-filter:blur(8px)">
+<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#sg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><path d="${h(sv.icon)}"/></svg>
+<span style="font-size:17px;font-weight:700">${h(sv.label)}</span>
+</a>
+`).join("")}
+</div>
+</div>
+</section>
+
+<section id="about" style="max-width:1280px;margin:0 auto;padding:100px 28px 70px;display:flex;flex-wrap:wrap;gap:44px">
+<div style="flex:0 0 250px"><h2 class="ttl">${h(t.aboutT)}</h2></div>
+<div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:44px">
+<p style="margin:0;font-size:20px;line-height:1.8;color:#D3D8EA">${h(t.aboutP)}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px">
+${(stats||[]).map((s)=>`
+<div class="glass" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 14px;text-align:center"><div dir="ltr" class="grad" style="font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums">${h(s.value)}</div><div style="font-size:16px;font-weight:600;color:#D3D8EA">${h(s.label)}</div></div>
+`).join("")}
+</div>
+</div>
+</section>
+
+<section id="live" style="max-width:1280px;margin:0 auto;padding:40px 28px 100px;display:flex;flex-wrap:wrap;gap:44px">
+<div style="flex:0 0 250px;display:flex;flex-direction:column;gap:12px"><h2 class="ttl">${h(t.liveT)}</h2><p style="margin:0;color:#AEB5CC;font-size:17px;line-height:1.6">${h(t.liveP)}</p></div>
+<div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:24px">
+${(featured||[]).map((f)=>`
+<a href="${h(f.url)}" target="_blank" rel="noopener" class="glass lift" style="display:flex;flex-wrap:wrap;gap:32px;padding:32px;color:#fff;text-decoration:none">
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:14px;font-weight:700;color:#D8B4FE">${h(f.kicker)}</div>
+<h3 style="margin:0;font-size:32px;font-weight:800;line-height:1.15">${h(f.name)}</h3>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#D3D8EA">${h(f.desc)}</p>
+<span style="margin-top:6px;color:#67E8F9;font-weight:700;font-size:17px">${h(f.cta)} ${h(t.arrow)}</span>
+</div>
+<ul style="flex:1 1 280px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+${(f.points||[]).map((pt)=>`<li style="display:flex;gap:12px;align-items:flex-start"><span aria-hidden="true" style="flex:0 0 9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#C084FC,#22D3EE);margin-top:9px"></span><span style="font-size:16px;line-height:1.55;color:#E5E7F5"><b>${h(pt.a)}</b> – ${h(pt.b)}</span></li>`).join("")}
+</ul>
+</a>
+`).join("")}
+<a href="https://theclicka.net" target="_blank" rel="noopener" class="glass lift" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:26px 32px;color:#fff;text-decoration:none">
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><h3 style="margin:0;font-size:26px;font-weight:800">${h(t.clicka.name)}</h3><span style="padding:3px 12px;border-radius:999px;background:rgba(168,85,247,.2);color:#E9D5FF;font-size:14px;font-weight:700">${h(t.finalDev)}</span></div><p style="margin:0;font-size:16px;line-height:1.6;color:#D3D8EA">${h(t.clicka.desc)}</p></div>
+<span style="color:#67E8F9;font-weight:700;font-size:17px">${h(t.enter)} ${h(t.arrow)}</span>
+</a>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+${(liveSmall||[]).map((w)=>`
+<a href="${h(w.url)}" target="_blank" rel="noopener" class="glass lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:#fff;text-decoration:none">
+<h3 style="margin:0;font-size:24px;font-weight:800">${h(w.name)}</h3><p style="margin:0;font-size:16px;line-height:1.6;color:#D3D8EA">${h(w.desc)}</p><span style="color:#67E8F9;font-weight:700">${h(t.enter)} ${h(t.arrow)}</span>
+</a>
+`).join("")}
+</div>
+</div>
+</section>
+
+<section id="promo" style="background:radial-gradient(800px 400px at 85% 0%,rgba(124,58,237,.22),transparent 70%),radial-gradient(700px 400px at 10% 100%,rgba(34,211,238,.12),transparent 70%),#0C0E22;border-top:1px solid rgba(167,139,250,.15);border-bottom:1px solid rgba(167,139,250,.15)">
+<div style="max-width:1280px;margin:0 auto;padding:100px 28px;display:flex;flex-wrap:wrap;gap:44px">
+<div style="flex:0 0 250px;display:flex;flex-direction:column;gap:12px"><h2 class="ttl">${h(t.promoT)}</h2><p style="margin:0;color:#AEB5CC;font-size:17px;line-height:1.6">${h(t.promoP)}</p></div>
+<div style="flex:1 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+${(promo||[]).map((pr)=>`
+<a href="${h(pr.url)}" target="_blank" rel="noopener" class="glass lift" style="display:flex;flex-direction:column;gap:14px;padding:32px;color:#fff;text-decoration:none">
+<div style="font-size:14px;font-weight:700;color:#D8B4FE">${h(pr.kicker)}</div>
+<h3 style="margin:0;font-size:28px;font-weight:800;line-height:1.15">${h(pr.name)}</h3>
+<p style="margin:0;font-size:16.5px;line-height:1.7;color:#D3D8EA">${h(pr.desc)}</p>
+<ul style="margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex-grow:1">
+${(pr.points||[]).map((pt)=>`<li style="display:flex;gap:12px;align-items:flex-start"><span aria-hidden="true" style="flex:0 0 9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#C084FC,#22D3EE);margin-top:8px"></span><span style="font-size:15.5px;line-height:1.5;color:#E5E7F5"><b>${h(pt.a)}</b> – ${h(pt.b)}</span></li>`).join("")}
+</ul>
+<span style="color:#67E8F9;font-weight:700;font-size:17px;margin-top:6px">${h(pr.cta)} ${h(t.arrow)}</span>
+</a>
+`).join("")}
+</div>
+</div>
+</section>
+
+<section id="advantages" style="max-width:1280px;margin:0 auto;padding:100px 28px 60px;display:flex;flex-wrap:wrap;gap:44px">
+<div style="flex:0 0 250px"><h2 class="ttl">${h(t.advT)}</h2></div>
+<div style="flex:1 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
+${(adv||[]).map((ad)=>`
+<div class="glass" style="display:flex;gap:16px;align-items:flex-start;padding:24px"><span aria-hidden="true" style="flex:0 0 12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#C084FC,#22D3EE);margin-top:8px"></span><div><h3 style="margin:0;font-size:20px;font-weight:800;color:#fff">${h(ad.a)}</h3><p style="margin:6px 0 0;font-size:16.5px;line-height:1.65;color:#D3D8EA">${h(ad.b)}</p></div></div>
+`).join("")}
+</div>
+</section>
+
+<section id="projects" style="max-width:1280px;margin:0 auto;padding:40px 28px 100px;display:flex;flex-wrap:wrap;gap:44px">
+<div style="flex:0 0 250px;display:flex;flex-direction:column;gap:12px"><h2 class="ttl">${h(t.projT)}</h2><p style="margin:0;color:#AEB5CC;font-size:17px;line-height:1.6">${h(t.projP)}</p></div>
+<div style="flex:1 1 640px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px">
+${(filters||[]).map((fl)=>`<button type="button" aria-pressed="${h(fl.on)}" data-on="${reg(fl.pick)}" style="${h(fl.style)}">${h(fl.label)} (${h(fl.count)})</button>`).join("")}
+</div>
+<div class="marq" style="overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)">
+<div class="${h(trackClass)}" style="display:flex;gap:24px;width:max-content;padding:10px">
+${(loop||[]).map((p)=>`
+<article class="glass" style="flex:0 0 300px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 0 20px;overflow:hidden">
+<img src="${h(p.img)}" alt="${h(p.name)}" style="width:300px;height:200px;object-fit:cover;display:block">
+<h3 dir="auto" style="margin:8px 14px 0;font-size:20px;font-weight:800;line-height:1.25;color:#fff">${h(p.name)}</h3>
+<p style="margin:0 16px;font-size:15.5px;line-height:1.5;color:#7DD3FC">${h(p.desc)}</p>
+<div style="display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:#AEB5CC">${h(p.catLabel)}<span style="${h(p.badgeStyle)}">${h(p.badge)}</span></div>
+</article>
+`).join("")}
+</div>
+</div>
+</div>
+</section>
+
+<section id="stack" style="background:#0C0E22;border-top:1px solid rgba(167,139,250,.15)">
+<div style="max-width:1280px;margin:0 auto;padding:90px 28px;display:flex;flex-wrap:wrap;gap:44px">
+<div style="flex:0 0 250px"><h2 class="ttl">${h(t.stackT)}</h2></div>
+<ul style="flex:1 1 640px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px">
+${(stack||[]).map((k)=>`<li class="glass" style="padding:18px 20px"><div dir="ltr" class="grad" style="font-size:19px;font-weight:800;text-align:start;display:inline-block">${h(k.name)}</div><div style="font-size:15px;line-height:1.5;color:#D3D8EA;margin-top:4px">${h(k.use)}</div></li>`).join("")}
+</ul>
+</div>
+</section>
+
+<section id="contact" style="background:radial-gradient(700px 320px at 15% 0%,rgba(124,58,237,.35),transparent 70%),radial-gradient(600px 300px at 90% 100%,rgba(34,211,238,.18),transparent 70%),#080A18">
+<div style="max-width:1280px;margin:0 auto;padding:100px 28px;display:flex;flex-wrap:wrap;gap:44px;align-items:flex-start">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 class="ttl">${h(t.contactT)}</h2>
+<p style="margin:0;font-size:19px;line-height:1.7;color:#D3D8EA">${h(t.contactP)}</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:16px;font-weight:600;color:#AEB5CC;min-width:80px">${h(t.mobile)}</span><a href="tel:0546615619" dir="ltr" style="font-size:30px;font-weight:800;color:#67E8F9">054-6615619</a></div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:16px;font-weight:600;color:#AEB5CC;min-width:80px">${h(t.office)}</span><a href="tel:046777810" dir="ltr" style="font-size:30px;font-weight:800;color:#67E8F9">04-6777810</a></div>
+</div>
+</div>
+<form aria-label="${h(t.contactT)}" class="glass" style="flex:1 1 460px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:28px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">${h(t.fName)}<input type="text" autocomplete="name" required style="min-height:46px;padding:0 14px;border:1px solid #5B5F8A;border-radius:10px;background:#0E1028;color:#fff;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">${h(t.fPhone)}<input type="tel" autocomplete="tel" required style="min-height:46px;padding:0 14px;border:1px solid #5B5F8A;border-radius:10px;background:#0E1028;color:#fff;font:inherit"></label>
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">${h(t.fMsg)}<textarea rows="4" style="padding:12px 14px;border:1px solid #5B5F8A;border-radius:10px;background:#0E1028;color:#fff;font:inherit;resize:vertical"></textarea></label>
+<label style="grid-column:1 / -1;display:flex;gap:10px;align-items:center;font-size:15px;color:#D3D8EA"><input type="checkbox" required style="width:20px;height:20px;accent-color:#A855F7">${h(t.fConsent)}</label>
+<button type="button" style="grid-column:1 / -1;justify-self:start;min-height:48px;padding:0 36px;border:0;border-radius:999px;background:linear-gradient(90deg,#9333EA,#6D28D9);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer">${h(t.fSend)}</button>
+</form>
+</div>
+</section>
+</main>
+
+<footer style="background:#06070F;border-top:1px solid rgba(167,139,250,.15)">
+<div style="max-width:1280px;margin:0 auto;padding:22px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-size:14px;color:#AEB5CC">
+<span>${h(t.rights)}</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px 20px">
+${(docLinks||[]).map((dl)=>`<button type="button" data-on="${reg(dl.open)}" style="background:none;border:0;padding:6px 0;color:#D3D8EA;font:inherit;text-decoration:underline;cursor:pointer">${h(dl.label)}</button>`).join("")}
+</div>
+<span dir="ltr">osmosoftwares.co.il</span>
+</div>
+</footer>
+</div>
+
+<button type="button" aria-label="${h(t.a11y.open)}" aria-expanded="${h(a11yOpen)}" data-on="${reg(toggleA11y)}" style="position:fixed;left:16px;top:50%;z-index:47;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#7C3AED,#2563EB);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.4)">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2" fill="#fff" stroke="none"/><path d="M5 8 L12 9.5 L19 8 M12 9.5 V14 M12 14 L8.5 21 M12 14 L15.5 21"/></svg>
+</button>
+${(a11yOpen)?`
+<div role="dialog" aria-label="${h(t.a11y.title)}" dir="${h(t.dir)}" lang="${h(lang)}" style="position:fixed;left:80px;top:50%;transform:translateY(-50%);z-index:47;width:300px;max-height:80vh;overflow:auto;background:#fff;color:#111;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:${h(fontStack)};padding:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0;font-size:20px">${h(t.a11y.title)}</h2><button type="button" data-on="${reg(toggleA11y)}" aria-label="${h(t.a11y.close)}" style="width:36px;height:36px;border:0;border-radius:8px;background:#F1F3F6;font-size:18px;cursor:pointer">✕</button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+${(a11yOpts||[]).map((o)=>`<button type="button" aria-pressed="${h(o.on)}" data-on="${reg(o.act)}" style="${h(o.style)}">${h(o.label)}</button>`).join("")}
+</div>
+<button type="button" data-on="${reg(openA11yDoc)}" style="margin-top:12px;width:100%;min-height:44px;border:0;background:none;color:#0055A0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">${h(t.a11y.statement)}</button>
+</div>
+`:""}
+
+<a href="${h(waUrl)}" target="_blank" rel="noopener" aria-label="${h(c.wa)}" style="position:fixed;right:24px;bottom:98px;z-index:44;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#128C4A;color:#fff;font:700 16px Assistant,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5.3 16.2 A8.5 8.5 0 1 1 8 18.8 Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.5-1.6-1.1-2.1-2.1l.8-1-1-2Z" fill="#fff" stroke="none"/></svg>
+<span dir="ltr">WhatsApp</span></a>
+<button type="button" aria-label="${h(c.chat)}" aria-expanded="${h(chatOpen)}" data-on="${reg(toggleChat)}" style="position:fixed;right:24px;bottom:24px;z-index:44;width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,#9333EA,#06B6D4);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.4)">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+</button>
+${(chatOpen)?`
+<div role="dialog" aria-label="${h(c.title)}" dir="${h(t.dir)}" lang="${h(lang)}" style="position:fixed;right:96px;bottom:24px;z-index:44;width:370px;max-width:calc(100vw - 120px);height:540px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:#fff;color:#111;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:${h(fontStack)}">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(90deg,#1E1243,#0E1A3A);color:#fff">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3 L35 11.5 L35 28.5" stroke="#00A7E3"/><path d="M35 28.5 L20 37 L5 28.5" stroke="#E2007A"/><path d="M5 28.5 L5 11.5 L20 3" stroke="#FFFFFF"/><circle cx="20" cy="20" r="7" stroke="#00A7E3"/></svg>
+<div style="flex:1;display:flex;flex-direction:column"><b style="font-size:16px">${h(c.title)}</b><span style="font-size:13px;color:#B8F5CF">● ${h(c.online)}</span></div>
+<button type="button" data-on="${reg(toggleChat)}" aria-label="${h(t.a11y.close)}" style="width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer">✕</button>
+</div>
+<div role="log" aria-live="polite" style="flex:1;overflow:auto;display:flex;flex-direction:column-reverse;padding:14px;background:#F4F6F9">
+<div style="display:flex;flex-direction:column;gap:10px">
+${(msgs||[]).map((m)=>`
+<div style="${h(m.style)}">${h(m.text)}${(m.wa)?`<a href="${h(m.waHref)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:#128C4A;color:#fff;font-weight:700;text-decoration:none">${h(c.toWa)} ${h(t.arrow)}</a>`:""}</div>
+`).join("")}
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+${(quick||[]).map((qr)=>`<button type="button" data-on="${reg(qr.pick)}" style="min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid #0077A8;background:#fff;color:#005A80;font:inherit;font-size:14px;font-weight:600;cursor:pointer">${h(qr.label)}</button>`).join("")}
+</div>
+</div>
+</div>
+<div style="display:flex;gap:8px;padding:12px;border-top:1px solid #E3E6EB">
+<label style="flex:1;display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${h(c.ph)}</span><input type="text" id="chatIn" placeholder="${h(c.ph)}" style="flex:1;min-height:44px;padding:0 14px;border:1.5px solid #C9CED6;border-radius:999px;font:inherit;font-size:15px"></label>
+<button type="button" data-send="1" style="min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0077A8;color:#fff;font:inherit;font-weight:700;cursor:pointer">${h(c.send)}</button>
+</div>
+</div>
+`:""}
+
+${(showCookie)?`
+<div role="dialog" aria-label="Cookies" dir="${h(t.dir)}" lang="${h(lang)}" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:45;max-width:980px;margin:0 auto;background:#12142E;color:#E5E7F5;border:1px solid rgba(167,139,250,.35);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:20px 24px;font-family:${h(fontStack)};display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:15.5px;line-height:1.6">${h(t.ck.text)} <button type="button" data-on="${reg(openCookieDoc)}" style="background:none;border:0;padding:0;color:#7DD3FC;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">${h(t.ck.more)}</button></p>
+${(ckSettings)?`
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid rgba(167,139,250,.3);border-radius:10px"><input type="checkbox" checked disabled style="width:20px;height:20px;margin-top:2px"><span><b>${h(t.ck.nec)}</b><br><span style="font-size:13.5px;color:#C3C8DA">${h(t.ck.necD)}</span></span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid rgba(167,139,250,.3);border-radius:10px"><input type="checkbox" ${ana?"checked":""} data-on="${reg(toggleAna)}" style="width:20px;height:20px;margin-top:2px;accent-color:#A855F7"><span><b>${h(t.ck.ana)}</b><br><span style="font-size:13.5px;color:#C3C8DA">${h(t.ck.anaD)}</span></span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid rgba(167,139,250,.3);border-radius:10px"><input type="checkbox" ${mkt?"checked":""} data-on="${reg(toggleMkt)}" style="width:20px;height:20px;margin-top:2px;accent-color:#A855F7"><span><b>${h(t.ck.mkt)}</b><br><span style="font-size:13.5px;color:#C3C8DA">${h(t.ck.mktD)}</span></span></label>
+</div>
+`:""}
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" data-on="${reg(ckAccept)}" style="min-height:44px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(90deg,#9333EA,#6D28D9);color:#fff;font:inherit;font-weight:700;cursor:pointer">${h(t.ck.accept)}</button>
+<button type="button" data-on="${reg(ckReject)}" style="min-height:44px;padding:0 22px;border:1.5px solid #fff;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer">${h(t.ck.reject)}</button>
+<button type="button" data-on="${reg(ckSecond)}" style="min-height:44px;padding:0 22px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer">${h(ckSecondLabel)}</button>
+</div>
+</div>
+`:""}
+
+${(showDoc)?`
+<div style="position:fixed;inset:0;z-index:60;background:rgba(6,12,26,.7);display:flex;align-items:center;justify-content:center;padding:20px">
+<div role="dialog" aria-modal="true" aria-labelledby="doc-title" dir="${h(t.dir)}" lang="${h(lang)}" style="width:100%;max-width:760px;max-height:85vh;overflow:auto;background:#fff;color:#111;border-radius:16px;padding:32px;font-family:${h(fontStack)}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px"><h2 id="doc-title" class="ttl" style="font-size:30px;color:#111">${h(docTitle)}</h2><button type="button" data-on="${reg(closeDoc)}" aria-label="${h(t.a11y.close)}" style="flex:0 0 44px;height:44px;border:0;border-radius:10px;background:#F1F3F6;font-size:20px;cursor:pointer">✕</button></div>
+${(docBody||[]).map((para)=>`<p style="margin:0 0 14px;font-size:16.5px;line-height:1.75;color:#222">${h(para)}</p>`).join("")}
+</div>
+</div>
+`:""}
+</div>
+`; }
+}
+function render() {
+  REG = [];
+  const V = comp.renderVals();
+  const y = window.scrollY;
+  document.getElementById("app").innerHTML = view(V);
+  document.documentElement.lang = V.lang; document.documentElement.dir = V.t.dir;
+  window.scrollTo(0, y);
+  try { const s = comp.state; localStorage.setItem("osmo-prefs", JSON.stringify({lang: s.lang, cookie: s.cookie, ana: s.ana, mkt: s.mkt, size: s.size, hc: s.hc, gray: s.gray, links: s.links, font: s.font, noanim: s.noanim})); } catch (e) {}
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-on]");
+  if (el && REG[+el.dataset.on]) REG[+el.dataset.on](e);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.id === "chatIn" && e.key === "Enter") { e.preventDefault(); sendFromInput(); }
+  if (e.key === "Escape" && comp.state.doc) { comp.setState({ doc: null }); }
+});
+function sendFromInput() {
+  const el = document.getElementById("chatIn"); if (!el) return;
+  comp.state.chatInput = el.value; const V = comp.renderVals(); V.sendChat();
+  const again = document.getElementById("chatIn"); if (again) again.focus();
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-send]")) sendFromInput(); });
+render();
+</script>
+</body>
+</html>
