@@ -1,6 +1,6 @@
-# Osmo Softwares
+# Osmo Software
 
-The website of Osmo Softwares – software & AI studio: websites, artist promo systems, audio plugins and smart business systems.
+The website of Osmo Software – software & AI studio: websites, artist promo systems, audio plugins and smart business systems.
 
 Live: https://osmosoftwares.co.il
 
