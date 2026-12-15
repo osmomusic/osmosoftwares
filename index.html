@@ -2,7 +2,15 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Osmo Softwares">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F7FB">
 <title>Osmo Softwares – פיתוח תוכנה, אתרים ופתרונות AI</title>
 <meta name="description" content="Osmo Softwares – סטודיו לפיתוח אתרים, מערכות פרומו לאמנים, פלאגיני אודיו ומערכות חכמות לעסקים, בשילוב טכנולוגיות AI.">
@@ -77,8 +85,54 @@ body{margin:0;background:#F6F7FB}
 @media (max-width:900px){[data-two]{grid-template-columns:minmax(0,1fr)!important}[data-svc]{grid-template-columns:repeat(3,minmax(0,1fr))!important}#about .sec-h{position:static!important}}
 @media (max-width:520px){.hdr .lat[style*="font-size:20px"]{font-size:17px!important}.hdr .lat[style*="font-size:9.5px"]{display:none}.hdr nav{gap:10px!important;padding-inline:10px!important}.hdr .ibtn{width:38px;height:38px}.hdr [aria-haspopup] svg:last-child{display:none}.hdr .lat[style*="font-size:20px"]{font-size:16px!important}.hdr a[aria-label] > svg{width:30px;height:30px}.hdr nav > div:last-child{gap:5px!important}.hdr [aria-haspopup]{padding:0 9px!important}}
 @media (max-width:640px){[data-svc]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g2,.g3{grid-template-columns:minmax(0,1fr)}.sec{padding-block:72px}.wrap{padding-inline:18px}.flt,.stat-chip{display:none}.win{transform:none}.hero{padding-top:120px}}
+
+html{-webkit-text-size-adjust:100%}
+.app,.app *{-webkit-tap-highlight-color:transparent}
+.dock-only{display:none!important}
+.hdr{top:calc(12px + env(safe-area-inset-top))}
+@media (hover:none){.lift:hover{transform:none}.card:hover::before,.card:hover::after{opacity:0}.card:active{transform:scale(.985)}.btn:active{transform:scale(.97)}}
+@media (max-width:640px){
+.app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.hdr{width:calc(100% - 20px);top:calc(8px + env(safe-area-inset-top));border-radius:16px}
+.navwrap.open .talk{display:none!important}
+.hero{padding-top:104px;margin-top:-72px}
+.hero h1{font-size:clamp(46px,14vw,60px)!important}
+.hero .lead{font-size:17px!important}
+.hero .btn{flex:1 1 0;min-width:0;padding:0 14px;font-size:15.5px}
+.hstats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:14px 12px;border-radius:18px;background:var(--sf);border:1px solid var(--bd)}
+.hstats>div{align-items:center;text-align:center}.hstats .num{font-size:24px!important}.hstats span:last-child{font-size:12px!important}
+.hero-grid{gap:34px!important}
+[data-svc]{margin-top:44px!important;gap:12px!important}
+.ttl{font-size:clamp(30px,8.6vw,38px)}
+.lead{font-size:16.5px}
+.sec-h{margin-bottom:30px}
+.keep2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.keep2>.card{padding:20px 16px!important;min-height:0!important}.keep2 .num{font-size:40px!important}.keep2 .card div:last-child{font-size:13.5px!important}
+.card[data-two]{padding:24px 18px!important;gap:22px!important}
+#live .card,#promo .card,#advantages .card{padding:22px 18px!important}
+#contact .card{padding:26px 18px!important}
+#contact form{grid-template-columns:minmax(0,1fr)!important}
+#contact form .btn{width:100%;justify-self:stretch!important}
+.chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}.chips .chip{flex:0 0 auto;scroll-snap-align:start}
+.pcard{flex-basis:262px!important}.pcard img{height:164px!important}
+.dock{inset-inline:auto!important;left:50%!important;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom))!important;flex-direction:row!important;gap:6px!important;padding:6px;border-radius:22px;background:var(--hdr);border:1px solid var(--bd);box-shadow:0 18px 40px -16px rgba(15,23,42,.5);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.dock .fab{width:52px;height:48px;border-radius:16px;box-shadow:none}.dock-only{display:flex!important}
+.dock .fab:hover{transform:none}
+.sheet{inset-inline:10px!important;left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;border-radius:24px!important}
+.chatp{height:auto!important;top:calc(12px + env(safe-area-inset-top))!important;max-height:none!important}
+.ckbar{padding:18px!important}
+.sheet .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ckbar .btn{flex:1 1 auto}
+#footer-wrap,footer .wrap{justify-content:center;text-align:center}
+.card{backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.hero .btn{white-space:nowrap;padding:0 10px!important;font-size:15px!important}
+.navwrap.open .navlinks a{padding:12px 4px;font-size:17px;border-bottom:1px solid var(--bd)}.navwrap.open .navlinks a:last-child{border-bottom:0}
+.aur{filter:blur(50px);opacity:.8}
+}
 </style>
 
+<style>html{overflow-x:hidden}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -606,7 +660,7 @@ ${(isLight)?`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" 
 <a href="#live" class="btn btn-p mag" style="${h(arrowVar)}">${h(t.heroBtn1)} <span class="arr" aria-hidden="true">${h(t.arrow)}</span></a>
 <a href="#contact" class="btn btn-g mag">${h(t.heroBtn2)}</a>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:10px">
+<div class="hstats" style="display:flex;flex-wrap:wrap;gap:22px;margin-top:10px">
 ${(heroStats||[]).map((hs)=>`<div style="display:flex;flex-direction:column;gap:2px"><span dir="ltr" class="num" style="font-size:30px;font-weight:700;color:var(--tx);text-align:start">${h(hs.value)}</span><span style="font-size:13.5px;color:var(--mu);max-width:150px;line-height:1.35">${h(hs.label)}</span></div>`).join("")}
 </div>
 </div>
@@ -634,7 +688,7 @@ ${(services||[]).map((sv)=>`
 <section id="about" class="sec">
 <div class="wrap" style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start" data-two="1">
 <div class="sec-h" style="margin:0;position:sticky;top:110px"><h2 class="ttl">${h(t.aboutT)}</h2><p class="lead" style="color:var(--tx2)">${h(t.aboutP)}</p></div>
-<div class="g2">
+<div class="g2 keep2">
 ${(stats||[]).map((s)=>`
 <div class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:30px 26px;min-height:150px;justify-content:space-between"><div dir="ltr" class="num grad" style="font-size:58px;font-weight:700;line-height:1;letter-spacing:-.03em;text-align:start">${h(s.value)}</div><div style="font-size:15.5px;font-weight:600;color:var(--mu)">${h(s.label)}</div></div>
 `).join("")}
@@ -708,14 +762,14 @@ ${(adv||[]).map((ad)=>`
 <section id="projects" class="sec" style="padding-top:40px">
 <div class="wrap">
 <div class="sec-h"><h2 class="ttl">${h(t.projT)}</h2><p class="lead">${h(t.projP)}</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
+<div class="chips" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
 ${(filters||[]).map((fl)=>`<button type="button" class="chip" aria-pressed="${h(fl.on)}" data-on="${reg(fl.pick)}" style="${h(fl.style)}">${h(fl.label)} <span class="num" style="opacity:.65">${h(fl.count)}</span></button>`).join("")}
 </div>
 </div>
 <div class="marq" style="overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
 <div class="${h(trackClass)}" style="display:flex;gap:22px;width:max-content;padding:14px 22px 30px">
 ${(loop||[]).map((p)=>`
-<article class="card" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
+<article class="card pcard" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
 <img src="${h(p.img)}" alt="${h(p.name)}" style="width:100%;height:196px;object-fit:cover;display:block;border-radius:15px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 0"><span style="font-size:12.5px;font-weight:700;color:var(--mu)">${h(p.catLabel)}</span><span style="${h(p.badgeStyle)};font-weight:700">${h(p.badge)}</span></div>
 <h3 dir="auto" style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start">${h(p.name)}</h3>
@@ -761,14 +815,15 @@ ${(docLinks||[]).map((dl)=>`<button type="button" data-on="${reg(dl.open)}" styl
 </footer>
 </div>
 
-<div dir="${h(t.dir)}" style="position:fixed;inset-inline-end:22px;bottom:22px;z-index:47;display:flex;flex-direction:column;gap:10px">
+<div dir="${h(t.dir)}" class="dock" style="position:fixed;inset-inline-end:22px;bottom:22px;z-index:47;display:flex;flex-direction:column;gap:10px">
+<a href="tel:0546615619" class="fab dock-only" aria-label="${h(t.mobile)} 054-6615619" style="background:var(--sf2);color:var(--tx)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
 <button type="button" class="fab" aria-label="${h(t.a11y.open)}" aria-expanded="${h(a11yOpen)}" data-on="${reg(toggleA11y)}" style="background:var(--sf2);color:var(--tx);backdrop-filter:blur(14px)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M5 8 L12 9.5 L19 8 M12 9.5 V14 M12 14 L8.5 21 M12 14 L15.5 21"/></svg></button>
 <a href="${h(waUrl)}" target="_blank" rel="noopener" class="fab" aria-label="${h(c.wa)}" title="${h(c.wa)}" style="background:#15803D;border-color:transparent"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5.3 16.2 A8.5 8.5 0 1 1 8 18.8 Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.5-1.6-1.1-2.1-2.1l.8-1-1-2Z" fill="#fff" stroke="none"/></svg></a>
 <button type="button" class="fab" aria-label="${h(c.chat)}" aria-expanded="${h(chatOpen)}" data-on="${reg(toggleChat)}" style="background:var(--btn);border-color:transparent"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
 </div>
 
 ${(a11yOpen)?`
-<div role="dialog" aria-label="${h(t.a11y.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel" style="position:fixed;inset-inline-end:88px;bottom:22px;z-index:48;width:310px;max-width:calc(100vw - 104px);box-sizing:border-box;padding:18px;font-family:${h(fontStack)}">
+<div role="dialog" aria-label="${h(t.a11y.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet" style="position:fixed;inset-inline-end:88px;bottom:22px;z-index:48;width:310px;max-width:calc(100vw - 104px);box-sizing:border-box;padding:18px;font-family:${h(fontStack)}">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0;font-size:18px">${h(t.a11y.title)}</h2><button type="button" class="ibtn" data-on="${reg(toggleA11y)}" aria-label="${h(t.a11y.close)}" style="width:36px;height:36px">✕</button></div>
 <div class="g2" style="gap:8px">
 ${(a11yOpts||[]).map((o)=>`<button type="button" class="opt" aria-pressed="${h(o.on)}" data-on="${reg(o.act)}" style="${h(o.style)}">${h(o.label)}</button>`).join("")}
@@ -778,7 +833,7 @@ ${(a11yOpts||[]).map((o)=>`<button type="button" class="opt" aria-pressed="${h(o
 `:""}
 
 ${(chatOpen)?`
-<div role="dialog" aria-label="${h(c.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel" style="position:fixed;inset-inline-end:88px;bottom:22px;z-index:48;width:380px;max-width:calc(100vw - 104px);height:560px;max-height:calc(100vh - 44px);display:flex;flex-direction:column;overflow:hidden;font-family:${h(fontStack)}">
+<div role="dialog" aria-label="${h(c.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet chatp" style="position:fixed;inset-inline-end:88px;bottom:22px;z-index:48;width:380px;max-width:calc(100vw - 104px);height:560px;max-height:calc(100vh - 44px);display:flex;flex-direction:column;overflow:hidden;font-family:${h(fontStack)}">
 <div style="display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--btn);color:#fff">
 <span style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
 <div style="flex:1;display:flex;flex-direction:column"><b style="font-size:16px">${h(c.title)}</b><span style="font-size:12.5px;opacity:.9;display:flex;align-items:center;gap:6px"><span class="dot" style="width:7px;height:7px"></span>${h(c.online)}</span></div>
@@ -802,7 +857,7 @@ ${(quick||[]).map((qr)=>`<button type="button" class="chip" data-on="${reg(qr.pi
 `:""}
 
 ${(showCookie)?`
-<div role="dialog" aria-label="Cookies" dir="${h(t.dir)}" lang="${h(lang)}" class="panel" style="position:fixed;inset-inline-start:22px;bottom:22px;z-index:46;width:440px;max-width:calc(100vw - 110px);box-sizing:border-box;padding:22px;font-family:${h(fontStack)};display:flex;flex-direction:column;gap:14px">
+<div role="dialog" aria-label="Cookies" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet ckbar" style="position:fixed;inset-inline-start:22px;bottom:22px;z-index:46;width:440px;max-width:calc(100vw - 110px);box-sizing:border-box;padding:22px;font-family:${h(fontStack)};display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;gap:12px;align-items:flex-start"><span class="ico" style="flex:0 0 40px;width:40px;height:40px;border-radius:12px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3z"/><circle cx="9" cy="13" r="1" fill="#fff"/><circle cx="14" cy="16" r="1" fill="#fff"/></svg></span>
 <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--tx2)">${h(t.ck.text)} <button type="button" data-on="${reg(openCookieDoc)}" style="background:none;border:0;padding:0;color:var(--p1);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">${h(t.ck.more)}</button></p></div>
 ${(ckSettings)?`
