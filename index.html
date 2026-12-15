@@ -105,7 +105,7 @@ html{-webkit-text-size-adjust:100%}
 .hdr{width:calc(100% - 20px);top:calc(8px + env(safe-area-inset-top));border-radius:16px}
 .navwrap.open .talk{display:none!important}
 .hero{padding-top:104px;margin-top:-72px}
-.hero h1{font-size:clamp(46px,14vw,60px)!important}
+.hero h1.lat{font-size:clamp(46px,14vw,60px)!important}.hero h1.dh{font-size:clamp(31px,8.8vw,40px)!important}#clients .card{padding:24px 18px!important;gap:20px!important}
 .hero .lead{font-size:17px!important}
 .hero .btn{flex:1 1 0;min-width:0;padding:0 14px;font-size:15.5px}
 .hstats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:14px 12px;border-radius:18px;background:var(--sf);border:1px solid var(--bd)}
@@ -150,7 +150,7 @@ html{-webkit-text-size-adjust:100%}
 <script>
 class DCLogic { constructor(p) { this.props = p || {}; } setState(o) { Object.assign(this.state, o); render(); } }
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: 'he', cat: 'all', a11yOpen: false, size: 0, hc: false, gray: false, links: false, font: false, noanim: false, theme: 'light', langOpen: false, telM: false, telO: false, cookie: 'banner', ana: false, mkt: false, doc: null, menuOpen: false, chatOpen: false, msgs: [], chatInput: '' }; }
+  constructor(p) { super(p); this.state = { lang: 'he', cat: 'all', a11yOpen: false, size: 0, hc: false, gray: false, links: false, font: false, noanim: false, theme: 'light', langOpen: false, page: 'home', telM: false, telO: false, cookie: 'banner', ana: false, mkt: false, doc: null, menuOpen: false, chatOpen: false, msgs: [], chatInput: '' }; }
   renderVals() {
     const TX = {
       he: {
@@ -195,7 +195,9 @@ class Component extends DCLogic {
         contactT: "בואו נדבר",
         contactP: "אתר, מערכת פרומו, EPK, פלאגין או מערכת לניהול העסק – ספרו לנו מה אתם צריכים, ונחזור אליכם עם הצעה מותאמת.",
         divT: "החטיבות שלנו", divNav: "חטיבות", divK: "חטיבה",
-        divs: [["הדרכה והטמעה של מוצרי AI", "מלמדים צוותים ומנהלים לעבוד נכון עם כלי AI, ומטמיעים אותם בתהליכי העבודה של הארגון.", ["הדרכות וסדנאות מעשיות לצוותים", "הטמעת כלי AI כמו Claude ו-Codex בעבודה השוטפת", "בניית סוכנים ואוטומציות לפי צורכי העסק"]], ["IT", "פיתוח מערכות ואתרים לעסקים, לצד תשתיות, אבטחת מידע ותמיכה שוטפת.", ["מערכות ניהול ואתרים בהתאמה אישית", "תשתיות, רשתות וענן", "אבטחת מידע, גיבויים ותמיכה מרחוק"]], ["חטיבת מוזיקה", "יותר מ-25 שנות ניסיון בתעשיית המוזיקה האלקטרונית, מתורגמות לכלים לאמנים, ללייבלים ולסוכנויות.", ["מערכות פרומו, עמודי ריליס ו-EPK", "פלאגיני VST וכלי עזר ל-DJ", "אתרים לסוכנויות בוקינג וללייבלים"]]],
+        divs: [["הדרכה והטמעה של מוצרי AI", "מלמדים צוותים ומנהלים לעבוד נכון עם כלי AI, ומטמיעים אותם בתהליכי העבודה של הארגון.", ["הדרכות וסדנאות מעשיות לצוותים", "הטמעת כלי AI כמו Claude ו-Codex בעבודה השוטפת", "בניית סוכנים ואוטומציות לפי צורכי העסק"]], ["IT", "הקמה, שדרוג, תחזוקה, גיבויים ומיגרציות של מערכות מידע, לצד פיתוח מערכות ואתרים לעסקים.", ["הקמה ושדרוג של מערכות מידע", "תחזוקה שוטפת וגיבויים", "מיגרציות של מערכות ונתונים"]], ["חטיבת מוזיקה", "יותר מ-25 שנות ניסיון בתעשיית המוזיקה האלקטרונית, מתורגמות לכלים לאמנים, ללייבלים ולסוכנויות.", ["מערכות פרומו, EPK, פלאגיני VST וכלי עזר ל-DJ", "ייעוץ בקניין רוחני והוצאה לאור (פאבלישינג)", "בוקינג לאמנים מחו״ל למוסדות ולארגונים"]]],
+        divBack: "כל החטיבות", divMore: "לדף החטיבה", divSvcT: "מה אנחנו עושים", divProjT: "פרויקטים של החטיבה",
+        divPg: [{"lead": "מלמדים צוותים ומנהלים לעבוד נכון עם כלי AI, ומלווים את הארגון עד שהכלים הופכים לחלק מהעבודה השוטפת. ניסיון בהדרכה משנת 2018.", "svc": [["הדרכות וסדנאות מעשיות", "הדרכות לצוותים ולמנהלים, עם תרגול על משימות אמיתיות מהעבודה."], ["הטמעת כלי AI בארגון", "התאמת כלים כמו Claude ו-Codex לתהליכי העבודה, להרשאות ולצורכי הצוות."], ["סוכנים ואוטומציות", "בניית סוכני AI ואוטומציות שחוסכים עבודה ידנית חוזרת."], ["ליווי אחרי ההדרכה", "מענה לשאלות, עדכונים וחיזוק הידע כשהכלים והצרכים משתנים."]], "expT": "ניסיון בהדרכה משנת 2018", "expP": "אנחנו מדריכים משנת 2018. בין לקוחותינו:", "clients": ["ג׳ון ברייס הדרכה", "לשכת התעסוקה", "מלם הדרכה"]}, {"lead": "הקמה, שדרוג, תחזוקה, גיבויים ומיגרציות של מערכות מידע – לצד פיתוח מערכות ואתרים בהתאמה אישית לעסק.", "svc": [["הקמה", "תכנון והקמה של מערכות מידע חדשות, מהאפיון ועד העלייה לאוויר."], ["שדרוג", "שדרוג מערכות קיימות לגרסאות ולטכנולוגיות עדכניות, במינימום השבתה."], ["תחזוקה", "תחזוקה שוטפת, ניטור וטיפול בתקלות, כדי שהמערכות ימשיכו לעבוד."], ["גיבויים", "הקמת מערך גיבויים ובדיקת שחזור, כדי שהמידע יישאר מוגן."], ["מיגרציות", "העברת מערכות ונתונים בין שרתים, סביבות וענן, בצורה מסודרת ומבוקרת."], ["פיתוח מערכות ואתרים", "מערכות ניהול, אתרים וכלי פיתוח בהתאמה אישית לצורכי העסק."]]}, {"lead": "יותר מ-25 שנות ניסיון בתעשיית המוזיקה האלקטרונית: כלים שפיתחנו לאמנים, ללייבלים ולסוכנויות, לצד ייעוץ בקניין רוחני, הוצאה לאור ובוקינג.", "svc": [["מערכות פרומו ועמודי ריליס", "עמוד נחיתה לכל ריליס, עם נגנים מוטמעים וקישורים לכל הפלטפורמות."], ["EPK ואתרי אמנים", "Press Kit דיגיטלי ואתר רשמי שמרכזים ביוגרפיה, מוזיקה, מיקסים ופרטי בוקינג."], ["פלאגיני VST וכלי עזר ל-DJ", "כלי אודיו לאולפן ולעמדת ה-DJ, שנולדו מצורך אמיתי בעבודה."], ["ייעוץ בקניין רוחני", "ייעוץ בזכויות יוצרים ובקניין רוחני, בשיתוף פעולה עם עורכי דין מהמובילים בארץ."], ["הוצאה לאור (פאבלישינג)", "רישום וניהול של זכויות היצירות, כדי שהתמלוגים יגיעו ליוצרים."], ["בוקינג לאמנים מחו״ל", "הבאת אמנים מחו״ל להופעות עבור מוסדות וארגונים."]]}],
         showNum: "הצגת המספר", prev: "הקודם", next: "הבא", mobile: "נייד",
         office: "משרד",
         fName: "שם מלא",
@@ -262,7 +264,9 @@ class Component extends DCLogic {
         stackT: "Technologies",
         su: ["Desktop tools, agents and audio processing", "VST3 plugins for Ableton and any DAW", "Websites, players and web apps", "Large web systems", "Interfaces and websites, including RTL", "Desktop apps for Windows 11", "Turning Python tools into standalone Windows apps", "Building plugins and Setup.exe installers", "Automation on Gmail and Google", "Publishing websites on custom domains", "Advanced user interfaces and admin systems", "Databases for business systems and CRM", "Audio processing and playback in the browser", "Chrome browser extensions", "Video and audio processing and conversion", "Automation, scripts and installers", "Fast, safe command-line tools", "Cloud servers and APIs without managing a server"],
         contactT: "Let's talk", contactP: "A website, promo system, EPK, plugin or business management system – tell us what you need and we'll get back to you.", divT: "Our divisions", divNav: "Divisions", divK: "Division",
-        divs: [["AI training & implementation", "We teach teams and managers to work effectively with AI tools, and embed them in the organization's day-to-day workflows.", ["Hands-on training and workshops for teams", "Rolling out AI tools such as Claude and Codex in daily work", "Custom agents and automations for your business"]], ["IT", "Custom business systems and websites, alongside infrastructure, information security and ongoing support.", ["Tailor-made management systems and websites", "Infrastructure, networks and cloud", "Information security, backups and remote support"]], ["Music division", "Over 25 years in the electronic music industry, turned into tools for artists, labels and agencies.", ["Promo systems, release pages and EPKs", "VST plugins and DJ tools", "Websites for booking agencies and labels"]]],
+        divs: [["AI training & implementation", "We teach teams and managers to work effectively with AI tools, and embed them in the organization's day-to-day workflows.", ["Hands-on training and workshops for teams", "Rolling out AI tools such as Claude and Codex in daily work", "Custom agents and automations for your business"]], ["IT", "Setup, upgrades, maintenance, backups and migrations of information systems, alongside custom business systems and websites.", ["Setup and upgrades of information systems", "Ongoing maintenance and backups", "System and data migrations"]], ["Music division", "Over 25 years in the electronic music industry, turned into tools for artists, labels and agencies.", ["Promo systems, EPKs, VST plugins and DJ tools", "Intellectual property consulting and publishing", "Booking international artists for institutions and organizations"]]],
+        divBack: "All divisions", divMore: "Division page", divSvcT: "What we do", divProjT: "Division projects",
+        divPg: [{"lead": "We teach teams and managers to work effectively with AI tools, and stay with the organization until the tools are part of everyday work. Training experience since 2018.", "svc": [["Hands-on training and workshops", "Sessions for teams and managers, practising on real tasks from their own work."], ["AI rollout in the organization", "Fitting tools such as Claude and Codex to your workflows, permissions and team needs."], ["Agents and automations", "Building AI agents and automations that remove repetitive manual work."], ["Support after the training", "Answers, updates and refreshers as the tools and your needs change."]], "expT": "Training experience since 2018", "expP": "We have been training since 2018. Our clients include:", "clients": ["John Bryce Training", "Israeli Employment Service", "Malam Training"]}, {"lead": "Setup, upgrades, maintenance, backups and migrations of information systems – alongside custom business systems and websites.", "svc": [["Setup", "Planning and setting up new information systems, from specification to go-live."], ["Upgrades", "Bringing existing systems up to current versions and technologies, with minimal downtime."], ["Maintenance", "Ongoing maintenance, monitoring and troubleshooting to keep systems running."], ["Backups", "Backup setup and restore testing, so your data stays protected."], ["Migrations", "Moving systems and data between servers, environments and the cloud in an orderly, controlled way."], ["Systems and websites", "Custom management systems, websites and developer tools built around the business."]]}, {"lead": "Over 25 years in the electronic music industry: tools we built for artists, labels and agencies, alongside intellectual property consulting, publishing and booking.", "svc": [["Promo systems and release pages", "A landing page for every release, with embedded players and links to every platform."], ["EPKs and artist websites", "A digital press kit and official site that bring together bio, music, mixes and booking details."], ["VST plugins and DJ tools", "Audio tools for the studio and the DJ booth, born from real needs at work."], ["Intellectual property consulting", "Advice on copyright and intellectual property, together with some of Israel's leading lawyers."], ["Publishing", "Registering and managing rights in the works, so royalties reach the creators."], ["Booking international artists", "Bringing artists from abroad to perform for institutions and organizations."]]}],
         showNum: "Show number", prev: "Previous", next: "Next", mobile: "Mobile", office: "Office",
         fName: "Full name", fPhone: "Phone", fMsg: "What is the project about?", fConsent: "I have read and agree to the privacy policy", fSend: "Send",
         rights: "© 2026 Osmo Softwares · All rights reserved", docLinks: ["Privacy policy", "Accessibility statement", "Cookie policy"],
@@ -323,7 +327,9 @@ class Component extends DCLogic {
         stackT: "Технологии",
         su: ["Десктоп-инструменты, агенты и обработка звука", "Плагины VST3 для Ableton и любой DAW", "Сайты, плееры и веб-приложения", "Крупные веб-системы", "Интерфейсы и сайты, включая RTL", "Десктоп-приложения для Windows 11", "Превращение Python-инструментов в отдельные программы для Windows", "Сборка плагинов и установщиков Setup.exe", "Автоматизация в Gmail и Google", "Публикация сайтов на собственном домене", "Продвинутые интерфейсы и системы управления", "Базы данных для бизнес-систем и CRM", "Обработка и воспроизведение звука в браузере", "Расширения для браузера Chrome", "Обработка и конвертация видео и аудио", "Автоматизация, скрипты и установщики", "Быстрые и надёжные CLI-инструменты", "Облачные серверы и API без управления сервером"],
         contactT: "Связаться", contactP: "Сайт, промо-система, EPK, плагин или система управления бизнесом – расскажите, что нужно, и мы свяжемся с вами.", divT: "Наши подразделения", divNav: "Подразделения", divK: "Подразделение",
-        divs: [["Обучение и внедрение AI-продуктов", "Учим команды и руководителей эффективно работать с AI-инструментами и встраиваем их в рабочие процессы компании.", ["Практические тренинги и воркшопы для команд", "Внедрение AI-инструментов, таких как Claude и Codex, в повседневную работу", "Агенты и автоматизации под задачи бизнеса"]], ["IT", "Бизнес-системы и сайты на заказ, а также инфраструктура, информационная безопасность и постоянная поддержка.", ["Системы управления и сайты под заказ", "Инфраструктура, сети и облако", "Информационная безопасность, резервные копии и удалённая поддержка"]], ["Музыкальное подразделение", "Более 25 лет в индустрии электронной музыки – в инструментах для артистов, лейблов и агентств.", ["Промо-системы, страницы релизов и EPK", "VST-плагины и инструменты для DJ", "Сайты для букинг-агентств и лейблов"]]],
+        divs: [["Обучение и внедрение AI-продуктов", "Учим команды и руководителей эффективно работать с AI-инструментами и встраиваем их в рабочие процессы компании.", ["Практические тренинги и воркшопы для команд", "Внедрение AI-инструментов, таких как Claude и Codex, в повседневную работу", "Агенты и автоматизации под задачи бизнеса"]], ["IT", "Внедрение, обновление, обслуживание, резервное копирование и миграция информационных систем, а также бизнес-системы и сайты на заказ.", ["Внедрение и обновление информационных систем", "Постоянное обслуживание и резервное копирование", "Миграция систем и данных"]], ["Музыкальное подразделение", "Более 25 лет в индустрии электронной музыки – в инструментах для артистов, лейблов и агентств.", ["Промо-системы, EPK, VST-плагины и инструменты для DJ", "Консультации по интеллектуальной собственности и паблишинг", "Букинг зарубежных артистов для учреждений и организаций"]]],
+        divBack: "Все подразделения", divMore: "Страница подразделения", divSvcT: "Что мы делаем", divProjT: "Проекты подразделения",
+        divPg: [{"lead": "Учим команды и руководителей эффективно работать с AI-инструментами и сопровождаем компанию, пока инструменты не станут частью повседневной работы. Опыт обучения с 2018 года.", "svc": [["Практические тренинги и воркшопы", "Занятия для команд и руководителей с практикой на реальных рабочих задачах."], ["Внедрение AI в компании", "Адаптация таких инструментов, как Claude и Codex, к процессам, правам доступа и задачам команды."], ["Агенты и автоматизации", "Создание AI-агентов и автоматизаций, которые избавляют от рутинной ручной работы."], ["Сопровождение после обучения", "Ответы на вопросы, обновления и закрепление знаний по мере изменения инструментов и задач."]], "expT": "Опыт обучения с 2018 года", "expP": "Мы проводим обучение с 2018 года. Среди наших клиентов:", "clients": ["John Bryce Training", "Служба занятости Израиля", "Malam Training"]}, {"lead": "Внедрение, обновление, обслуживание, резервное копирование и миграция информационных систем – а также разработка бизнес-систем и сайтов на заказ.", "svc": [["Внедрение", "Проектирование и запуск новых информационных систем – от спецификации до ввода в эксплуатацию."], ["Обновление", "Перевод существующих систем на актуальные версии и технологии с минимальным простоем."], ["Обслуживание", "Постоянное обслуживание, мониторинг и устранение неполадок, чтобы системы работали стабильно."], ["Резервное копирование", "Настройка резервного копирования и проверка восстановления, чтобы данные были защищены."], ["Миграции", "Перенос систем и данных между серверами, средами и облаком – упорядоченно и под контролем."], ["Системы и сайты", "Системы управления, сайты и инструменты разработки под задачи бизнеса."]]}, {"lead": "Более 25 лет в индустрии электронной музыки: инструменты для артистов, лейблов и агентств, а также консультации по интеллектуальной собственности, паблишинг и букинг.", "svc": [["Промо-системы и страницы релизов", "Лендинг для каждого релиза со встроенными плеерами и ссылками на все платформы."], ["EPK и сайты артистов", "Цифровой пресс-кит и официальный сайт: биография, музыка, миксы и контакты для букинга."], ["VST-плагины и инструменты для DJ", "Аудиоинструменты для студии и диджейского пульта, рождённые из реальных задач."], ["Консультации по интеллектуальной собственности", "Консультации по авторским правам и интеллектуальной собственности совместно с ведущими юристами Израиля."], ["Паблишинг", "Регистрация и управление правами на произведения, чтобы роялти доходили до авторов."], ["Букинг зарубежных артистов", "Организация выступлений зарубежных артистов для учреждений и организаций."]]}],
         showNum: "Показать номер", prev: "Назад", next: "Вперёд", mobile: "Мобильный", office: "Офис",
         fName: "Полное имя", fPhone: "Телефон", fMsg: "О чём проект?", fConsent: "Я прочитал(а) и принимаю политику конфиденциальности", fSend: "Отправить",
         rights: "© 2026 Osmo Softwares · Все права защищены", docLinks: ["Политика конфиденциальности", "Заявление о доступности", "Политика cookie"],
@@ -384,7 +390,9 @@ class Component extends DCLogic {
         stackT: "التقنيات",
         su: ["أدوات سطح المكتب والوكلاء ومعالجة الصوت", "إضافات VST3 لـ Ableton ولأي DAW", "مواقع ومشغّلات وتطبيقات ويب", "أنظمة ويب كبيرة", "واجهات ومواقع، بما في ذلك RTL", "تطبيقات سطح المكتب لـ Windows 11", "تحويل أدوات Python إلى برامج مستقلة لـ Windows", "بناء الإضافات ومثبّتات Setup.exe", "الأتمتة على Gmail وGoogle", "نشر المواقع على نطاق خاص", "واجهات مستخدم متقدمة وأنظمة إدارة", "قواعد بيانات لأنظمة الأعمال وCRM", "معالجة الصوت وتشغيله في المتصفح", "إضافات لمتصفح كروم", "معالجة وتحويل ملفات الفيديو والصوت", "أتمتة وسكربتات ومثبّتات", "أدوات سطر أوامر سريعة وآمنة", "خوادم وواجهات API سحابية دون إدارة خادم"],
         contactT: "تواصلوا معنا", contactP: "موقع أو نظام ترويج أو EPK أو إضافة صوتية أو نظام لإدارة الأعمال – أخبرونا بما تحتاجونه وسنعود إليكم.", divT: "أقسامنا", divNav: "الأقسام", divK: "قسم",
-        divs: [["التدريب على منتجات الذكاء الاصطناعي وتطبيقها", "ندرّب الفرق والمديرين على العمل الصحيح بأدوات الذكاء الاصطناعي، وندمجها في سير العمل اليومي للمؤسسة.", ["دورات وورش عمل تطبيقية للفرق", "دمج أدوات مثل Claude و Codex في العمل اليومي", "بناء وكلاء وأتمتة حسب احتياجات العمل"]], ["IT – تقنية المعلومات", "تطوير أنظمة ومواقع للأعمال، إلى جانب البنية التحتية وأمن المعلومات والدعم المستمر.", ["أنظمة إدارة ومواقع مخصّصة", "بنية تحتية وشبكات وخدمات سحابية", "أمن المعلومات والنسخ الاحتياطي والدعم عن بُعد"]], ["قسم الموسيقى", "أكثر من 25 عامًا في صناعة الموسيقى الإلكترونية، نحوّلها إلى أدوات للفنانين وشركات الإنتاج والوكالات.", ["أنظمة ترويج وصفحات إصدارات و EPK", "إضافات VST وأدوات للدي جي", "مواقع لوكالات الحجز وشركات الإنتاج"]]],
+        divs: [["التدريب على منتجات الذكاء الاصطناعي وتطبيقها", "ندرّب الفرق والمديرين على العمل الصحيح بأدوات الذكاء الاصطناعي، وندمجها في سير العمل اليومي للمؤسسة.", ["دورات وورش عمل تطبيقية للفرق", "دمج أدوات مثل Claude و Codex في العمل اليومي", "بناء وكلاء وأتمتة حسب احتياجات العمل"]], ["IT – تقنية المعلومات", "إنشاء أنظمة المعلومات وترقيتها وصيانتها ونسخها احتياطيًا وترحيلها، إلى جانب تطوير أنظمة ومواقع للأعمال.", ["إنشاء وترقية أنظمة المعلومات", "صيانة مستمرة ونسخ احتياطي", "ترحيل الأنظمة والبيانات"]], ["قسم الموسيقى", "أكثر من 25 عامًا في صناعة الموسيقى الإلكترونية، نحوّلها إلى أدوات للفنانين وشركات الإنتاج والوكالات.", ["أنظمة ترويج و EPK وإضافات VST وأدوات للدي جي", "استشارات في الملكية الفكرية والنشر الموسيقي", "حجز فنانين من الخارج للمؤسسات والمنظمات"]]],
+        divBack: "كل الأقسام", divMore: "صفحة القسم", divSvcT: "ماذا نقدّم", divProjT: "مشاريع القسم",
+        divPg: [{"lead": "ندرّب الفرق والمديرين على العمل الصحيح بأدوات الذكاء الاصطناعي، ونرافق المؤسسة حتى تصبح الأدوات جزءًا من العمل اليومي. خبرة في التدريب منذ عام 2018.", "svc": [["دورات وورش عمل تطبيقية", "تدريب للفرق والمديرين مع تمارين على مهام حقيقية من عملهم."], ["تطبيق الذكاء الاصطناعي في المؤسسة", "مواءمة أدوات مثل Claude و Codex مع سير العمل والصلاحيات واحتياجات الفريق."], ["وكلاء وأتمتة", "بناء وكلاء ذكاء اصطناعي وأتمتة تغني عن العمل اليدوي المتكرر."], ["مرافقة بعد التدريب", "إجابات وتحديثات وتثبيت للمعرفة مع تغيّر الأدوات والاحتياجات."]], "expT": "خبرة في التدريب منذ عام 2018", "expP": "نقدّم التدريب منذ عام 2018. من بين عملائنا:", "clients": ["John Bryce Training", "مصلحة الاستخدام", "Malam Training"]}, {"lead": "إنشاء أنظمة المعلومات وترقيتها وصيانتها ونسخها احتياطيًا وترحيلها – إلى جانب تطوير أنظمة ومواقع مخصّصة للأعمال.", "svc": [["الإنشاء", "تخطيط وإنشاء أنظمة معلومات جديدة، من التخطيط حتى التشغيل."], ["الترقية", "ترقية الأنظمة القائمة إلى إصدارات وتقنيات حديثة بأقل توقف ممكن."], ["الصيانة", "صيانة مستمرة ومراقبة ومعالجة للأعطال لتبقى الأنظمة تعمل."], ["النسخ الاحتياطي", "إعداد النسخ الاحتياطي واختبار الاستعادة لتبقى البيانات محمية."], ["الترحيل", "نقل الأنظمة والبيانات بين الخوادم والبيئات والسحابة بطريقة منظمة ومضبوطة."], ["أنظمة ومواقع", "أنظمة إدارة ومواقع وأدوات تطوير مخصّصة لاحتياجات العمل."]]}, {"lead": "أكثر من 25 عامًا في صناعة الموسيقى الإلكترونية: أدوات طوّرناها للفنانين وشركات الإنتاج والوكالات، إلى جانب الاستشارات في الملكية الفكرية والنشر الموسيقي وحجز الفنانين.", "svc": [["أنظمة ترويج وصفحات إصدارات", "صفحة هبوط لكل إصدار مع مشغّلات مضمّنة وروابط لكل المنصات."], ["EPK ومواقع الفنانين", "ملف صحفي رقمي وموقع رسمي يجمعان السيرة والموسيقى والميكسات وتفاصيل الحجز."], ["إضافات VST وأدوات للدي جي", "أدوات صوتية للاستوديو ومنصة الدي جي، وُلدت من حاجة حقيقية في العمل."], ["استشارات في الملكية الفكرية", "استشارات في حقوق المؤلف والملكية الفكرية بالتعاون مع محامين من الأبرز في البلاد."], ["النشر الموسيقي (Publishing)", "تسجيل وإدارة حقوق الأعمال لتصل العائدات إلى أصحابها."], ["حجز فنانين من الخارج", "استقدام فنانين من الخارج لعروض لدى المؤسسات والمنظمات."]]}],
         showNum: "إظهار الرقم", prev: "السابق", next: "التالي", mobile: "جوال", office: "مكتب",
         fName: "الاسم الكامل", fPhone: "الهاتف", fMsg: "عمّ يدور المشروع؟", fConsent: "قرأت سياسة الخصوصية وأوافق عليها", fSend: "إرسال",
         rights: "© 2026 Osmo Softwares · جميع الحقوق محفوظة", docLinks: ["سياسة الخصوصية", "بيان الإتاحة", "سياسة ملفات تعريف الارتباط"],
@@ -445,7 +453,9 @@ class Component extends DCLogic {
         stackT: "Technologies",
         su: ["Outils de bureau, agents et traitement audio", "Plugins VST3 pour Ableton et toute DAW", "Sites, lecteurs et applications web", "Grands systèmes web", "Interfaces et sites, y compris RTL", "Applications de bureau pour Windows 11", "Transformer des outils Python en logiciels Windows autonomes", "Compilation de plugins et d'installateurs Setup.exe", "Automatisation sur Gmail et Google", "Mise en ligne de sites sur un domaine propre", "Interfaces avancées et systèmes de gestion", "Bases de données pour systèmes métier et CRM", "Traitement et lecture audio dans le navigateur", "Extensions pour le navigateur Chrome", "Traitement et conversion vidéo et audio", "Automatisation, scripts et installateurs", "Outils en ligne de commande rapides et sûrs", "Serveurs et API cloud sans gérer de serveur"],
         contactT: "Parlons-en", contactP: "Site, système de promo, EPK, plugin ou système de gestion d'entreprise – dites-nous ce dont vous avez besoin et nous vous recontacterons.", divT: "Nos divisions", divNav: "Divisions", divK: "Division",
-        divs: [["Formation et intégration de produits IA", "Nous formons équipes et dirigeants à bien travailler avec les outils d'IA, et nous les intégrons aux processus de l'entreprise.", ["Formations et ateliers pratiques pour les équipes", "Déploiement d'outils d'IA comme Claude et Codex au quotidien", "Agents et automatisations sur mesure"]], ["IT", "Systèmes de gestion et sites web sur mesure, avec infrastructure, sécurité informatique et support continu.", ["Systèmes de gestion et sites sur mesure", "Infrastructure, réseaux et cloud", "Sécurité informatique, sauvegardes et support à distance"]], ["Division musique", "Plus de 25 ans dans l'industrie de la musique électronique, transformés en outils pour artistes, labels et agences.", ["Promo, pages de sortie et EPK", "Plugins VST et outils pour DJ", "Sites pour agences de booking et labels"]]],
+        divs: [["Formation et intégration de produits IA", "Nous formons équipes et dirigeants à bien travailler avec les outils d'IA, et nous les intégrons aux processus de l'entreprise.", ["Formations et ateliers pratiques pour les équipes", "Déploiement d'outils d'IA comme Claude et Codex au quotidien", "Agents et automatisations sur mesure"]], ["IT", "Mise en place, mise à niveau, maintenance, sauvegardes et migrations de systèmes d'information, avec des systèmes et sites web sur mesure.", ["Mise en place et mise à niveau de systèmes d'information", "Maintenance continue et sauvegardes", "Migrations de systèmes et de données"]], ["Division musique", "Plus de 25 ans dans l'industrie de la musique électronique, transformés en outils pour artistes, labels et agences.", ["Promo, EPK, plugins VST et outils pour DJ", "Conseil en propriété intellectuelle et édition musicale", "Booking d'artistes internationaux pour institutions et organisations"]]],
+        divBack: "Toutes les divisions", divMore: "Page de la division", divSvcT: "Ce que nous faisons", divProjT: "Projets de la division",
+        divPg: [{"lead": "Nous formons équipes et dirigeants à bien travailler avec les outils d'IA, et nous accompagnons l'entreprise jusqu'à ce que ces outils fassent partie du quotidien. Expérience de la formation depuis 2018.", "svc": [["Formations et ateliers pratiques", "Sessions pour équipes et dirigeants, avec exercices sur de vraies tâches de leur travail."], ["Intégration de l'IA dans l'entreprise", "Adaptation d'outils comme Claude et Codex aux processus, aux droits d'accès et aux besoins de l'équipe."], ["Agents et automatisations", "Création d'agents IA et d'automatisations qui suppriment le travail manuel répétitif."], ["Accompagnement après la formation", "Réponses, mises à jour et rappels à mesure que les outils et les besoins évoluent."]], "expT": "Expérience de la formation depuis 2018", "expP": "Nous formons depuis 2018. Parmi nos clients :", "clients": ["John Bryce Training", "Service israélien de l'emploi", "Malam Training"]}, {"lead": "Mise en place, mise à niveau, maintenance, sauvegardes et migrations de systèmes d'information – avec des systèmes de gestion et sites web sur mesure.", "svc": [["Mise en place", "Conception et mise en place de nouveaux systèmes d'information, du cahier des charges à la mise en service."], ["Mise à niveau", "Passage des systèmes existants à des versions et technologies actuelles, avec un minimum d'interruption."], ["Maintenance", "Maintenance continue, supervision et résolution des incidents pour que les systèmes restent opérationnels."], ["Sauvegardes", "Mise en place des sauvegardes et tests de restauration, pour que les données restent protégées."], ["Migrations", "Transfert de systèmes et de données entre serveurs, environnements et cloud, de façon ordonnée et maîtrisée."], ["Systèmes et sites", "Systèmes de gestion, sites web et outils de développement adaptés à l'entreprise."]]}, {"lead": "Plus de 25 ans dans l'industrie de la musique électronique : des outils créés pour artistes, labels et agences, avec du conseil en propriété intellectuelle, de l'édition musicale et du booking.", "svc": [["Systèmes de promo et pages de sortie", "Une landing page pour chaque sortie, avec lecteurs intégrés et liens vers toutes les plateformes."], ["EPK et sites d'artistes", "Un press kit numérique et un site officiel qui réunissent bio, musique, mixes et infos de booking."], ["Plugins VST et outils pour DJ", "Des outils audio pour le studio et la cabine DJ, nés de vrais besoins de travail."], ["Conseil en propriété intellectuelle", "Conseil en droit d'auteur et propriété intellectuelle, avec des avocats parmi les meilleurs d'Israël."], ["Édition musicale (publishing)", "Enregistrement et gestion des droits sur les œuvres, pour que les royalties reviennent aux créateurs."], ["Booking d'artistes internationaux", "Faire venir des artistes de l'étranger pour des institutions et des organisations."]]}],
         showNum: "Afficher le numéro", prev: "Précédent", next: "Suivant", mobile: "Mobile", office: "Bureau",
         fName: "Nom complet", fPhone: "Téléphone", fMsg: "De quoi parle le projet ?", fConsent: "J'ai lu et j'accepte la politique de confidentialité", fSend: "Envoyer",
         rights: "© 2026 Osmo Softwares · Tous droits réservés", docLinks: ["Politique de confidentialité", "Déclaration d'accessibilité", "Politique de cookies"],
@@ -552,8 +562,17 @@ class Component extends DCLogic {
       cat, img, name: t.pn[i].toUpperCase(), desc: t.pd[i], catLabel: t.cats[cat], badge: dev ? t.dev : t.live,
       badgeStyle: 'padding:3px 10px;border-radius:999px;font-size:12.5px;' + (dev ? 'background:var(--warnbg);color:var(--warn)' : 'background:var(--okbg);color:var(--ok)')
     }));
+    const DIVK = ['ai', 'it', 'music'], page = DIVK.indexOf(S.page) >= 0 ? S.page : 'home', isHome = page === 'home', di = Math.max(0, DIVK.indexOf(page));
+    const PDIV = { ai: [12, 15, 16], it: [0, 1, 2, 3, 4, 6, 9, 10, 11], music: [5, 7, 8, 13, 14, 12, 15] };
+    const fileOf = (pg) => pg === 'home' ? 'index.html' : pg + '.html';
+    const go = (pg, hash) => (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      set({ page: pg, menuOpen: false, cat: 'all' });
+      try { if (typeof window !== 'undefined' && window.OSMO_SITE) { const url = fileOf(pg) + (hash || ''); try { history.pushState({ page: pg }, '', url); } catch (x) { location.href = url; } } } catch (x) {}
+      setTimeout(() => { try { const el = hash ? document.querySelector(hash) : null; if (el) el.scrollIntoView(); else window.scrollTo(0, 0); } catch (x) {} }, 40);
+    };
     const cur = S.cat;
-    const shownList = cur === 'all' ? all : all.filter(p => p.cat === cur);
+    const shownList = !isHome ? PDIV[page].map(i => all[i]) : cur === 'all' ? all : all.filter(p => p.cat === cur);
     const filters = ['all'].concat(Object.keys(t.cats)).map(k => ({
       label: k === 'all' ? t.all : t.cats[k], on: k === cur,
       count: k === 'all' ? all.length : all.filter(p => p.cat === k).length,
@@ -619,12 +638,18 @@ class Component extends DCLogic {
       langOpen: S.langOpen, toggleLang: tg('langOpen'), langCur: ({ he: 'עב', en: 'EN', ru: 'RU', ar: 'ع', fr: 'FR' })[lang],
       rootClass: [S.hc && 'hc', S.links && 'ul', S.font && 'rf', S.noanim && 'na'].filter(Boolean).join(' '),
       zoom: String([1, 1.12, 1.25, 1.4][S.size]), filter: S.gray ? 'grayscale(1)' : 'none',
-      nav: [{ href: '#divisions', label: t.divNav }].concat(['#about', '#live', '#promo', '#projects'].map((href, i) => ({ href, label: t.nav[i] }))),
-      divisions: t.divs.map((d, i) => ({ name: d[0], desc: d[1], points: d[2], kicker: t.divK + ' 0' + (i + 1),
+      nav: [{ href: '#divisions', label: t.divNav }].concat(['#about', '#live', '#promo', '#projects'].map((href, i) => ({ href, label: t.nav[i] })))
+        .map(n => ({ label: n.label, href: (isHome ? '' : 'index.html') + n.href, go: isHome ? () => set({ menuOpen: false }) : go('home', n.href) })),
+      page, isHome, isDiv: !isHome, showLive: isHome || page === 'music', showPromo: isHome || page === 'music', liveGrid: isHome ? 'g3' : 'g2',
+      homeHref: isHome ? '#top' : 'index.html', goTop: isHome ? () => set({ menuOpen: false }) : go('home'), goDivs: go('home', '#divisions'), backArrow: rtl ? '\u2192' : '\u2190',
+      projTitle: isHome ? t.projT : t.divProjT, pageTitle: isHome ? '' : t.divs[di][0] + ' | Osmo Softwares',
+      dp: (function (d, pg) { return { kicker: t.divK + ' 0' + (di + 1), name: d[0], lead: pg.lead, grid: pg.svc.length === 4 ? 'g2' : 'g3',
+        svc: pg.svc.map((x, i) => ({ n: '0' + (i + 1), a: x[0], b: x[1] })), hasClients: !!pg.clients, expT: pg.expT || '', expP: pg.expP || '', clients: pg.clients || [] }; })(t.divs[di], t.divPg[di]),
+      divisions: t.divs.map((d, i) => ({ name: d[0], desc: d[1], points: d[2], kicker: t.divK + ' 0' + (i + 1), url: DIVK[i] + '.html', open: go(DIVK[i]),
         icon: [ICONS.ai, 'M4 5h16v11H4z M9 20h6 M12 16v4 M7 9h5 M7 12h8', 'M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'][i],
         links: [['ai'], ['biz', 'web', 'dev'], ['vst', 'desktop', '#promo']][i].map(k => k[0] === '#' ? { href: k, label: t.nav[2], pick: () => {} } : { href: '#projects', label: t.cats[k], pick: () => set({ cat: k }) }) })),
       stats: [{ value: '25+', label: t.stats[0] }, { value: String(featured.length + liveSmall.length + 1), label: t.stats[1] }, { value: String(promo.length), label: t.stats[2] }, { value: String(all.length), label: t.stats[3] }],
-      featured, liveSmall, promo, filters, loop,
+      featured: isHome ? featured : featured.slice(0, 1), liveSmall, promo, filters, loop,
       trackClass: 'track' + (rtl ? '' : ' ltr') + (moving ? '' : ' still'),
       stack: names.map((name, i) => ({ name, use: t.su[i] })),
       docLinks: docKeys.map((k, i) => ({ label: t.docLinks[i], open: () => set({ doc: k }) })),
@@ -647,8 +672,12 @@ class Component extends DCLogic {
 
 const H = (v) => String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 let REG = [];
+window.OSMO_SITE = true;
+const pageFromUrl = () => { const m = location.pathname.match(/(ai|it|music)\.html$/); return m ? m[1] : "home"; };
+const BASE_TITLE = "Osmo Softwares – פיתוח תוכנה, אתרים ופתרונות AI";
 const comp = new Component({});
-try { const saved = JSON.parse(localStorage.getItem("osmo-prefs") || "{}"); if (!saved.theme && matchMedia("(prefers-color-scheme: dark)").matches) saved.theme = "dark"; Object.assign(comp.state, saved); } catch (e) {}
+comp.state.page = pageFromUrl();
+try { const saved = JSON.parse(localStorage.getItem("osmo-prefs") || "{}"); delete saved.page; if (!saved.theme && matchMedia("(prefers-color-scheme: dark)").matches) saved.theme = "dark"; Object.assign(comp.state, saved); } catch (e) {}
 function view(V) {
   const h = H, reg = (fn) => { REG.push(fn); return REG.length - 1; };
   with (V) { return `<div class="th" data-theme="${h(theme)}">
@@ -657,12 +686,12 @@ function view(V) {
 
 <header class="hdr">
 <nav aria-label="${h(navLabel)}" class="${h(navClass)}" style="padding:10px 12px 10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px">
-<a href="#top" dir="ltr" aria-label="Osmo Softwares" style="display:flex;align-items:center;gap:11px;text-decoration:none">
+<a href="${h(homeHref)}" data-on="${reg(goTop)}" dir="ltr" aria-label="Osmo Softwares" style="display:flex;align-items:center;gap:11px;text-decoration:none">
 <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lgA)"/><circle cx="15" cy="20" r="6.5" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M31 13.5c-1.4-1.3-3-1.8-4.6-1.8-2.6 0-4.4 1.4-4.4 3.4 0 4.6 9 2.3 9 6.9 0 2.1-2 3.6-4.7 3.6-1.9 0-3.6-.6-4.9-1.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
 <span style="display:flex;flex-direction:column;line-height:1"><span class="lat" style="font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--tx)">Osmo Softwares</span><span class="lat" style="font-size:9.5px;font-weight:600;letter-spacing:.26em;margin-top:5px;color:var(--mu)">SOFTWARE &amp; AI STUDIO</span></span>
 </a>
 <div class="navlinks" style="display:flex;flex-wrap:wrap;gap:28px;margin-inline-start:auto">
-${(nav||[]).map((n)=>`<a href="${h(n.href)}" data-on="${reg(closeMenu)}">${h(n.label)}</a>`).join("")}
+${(nav||[]).map((n)=>`<a href="${h(n.href)}" data-on="${reg(n.go)}">${h(n.label)}</a>`).join("")}
 </div>
 <div style="display:flex;align-items:center;gap:8px;margin-inline-start:auto">
 <div style="position:relative">
@@ -688,6 +717,7 @@ ${(isLight)?`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" 
 </header>
 
 <main id="main">
+${(isHome)?`
 <section id="top" class="hero" style="${h(heroVars)}">
 <div class="aur" aria-hidden="true" style="width:520px;height:520px;top:-120px;inset-inline-start:-80px;background:var(--glow1)"></div>
 <div class="aur" aria-hidden="true" style="width:460px;height:460px;top:80px;inset-inline-end:-60px;background:var(--glow2);animation-delay:-6s"></div>
@@ -700,7 +730,7 @@ ${(isLight)?`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" 
 <h1 class="lat" style="margin:0;font-size:clamp(48px,7.4vw,88px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--tx);text-align:start"><span dir="ltr">OSMO</span><br><span dir="ltr" class="grad">SOFTWARE</span></h1>
 <p class="lead" style="font-size:19.5px;color:var(--tx2);max-width:560px">${h(t.heroSub)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
-${(divisions||[]).map((hd)=>`<a href="#divisions" class="chip" style="min-height:40px;padding-inline:8px 15px;font-size:14.5px;color:var(--tx);text-decoration:none"><span class="ico" style="width:26px;height:26px;border-radius:8px;box-shadow:none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${h(hd.icon)}"/></svg></span><span>${h(hd.name)}</span></a>`).join("")}
+${(divisions||[]).map((hd)=>`<a href="${h(hd.url)}" data-on="${reg(hd.open)}" class="chip" style="min-height:40px;padding-inline:8px 15px;font-size:14.5px;color:var(--tx);text-decoration:none"><span class="ico" style="width:26px;height:26px;border-radius:8px;box-shadow:none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${h(hd.icon)}"/></svg></span><span>${h(hd.name)}</span></a>`).join("")}
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
 <a href="#live" class="btn btn-p mag" style="${h(arrowVar)}">${h(t.heroBtn1)} <span class="arr" aria-hidden="true">${h(t.arrow)}</span></a>
@@ -726,14 +756,15 @@ ${(heroStats||[]).map((hs)=>`<div style="display:flex;flex-direction:column;gap:
 ${(divisions||[]).map((dvn)=>`
 <article class="card lift" style="display:flex;flex-direction:column;gap:14px;padding:28px 26px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:14px"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${h(dvn.icon)}"/></svg></span><span class="num" style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mu)">${h(dvn.kicker)}</span></div>
-<h3 style="margin:4px 0 0;font-size:23px;font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--tx)">${h(dvn.name)}</h3>
+<h3 style="margin:4px 0 0;font-size:23px;font-weight:800;line-height:1.2;letter-spacing:-.01em"><a href="${h(dvn.url)}" data-on="${reg(dvn.open)}" style="color:var(--tx)">${h(dvn.name)}</a></h3>
 <p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--tx2)">${h(dvn.desc)}</p>
 <ul style="margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
 ${(dvn.points||[]).map((bp)=>`<li style="display:flex;gap:10px;align-items:flex-start"><span style="flex:0 0 22px;height:22px;border-radius:7px;background:var(--chipbg);display:flex;align-items:center;justify-content:center;margin-top:1px"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--p1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size:15px;line-height:1.5;color:var(--tx2)">${h(bp)}</span></li>`).join("")}
 </ul>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
 ${(dvn.links||[]).map((lk)=>`<a href="${h(lk.href)}" data-on="${reg(lk.pick)}" class="chip" style="min-height:36px;padding:0 14px;font-size:14px;color:var(--tx);text-decoration:none">${h(lk.label)}</a>`).join("")}
 </div>
+<a href="${h(dvn.url)}" data-on="${reg(dvn.open)}" class="btn btn-p" style="margin-top:auto;min-height:46px;font-size:15.5px;${h(arrowVar)}">${h(t.divMore)} <span class="arr" aria-hidden="true">${h(t.arrow)}</span></a>
 </article>
 `).join("")}
 </div>
@@ -751,7 +782,47 @@ ${(stats||[]).map((s)=>`
 </div>
 </div>
 </section>
-
+`:""}
+${(isDiv)?`
+<section id="top" class="hero" style="${h(heroVars)}">
+<div class="aur" aria-hidden="true" style="width:520px;height:520px;top:-120px;inset-inline-start:-80px;background:var(--glow1)"></div>
+<div class="aur" aria-hidden="true" style="width:460px;height:460px;top:80px;inset-inline-end:-60px;background:var(--glow2);animation-delay:-6s"></div>
+<div class="gridbg" aria-hidden="true"></div>
+<div class="wrap hero-in" style="padding-bottom:28px">
+<a href="index.html#divisions" data-on="${reg(goDivs)}" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-bottom:14px;font-weight:700;font-size:15px"><span aria-hidden="true">${h(backArrow)}</span>${h(t.divBack)}</a>
+<div style="display:flex;flex-direction:column;gap:20px;max-width:860px">
+<div class="pill" style="align-self:flex-start"><span class="dot"></span><span class="num" style="letter-spacing:.08em">${h(dp.kicker)}</span></div>
+<h1 class="dh" style="margin:0;font-size:clamp(38px,5.4vw,66px);font-weight:800;line-height:1.06;letter-spacing:-.025em;color:var(--tx)">${h(dp.name)}</h1>
+<p class="lead" style="font-size:19.5px;color:var(--tx2)">${h(dp.lead)}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
+<a href="#contact" class="btn btn-p mag" style="${h(arrowVar)}">${h(t.talk)} <span class="arr" aria-hidden="true">${h(t.arrow)}</span></a>
+<a href="index.html#divisions" data-on="${reg(goDivs)}" class="btn btn-g mag">${h(t.divBack)}</a>
+</div>
+</div>
+<div style="margin-top:52px">
+<h2 class="ttl" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:22px">${h(t.divSvcT)}</h2>
+<div class="${h(dp.grid)}">
+${(dp.svc||[]).map((sv2)=>`
+<div class="card lift" style="display:flex;gap:16px;align-items:flex-start;padding:26px"><span class="ico num" style="flex:0 0 48px;color:#fff;font-weight:700;font-size:16px">${h(sv2.n)}</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:19px;font-weight:800;line-height:1.3;color:var(--tx)">${h(sv2.a)}</h3><p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--tx2)">${h(sv2.b)}</p></div></div>
+`).join("")}
+</div>
+</div>
+</div>
+</section>
+${(dp.hasClients)?`
+<section id="clients" class="sec">
+<div class="wrap">
+<div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px" data-two="1">
+<div class="sec-h" style="margin:0"><h2 class="ttl" style="font-size:clamp(28px,3.4vw,40px)">${h(dp.expT)}</h2><p class="lead" style="color:var(--tx2)">${h(dp.expP)}</p></div>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+${(dp.clients||[]).map((cl)=>`<li style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--bg2);border:1px solid var(--bd)"><span style="flex:0 0 28px;height:28px;border-radius:9px;background:var(--chipbg);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--p1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size:18px;font-weight:700;color:var(--tx)">${h(cl)}</span></li>`).join("")}
+</ul>
+</div>
+</div>
+</section>
+`:""}
+`:""}
+${(showLive)?`
 <section id="live" class="sec">
 <div class="wrap">
 <div class="sec-h"><h2 class="ttl">${h(t.liveT)}</h2><p class="lead">${h(t.liveP)}</p></div>
@@ -769,11 +840,11 @@ ${(f.points||[]).map((pt)=>`<li style="display:flex;gap:12px;align-items:flex-st
 </ul>
 </a>
 `).join("")}
-<div class="g3">
-<a href="https://theclicka.net" target="_blank" rel="noopener" class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:var(--tx);text-decoration:none">
+<div class="${h(liveGrid)}">
+${(isHome)?`<a href="https://theclicka.net" target="_blank" rel="noopener" class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:var(--tx);text-decoration:none">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><h3 style="margin:0;font-size:22px;font-weight:800">${h(t.clicka.name)}</h3><span style="padding:3px 10px;border-radius:999px;background:var(--warnbg);color:var(--warn);font-size:12.5px;font-weight:700">${h(t.finalDev)}</span></div>
 <p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--tx2);flex-grow:1">${h(t.clicka.desc)}</p><span style="color:var(--p1);font-weight:700;font-size:15px">${h(t.enter)} ${h(t.arrow)}</span>
-</a>
+</a>`:""}
 ${(liveSmall||[]).map((w)=>`
 <a href="${h(w.url)}" target="_blank" rel="noopener" class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:var(--tx);text-decoration:none">
 <h3 style="margin:0;font-size:22px;font-weight:800">${h(w.name)}</h3><p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--tx2);flex-grow:1">${h(w.desc)}</p><span style="color:var(--p1);font-weight:700;font-size:15px">${h(t.enter)} ${h(t.arrow)}</span>
@@ -783,7 +854,8 @@ ${(liveSmall||[]).map((w)=>`
 </div>
 </div>
 </section>
-
+`:""}
+${(showPromo)?`
 <section id="promo" class="sec" style="position:relative;overflow:hidden;isolation:isolate">
 <div class="aur" aria-hidden="true" style="width:600px;height:600px;top:10%;inset-inline-end:-200px;background:var(--glow2);opacity:.7"></div>
 <div class="wrap">
@@ -803,7 +875,8 @@ ${(pr.points||[]).map((pt)=>`<li style="display:flex;gap:12px;align-items:flex-s
 </div>
 </div>
 </section>
-
+`:""}
+${(isHome)?`
 <section id="advantages" class="sec">
 <div class="wrap">
 <div class="sec-h"><h2 class="ttl">${h(t.advT)}</h2></div>
@@ -814,13 +887,16 @@ ${(adv||[]).map((ad)=>`
 </div>
 </div>
 </section>
+`:""}
 
 <section id="projects" class="sec">
 <div class="wrap">
-<div class="sec-h"><h2 class="ttl">${h(t.projT)}</h2><p class="lead">${h(t.projP)}</p></div>
+<div class="sec-h"><h2 class="ttl">${h(projTitle)}</h2>${(isHome)?`<p class="lead">${h(t.projP)}</p>`:""}</div>
+${(isHome)?`
 <div class="chips" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
 ${(filters||[]).map((fl)=>`<button type="button" class="chip" aria-pressed="${h(fl.on)}" data-on="${reg(fl.pick)}" style="${h(fl.style)}"><span>${h(fl.label)}</span><span class="num" style="opacity:.65">${h(fl.count)}</span></button>`).join("")}
 </div>
+`:""}
 </div>
 <div class="marqw" style="position:relative">
 <div class="marq" style="overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
@@ -1047,6 +1123,7 @@ function render() {
   const app = document.getElementById("app"), html = view(V);
   if (!mounted) { app.innerHTML = html; stash(app); mounted = true; }
   else { const tpl = document.createElement("template"); tpl.innerHTML = html; morphKids(app, tpl.content); }
+  document.title = V.pageTitle || BASE_TITLE;
   document.documentElement.lang = V.lang; document.documentElement.dir = V.t.dir; document.documentElement.style.background = V.theme === "dark" ? "#060A14" : "#F6F7FB"; document.querySelector('meta[name=theme-color]') && (document.querySelector('meta[name=theme-color]').content = V.theme === "dark" ? "#060A14" : "#F6F7FB");
   window.scrollTo(0, y);
   enhance();
@@ -1077,7 +1154,9 @@ if (!RM && matchMedia("(pointer: fine)").matches) addEventListener("mousemove", 
   const w = hv.querySelector(".win"); if (w) { w.style.setProperty("--ry", (px * 14 - 6).toFixed(2) + "deg"); w.style.setProperty("--rx", (-py * 10 + 3).toFixed(2) + "deg"); }
   hv.querySelectorAll(".flt,.stat-chip").forEach((f, i) => { f.style.translate = `${(px * (i + 1) * 14).toFixed(1)}px ${(py * (i + 1) * 12).toFixed(1)}px`; });
 }, { passive: true });
+addEventListener("popstate", () => { comp.setState({ page: pageFromUrl(), menuOpen: false, cat: "all" }); const el = location.hash.length > 1 ? document.querySelector(location.hash) : null; if (el) el.scrollIntoView(); else scrollTo(0, 0); });
 render();
+if (location.hash.length > 1) { try { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } catch (e) {} }
 </script>
 </body>
 </html>
