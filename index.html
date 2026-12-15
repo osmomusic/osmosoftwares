@@ -28,7 +28,7 @@ body{margin:0;background:#F6F7FB}
 .app a{color:var(--p1);text-decoration:none}
 .num,.lat{font-family:Outfit,'Noto Sans Hebrew',sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:28px}
-.sec{padding-block:110px}.sec-h{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:46px}
+.sec{padding-block:48px}.sec-h{display:flex;flex-direction:column;gap:12px;max-width:720px;margin-bottom:32px}
 .ttl{margin:0;font-size:clamp(34px,4.4vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:var(--tx)}.ttl::after{content:'.';background:var(--btn);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:0;font-size:18.5px;line-height:1.75;color:var(--mu)}
 .grad{background:linear-gradient(100deg,var(--p1),var(--p2) 50%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% auto;animation:gshift 8s ease-in-out infinite alternate}@keyframes gshift{to{background-position:100% center}}
@@ -45,7 +45,7 @@ body{margin:0;background:#F6F7FB}
 .btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(var(--ax,-4px))}
 .ibtn{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--sf);border:1px solid var(--bd);color:var(--tx);cursor:pointer;transition:border-color .25s,background .25s,transform .25s}.ibtn:hover{border-color:var(--bd2);background:var(--sf2)}
 .ibtn svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.ibtn:active svg{transform:rotate(-40deg) scale(.85)}
-.chip{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--bd2);background:var(--sf);color:var(--tx);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:all .25s}.chip:hover{border-color:var(--p1)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--bd2);background:var(--sf);color:var(--tx);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:all .25s}.chip:hover{border-color:var(--p1)}
 .hdr{position:sticky;top:12px;z-index:30;margin:12px auto 0;max-width:1240px;width:calc(100% - 32px);box-sizing:border-box;border-radius:18px;background:var(--hdr);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--bd);box-shadow:var(--sh);transition:box-shadow .3s,background .5s}
 .scrolled .hdr{box-shadow:0 18px 40px -20px rgba(15,23,42,.35)}
 .navlinks a{position:relative;color:var(--tx2)!important;font-weight:600;font-size:15.5px;padding:8px 2px;transition:color .2s}.navlinks a:hover{color:var(--tx)!important}.navlinks a::after{content:'';position:absolute;inset-inline:0;bottom:0;height:2px;border-radius:2px;background:var(--btn);transform:scaleX(0);transition:transform .3s}.navlinks a:hover::after{transform:scaleX(1)}
@@ -62,6 +62,13 @@ body{margin:0;background:#F6F7FB}
 .stat-chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--sf2);border:1px solid var(--bd);box-shadow:var(--sh2);backdrop-filter:blur(16px);animation:bob 6s ease-in-out infinite}
 .track{animation:marqR 260s linear infinite}.track.ltr{animation-name:marqL}.marq:hover .track,.marq:focus-within .track{animation-play-state:paused}.na .track,.track.still{animation:none!important}
 @keyframes marqR{from{transform:translateX(0)}to{transform:translateX(50%)}}@keyframes marqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fab{width:50px;height:50px;border-radius:16px}
+.cnav{position:absolute;top:100px;z-index:3;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sf2);color:var(--tx);border:1px solid var(--bd2);box-shadow:var(--sh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+.cnav:hover{transform:scale(1.08);border-color:var(--p1);box-shadow:var(--sh2)}.cnav:active{transform:scale(.94)}
+.cnav.start{inset-inline-start:max(14px,calc(50% - 650px))}.cnav.end{inset-inline-end:max(14px,calc(50% - 650px))}
+.app[dir=rtl] .cnav.start svg,.app[dir=ltr] .cnav.end svg{transform:scaleX(-1)}
+.marqw:hover .track{animation-play-state:paused}
+.na .marq{overflow-x:auto!important;scrollbar-width:none}.track.still{padding-inline:22px!important}
 .fld{min-height:50px;padding:0 16px;border:1px solid var(--bd2);border-radius:14px;background:var(--sf2);color:var(--tx);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}.fld:focus{outline:none;border-color:var(--p1);box-shadow:0 0 0 4px var(--chipbg)}
 .fab{width:54px;height:54px;border-radius:18px;border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 16px 34px -14px rgba(15,23,42,.6);transition:transform .25s,box-shadow .25s}.fab:hover{transform:translateY(-3px) scale(1.04)}
 .panel{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:22px;box-shadow:0 40px 90px -30px rgba(15,23,42,.6);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);animation:pop .25s cubic-bezier(.2,.8,.2,1)}
@@ -84,7 +91,7 @@ body{margin:0;background:#F6F7FB}
 @media (max-width:960px){.burger{display:inline-flex!important}.navwrap:not(.open) .navlinks,.navwrap:not(.open) .talk{display:none!important}.navwrap.open .navlinks{flex-direction:column;width:100%;order:5;gap:2px!important;margin:0!important}.navwrap.open .talk{order:6;width:100%}}
 @media (max-width:900px){[data-two]{grid-template-columns:minmax(0,1fr)!important}[data-svc]{grid-template-columns:repeat(3,minmax(0,1fr))!important}#about .sec-h{position:static!important}}
 @media (max-width:520px){.hdr .lat[style*="font-size:20px"]{font-size:17px!important}.hdr .lat[style*="font-size:9.5px"]{display:none}.hdr nav{gap:10px!important;padding-inline:10px!important}.hdr .ibtn{width:38px;height:38px}.hdr [aria-haspopup] svg:last-child{display:none}.hdr .lat[style*="font-size:20px"]{font-size:16px!important}.hdr a[aria-label] > svg{width:30px;height:30px}.hdr nav > div:last-child{gap:5px!important}.hdr [aria-haspopup]{padding:0 9px!important}}
-@media (max-width:640px){[data-svc]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g2,.g3{grid-template-columns:minmax(0,1fr)}.sec{padding-block:72px}.wrap{padding-inline:18px}.flt,.stat-chip{display:none}.win{transform:none}.hero{padding-top:120px}}
+@media (max-width:640px){[data-svc]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g2,.g3{grid-template-columns:minmax(0,1fr)}.sec{padding-block:32px}.wrap{padding-inline:18px}.flt,.stat-chip{display:none}.win{transform:none}.hero{padding-top:120px}}
 
 html{-webkit-text-size-adjust:100%}
 .app,.app *{-webkit-tap-highlight-color:transparent}
@@ -100,12 +107,12 @@ html{-webkit-text-size-adjust:100%}
 .hero .lead{font-size:17px!important}
 .hero .btn{flex:1 1 0;min-width:0;padding:0 14px;font-size:15.5px}
 .hstats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:14px 12px;border-radius:18px;background:var(--sf);border:1px solid var(--bd)}
-.hstats>div{align-items:center;text-align:center}.hstats .num{font-size:24px!important}.hstats span:last-child{font-size:12px!important}
+.hstats>div{align-items:center;text-align:center}.hstats .num{font-size:24px!important;align-self:center!important}.hstats span:last-child{font-size:12px!important}
 .hero-grid{gap:34px!important}
-[data-svc]{margin-top:44px!important;gap:12px!important}
+[data-svc]{margin-top:32px!important;gap:12px!important}
 .ttl{font-size:clamp(30px,8.6vw,38px)}
 .lead{font-size:16.5px}
-.sec-h{margin-bottom:30px}
+.sec-h{margin-bottom:24px}
 .keep2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 .keep2>.card{padding:20px 16px!important;min-height:0!important}.keep2 .num{font-size:40px!important}.keep2 .card div:last-child{font-size:13.5px!important}
 .card[data-two]{padding:24px 18px!important;gap:22px!important}
@@ -115,6 +122,7 @@ html{-webkit-text-size-adjust:100%}
 #contact form .btn{width:100%;justify-self:stretch!important}
 .chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}.chips .chip{flex:0 0 auto;scroll-snap-align:start}
+.cnav{top:86px;width:40px;height:40px}.cnav.start{inset-inline-start:8px}.cnav.end{inset-inline-end:8px}
 .pcard{flex-basis:262px!important}.pcard img{height:164px!important}
 .dock{inset-inline:auto!important;left:50%!important;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom))!important;flex-direction:row!important;gap:6px!important;padding:6px;border-radius:22px;background:var(--hdr);border:1px solid var(--bd);box-shadow:0 18px 40px -16px rgba(15,23,42,.5);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
 .dock .fab{width:52px;height:48px;border-radius:16px;box-shadow:none}.dock-only{display:flex!important}
@@ -139,7 +147,7 @@ html{-webkit-text-size-adjust:100%}
 <script>
 class DCLogic { constructor(p) { this.props = p || {}; } setState(o) { Object.assign(this.state, o); render(); } }
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: 'he', cat: 'all', a11yOpen: false, size: 0, hc: false, gray: false, links: false, font: false, noanim: false, theme: 'light', langOpen: false, cookie: 'banner', ana: false, mkt: false, doc: null, menuOpen: false, chatOpen: false, msgs: [], chatInput: '' }; }
+  constructor(p) { super(p); this.state = { lang: 'he', cat: 'all', a11yOpen: false, size: 0, hc: false, gray: false, links: false, font: false, noanim: false, theme: 'light', langOpen: false, telM: false, telO: false, cookie: 'banner', ana: false, mkt: false, doc: null, menuOpen: false, chatOpen: false, msgs: [], chatInput: '' }; }
   renderVals() {
     const TX = {
       he: {
@@ -183,7 +191,7 @@ class Component extends DCLogic {
         su: ["כלי Desktop, סוכנים ועיבוד אודיו", "פלאגיני VST3 ל-Ableton ולכל DAW", "אתרים, נגנים ואפליקציות ווב", "מערכות ווב בקנה מידה גדול", "ממשקים ואתרים, כולל תמיכה מלאה ב-RTL", "אפליקציות Desktop ל-Windows 11", "הפיכת כלי Python לתוכנה עצמאית ל-Windows", "בניית פלאגינים ומתקיני Setup.exe", "אוטומציה מעל Gmail ושירותי Google", "השקת אתרים על דומיין ייעודי", "ממשקי משתמש מתקדמים ומערכות ניהול", "מסדי נתונים למערכות עסקיות ו-CRM", "עיבוד וניגון אודיו בדפדפן", "תוספים לדפדפן Chrome", "עיבוד והמרה של קבצי וידאו ואודיו", "אוטומציה, סקריפטים ומתקינים", "כלי CLI מהירים ובטוחים", "שרתים ו-API בענן, ללא ניהול שרת"],
         contactT: "בואו נדבר",
         contactP: "אתר, מערכת פרומו, EPK, פלאגין או מערכת לניהול העסק – ספרו לנו מה אתם צריכים, ונחזור אליכם עם הצעה מותאמת.",
-        mobile: "נייד",
+        showNum: "הצגת המספר", prev: "הקודם", next: "הבא", mobile: "נייד",
         office: "משרד",
         fName: "שם מלא",
         fPhone: "טלפון",
@@ -203,14 +211,14 @@ class Component extends DCLogic {
             "העברת מידע: המידע עשוי להישמר אצל ספקי שירות (אחסון, דוא״ל ואנליטיקה) המחויבים לשמירה על סודיות, רק במידה הנדרשת לצורך מתן השירות.",
             "אבטחה ושמירה: אנו נוקטים אמצעי אבטחה סבירים ושומרים את המידע רק לפרק הזמן הנדרש למטרות שלשמן נאסף.",
             "זכויותיך: בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, באפשרותך לעיין במידע עליך, לבקש לתקנו או למחוק אותו, ולבטל הסכמה לעוגיות בכל עת.",
-            "יצירת קשר: Osmo Softwares, טלפון 054-6615619, משרד 04-6777810, דוא״ל rafi.osmo@gmail.com. עדכון אחרון: דצמבר 2026."]],
+            "יצירת קשר: Osmo Softwares, טלפון {M}, משרד {O}, דוא״ל rafi.osmo@gmail.com. עדכון אחרון: דצמבר 2026."]],
           a11y: ["הצהרת נגישות", [
             "Osmo Softwares רואה חשיבות רבה במתן שירות שוויוני לכלל הגולשים, ופועלת להנגשת האתר לאנשים עם מוגבלות בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות ולתקנות הנגישות לשירות (התשע״ג-2013).",
             "האתר מותאם לתקן הישראלי 5568 ולהנחיות WCAG ברמה AA, ונבדק בדפדפנים הנפוצים, במחשב ובנייד.",
             "התאמות שבוצעו: ניווט מלא במקלדת וקישור \"דלג לתוכן\", מבנה כותרות תקין, טקסט חלופי לתמונות, תוויות לשדות הטופס, ניגודיות צבעים תקינה, תמיכה בקוראי מסך, והגדרת שפה וכיוון לכל שפה באתר.",
             "תפריט הנגישות מאפשר: הגדלה והקטנה של הטקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות.",
             "ייתכן שחלקים מסוימים, כמו תוכן מאתרים חיצוניים המקושרים מהאתר, אינם נגישים במלואם. אנו ממשיכים לשפר את הנגישות באופן שוטף.",
-            "רכז הנגישות: רפאל אוסמו, טלפון 054-6615619, דוא״ל rafi.osmo@gmail.com. נשמח לקבל פניות והצעות לשיפור. עדכון אחרון: דצמבר 2026."]],
+            "רכז הנגישות: רפאל אוסמו, טלפון {M}, דוא״ל rafi.osmo@gmail.com. נשמח לקבל פניות והצעות לשיפור. עדכון אחרון: דצמבר 2026."]],
           cookies: ["מדיניות עוגיות", [
             "עוגיות הן קבצי טקסט קטנים שנשמרים בדפדפן ומאפשרים לאתר לזכור את העדפותיך.",
             "עוגיות הכרחיות: נדרשות לפעולה תקינה של האתר, כמו שמירת בחירת השפה, הגדרות הנגישות והסכמתך לעוגיות. הן פעילות תמיד.",
@@ -248,7 +256,7 @@ class Component extends DCLogic {
         pd: ["Projects and units, product catalog and purchase requests – one system for a contractor's entire workflow.", "A second-hand marketplace for INOKIM electric scooters, with new parts and accessories.", "A deterministic, language-neutral code-policy gate that keeps low-quality AI-generated code out of your codebase – Rust, Node and TypeScript, open source.", "A self-hosted AI gateway on Cloudflare Workers – web chat app, CLI and an OpenAI-compatible API, running in your own Cloudflare account.", "A collection of reusable TypeScript packages for building web apps: authentication, billing, search, file uploads and localization.", "A booking and representation agency site for trance artists: roster, release pages and booking form.", "The Tehillat Hashem siddur with full vowel marks and read-aloud – siddurchabad.co.il.", "A full artist website: releases, label, podcast, shows and contact.", "A bilingual digital press kit for promoters, with a downloadable PDF.", "A community website: People. Connections. Community – in final development.", "An Israeli radio player: news, music, religious and regional, in a retro radio design.", "A hub of breaking news and articles from Israel's leading news sites.", "Detects AI-generated tracks from a link or a WAV file.", "A ready kick+bass groove on one MIDI channel, with Yahel Sherman.", "Detects key and BPM, adds them to the file name, and a \"magic wand\" orders your set.", "Finds gigs in Europe, Israel and the Americas and sends outreach.", "A Chrome extension that shows whether a Gmail message was read."],
         stackT: "Technologies",
         su: ["Desktop tools, agents and audio processing", "VST3 plugins for Ableton and any DAW", "Websites, players and web apps", "Large web systems", "Interfaces and websites, including RTL", "Desktop apps for Windows 11", "Turning Python tools into standalone Windows apps", "Building plugins and Setup.exe installers", "Automation on Gmail and Google", "Publishing websites on custom domains", "Advanced user interfaces and admin systems", "Databases for business systems and CRM", "Audio processing and playback in the browser", "Chrome browser extensions", "Video and audio processing and conversion", "Automation, scripts and installers", "Fast, safe command-line tools", "Cloud servers and APIs without managing a server"],
-        contactT: "Let's talk", contactP: "A website, promo system, EPK, plugin or business management system – tell us what you need and we'll get back to you.", mobile: "Mobile", office: "Office",
+        contactT: "Let's talk", contactP: "A website, promo system, EPK, plugin or business management system – tell us what you need and we'll get back to you.", showNum: "Show number", prev: "Previous", next: "Next", mobile: "Mobile", office: "Office",
         fName: "Full name", fPhone: "Phone", fMsg: "What is the project about?", fConsent: "I have read and agree to the privacy policy", fSend: "Send",
         rights: "© 2026 Osmo Softwares · All rights reserved", docLinks: ["Privacy policy", "Accessibility statement", "Cookie policy"],
         ck: { text: "We use cookies to make the site work properly, improve your browsing experience and analyse usage. You can accept all, reject non-essential cookies or choose your settings.", accept: "Accept all", reject: "Essential only", settings: "Settings", save: "Save my choice", nec: "Essential", necD: "Required for the site to work – always on", ana: "Analytics", anaD: "Help us understand how the site is used", mkt: "Marketing", mktD: "Personalised content and advertising", more: "Cookie policy" },
@@ -262,14 +270,14 @@ class Component extends DCLogic {
             "Sharing: information may be stored with service providers (hosting, email and analytics) bound by confidentiality, only as needed to provide the service.",
             "Security and retention: we take reasonable security measures and keep information only as long as needed for the purposes for which it was collected.",
             "Your rights: under Israel's Protection of Privacy Law, 1981, you may access, correct or delete your information and withdraw cookie consent at any time.",
-            "Contact: Osmo Softwares, mobile +972-54-6615619, office +972-4-6777810, email rafi.osmo@gmail.com. Last updated: December 2026."]],
+            "Contact: Osmo Softwares, mobile {MI}, office {OI}, email rafi.osmo@gmail.com. Last updated: December 2026."]],
           a11y: ["Accessibility statement", [
             "Osmo Softwares is committed to equal service for all visitors and works to make this site accessible to people with disabilities, in line with Israel's Equal Rights for Persons with Disabilities Law and its service accessibility regulations (2013).",
             "The site follows Israeli Standard 5568 and the WCAG guidelines at level AA, and is tested on common browsers, desktop and mobile.",
             "Adjustments made: full keyboard navigation and a \"skip to content\" link, a correct heading structure, alternative text for images, labelled form fields, sufficient colour contrast, screen reader support, and the right language and direction for every language on the site.",
             "The accessibility menu lets you enlarge or reduce text, switch to high contrast or grayscale, highlight links, use a readable font and stop animations.",
             "Some parts, such as content on external sites linked from here, may not be fully accessible. We keep improving accessibility on an ongoing basis.",
-            "Accessibility coordinator: Rafael Osmo, +972-54-6615619, email rafi.osmo@gmail.com. We welcome feedback and suggestions. Last updated: December 2026."]],
+            "Accessibility coordinator: Rafael Osmo, {MI}, email rafi.osmo@gmail.com. We welcome feedback and suggestions. Last updated: December 2026."]],
           cookies: ["Cookie policy", [
             "Cookies are small text files stored in your browser that let a site remember your preferences.",
             "Essential cookies: needed for the site to work, such as remembering your language, accessibility settings and cookie choice. Always on.",
@@ -307,7 +315,7 @@ class Component extends DCLogic {
         pd: ["Проекты и квартиры, каталог товаров и заявки на закупку – одна система для всего рабочего процесса подрядчика.", "Площадка подержанных электросамокатов INOKIM с новыми запчастями и аксессуарами.", "Детерминированный, независимый от языка шлюз политики кода, который не пускает некачественный ИИ-код в репозиторий – Rust, Node и TypeScript, открытый код.", "Самостоятельно размещаемый ИИ-шлюз на Cloudflare Workers: веб-чат, CLI и API, совместимый с OpenAI, в вашем аккаунте Cloudflare.", "Набор переиспользуемых TypeScript-пакетов для веб-приложений: аутентификация, биллинг, поиск, загрузка файлов и локализация.", "Сайт агентства букинга для транс-артистов: ростер, страницы релизов и форма бронирования.", "Сидур «Теилат Ашем» с полной огласовкой и озвучиванием – siddurchabad.co.il.", "Полноценный сайт артиста: релизы, лейбл, подкаст, выступления и контакты.", "Двуязычный цифровой пресс-кит для организаторов с PDF для скачивания.", "Сайт сообщества: люди, связи, сообщество – на финальном этапе разработки.", "Израильский радиоплеер: новости, музыка, религия и регионы, в ретро-дизайне.", "Агрегатор срочных новостей и статей с ведущих новостных сайтов Израиля.", "Распознаёт треки, созданные ИИ, по ссылке или WAV-файлу.", "Готовый грув кик+бас на одном MIDI-канале, совместно с Яэлем Шерманом.", "Определяет тональность и BPM, добавляет их в имя файла, а «волшебная палочка» выстраивает сет.", "Ищет выступления в Европе, Израиле и Америке и отправляет предложения.", "Расширение Chrome, показывающее, прочитано ли письмо из Gmail."],
         stackT: "Технологии",
         su: ["Десктоп-инструменты, агенты и обработка звука", "Плагины VST3 для Ableton и любой DAW", "Сайты, плееры и веб-приложения", "Крупные веб-системы", "Интерфейсы и сайты, включая RTL", "Десктоп-приложения для Windows 11", "Превращение Python-инструментов в отдельные программы для Windows", "Сборка плагинов и установщиков Setup.exe", "Автоматизация в Gmail и Google", "Публикация сайтов на собственном домене", "Продвинутые интерфейсы и системы управления", "Базы данных для бизнес-систем и CRM", "Обработка и воспроизведение звука в браузере", "Расширения для браузера Chrome", "Обработка и конвертация видео и аудио", "Автоматизация, скрипты и установщики", "Быстрые и надёжные CLI-инструменты", "Облачные серверы и API без управления сервером"],
-        contactT: "Связаться", contactP: "Сайт, промо-система, EPK, плагин или система управления бизнесом – расскажите, что нужно, и мы свяжемся с вами.", mobile: "Мобильный", office: "Офис",
+        contactT: "Связаться", contactP: "Сайт, промо-система, EPK, плагин или система управления бизнесом – расскажите, что нужно, и мы свяжемся с вами.", showNum: "Показать номер", prev: "Назад", next: "Вперёд", mobile: "Мобильный", office: "Офис",
         fName: "Полное имя", fPhone: "Телефон", fMsg: "О чём проект?", fConsent: "Я прочитал(а) и принимаю политику конфиденциальности", fSend: "Отправить",
         rights: "© 2026 Osmo Softwares · Все права защищены", docLinks: ["Политика конфиденциальности", "Заявление о доступности", "Политика cookie"],
         ck: { text: "Мы используем файлы cookie для корректной работы сайта, улучшения удобства и анализа использования. Вы можете принять все, отклонить необязательные или выбрать настройки.", accept: "Принять все", reject: "Только необходимые", settings: "Настройки", save: "Сохранить выбор", nec: "Необходимые", necD: "Нужны для работы сайта – всегда включены", ana: "Аналитика", anaD: "Помогают понять, как используется сайт", mkt: "Маркетинг", mktD: "Персонализация контента и рекламы", more: "Политика cookie" },
@@ -321,14 +329,14 @@ class Component extends DCLogic {
             "Передача данных: данные могут храниться у поставщиков услуг (хостинг, почта, аналитика), обязанных соблюдать конфиденциальность, – только в необходимом объёме.",
             "Безопасность и хранение: мы принимаем разумные меры защиты и храним данные только столько, сколько нужно для целей их сбора.",
             "Ваши права: согласно израильскому Закону о защите частной жизни 1981 года вы можете получить доступ к своим данным, исправить или удалить их и в любой момент отозвать согласие на cookie.",
-            "Контакты: Osmo Softwares, мобильный +972-54-6615619, офис +972-4-6777810, эл. почта rafi.osmo@gmail.com. Обновлено: декабрь 2026."]],
+            "Контакты: Osmo Softwares, мобильный {MI}, офис {OI}, эл. почта rafi.osmo@gmail.com. Обновлено: декабрь 2026."]],
           a11y: ["Заявление о доступности", [
             "Osmo Softwares стремится обеспечить равный сервис для всех посетителей и делает сайт доступным для людей с инвалидностью в соответствии с израильским законом о равных правах людей с инвалидностью и правилами доступности услуг (2013).",
             "Сайт соответствует израильскому стандарту 5568 и рекомендациям WCAG уровня AA и проверен в популярных браузерах на компьютере и мобильных устройствах.",
             "Что сделано: полная навигация с клавиатуры и ссылка «Перейти к содержанию», корректная структура заголовков, альтернативный текст для изображений, подписи полей формы, достаточный цветовой контраст, поддержка экранных дикторов и правильные язык и направление текста для каждого языка сайта.",
             "Меню доступности позволяет увеличить или уменьшить текст, включить высокий контраст или оттенки серого, выделить ссылки, выбрать читаемый шрифт и остановить анимацию.",
             "Некоторые части, например содержимое внешних сайтов по ссылкам, могут быть доступны не полностью. Мы постоянно улучшаем доступность.",
-            "Координатор по доступности: Рафаэль Осмо, +972-54-6615619, эл. почта rafi.osmo@gmail.com. Будем рады отзывам и предложениям. Обновлено: декабрь 2026."]],
+            "Координатор по доступности: Рафаэль Осмо, {MI}, эл. почта rafi.osmo@gmail.com. Будем рады отзывам и предложениям. Обновлено: декабрь 2026."]],
           cookies: ["Политика cookie", [
             "Файлы cookie – небольшие текстовые файлы, которые сохраняются в браузере и позволяют сайту запоминать ваши настройки.",
             "Необходимые cookie: нужны для работы сайта, например чтобы запомнить язык, настройки доступности и ваш выбор cookie. Всегда включены.",
@@ -366,7 +374,7 @@ class Component extends DCLogic {
         pd: ["إدارة المشاريع والوحدات وكتالوج المنتجات وطلبات الشراء – نظام واحد لكامل سير عمل المقاول.", "سوق للسكوترات الكهربائية المستعملة من INOKIM مع قطع غيار وإكسسوارات جديدة.", "بوابة سياسات كود حتمية ومستقلة عن اللغة تمنع وصول الكود الرديء المولّد بالذكاء الاصطناعي إلى المستودع – Rust وNode وTypeScript، مفتوحة المصدر.", "بوابة ذكاء اصطناعي مستضافة ذاتيًا على Cloudflare Workers – تطبيق محادثة ويب وCLI وواجهة API متوافقة مع OpenAI، في حساب Cloudflare الخاص بكم.", "مجموعة حزم TypeScript قابلة لإعادة الاستخدام لبناء تطبيقات الويب: المصادقة والفوترة والبحث ورفع الملفات والترجمة.", "موقع وكالة حجز وتمثيل لفناني الترانس: قائمة الفنانين وصفحات الإصدارات ونموذج الحجز.", "سيدور «تهلات هشم» بتشكيل كامل وقراءة صوتية – siddurchabad.co.il.", "موقع فنان متكامل: إصدارات وعلامة موسيقية وبودكاست وعروض وتواصل.", "ملف صحفي رقمي ثنائي اللغة لمنظمي العروض مع PDF للتنزيل.", "موقع مجتمعي: أشخاص. علاقات. مجتمع – في المرحلة النهائية من التطوير.", "مشغّل راديو إسرائيلي: أخبار وموسيقى ودين ومحطات محلية بتصميم راديو كلاسيكي.", "مركز للأخبار العاجلة والمقالات من أبرز المواقع الإخبارية في إسرائيل.", "يكشف المقاطع المولَّدة بالذكاء الاصطناعي من رابط أو ملف WAV.", "إيقاع كيك وباص جاهز على قناة MIDI واحدة، بالتعاون مع يهال شيرمان.", "يكتشف المقام وسرعة BPM ويضيفهما إلى اسم الملف، و«العصا السحرية» ترتّب المجموعة.", "يبحث عن عروض في أوروبا وإسرائيل والأمريكتين ويرسل طلبات التواصل.", "إضافة لكروم تُظهر ما إذا كانت رسالة Gmail قد قُرئت."],
         stackT: "التقنيات",
         su: ["أدوات سطح المكتب والوكلاء ومعالجة الصوت", "إضافات VST3 لـ Ableton ولأي DAW", "مواقع ومشغّلات وتطبيقات ويب", "أنظمة ويب كبيرة", "واجهات ومواقع، بما في ذلك RTL", "تطبيقات سطح المكتب لـ Windows 11", "تحويل أدوات Python إلى برامج مستقلة لـ Windows", "بناء الإضافات ومثبّتات Setup.exe", "الأتمتة على Gmail وGoogle", "نشر المواقع على نطاق خاص", "واجهات مستخدم متقدمة وأنظمة إدارة", "قواعد بيانات لأنظمة الأعمال وCRM", "معالجة الصوت وتشغيله في المتصفح", "إضافات لمتصفح كروم", "معالجة وتحويل ملفات الفيديو والصوت", "أتمتة وسكربتات ومثبّتات", "أدوات سطر أوامر سريعة وآمنة", "خوادم وواجهات API سحابية دون إدارة خادم"],
-        contactT: "تواصلوا معنا", contactP: "موقع أو نظام ترويج أو EPK أو إضافة صوتية أو نظام لإدارة الأعمال – أخبرونا بما تحتاجونه وسنعود إليكم.", mobile: "جوال", office: "مكتب",
+        contactT: "تواصلوا معنا", contactP: "موقع أو نظام ترويج أو EPK أو إضافة صوتية أو نظام لإدارة الأعمال – أخبرونا بما تحتاجونه وسنعود إليكم.", showNum: "إظهار الرقم", prev: "السابق", next: "التالي", mobile: "جوال", office: "مكتب",
         fName: "الاسم الكامل", fPhone: "الهاتف", fMsg: "عمّ يدور المشروع؟", fConsent: "قرأت سياسة الخصوصية وأوافق عليها", fSend: "إرسال",
         rights: "© 2026 Osmo Softwares · جميع الحقوق محفوظة", docLinks: ["سياسة الخصوصية", "بيان الإتاحة", "سياسة ملفات تعريف الارتباط"],
         ck: { text: "نستخدم ملفات تعريف الارتباط (Cookies) لضمان عمل الموقع بشكل صحيح وتحسين تجربة التصفح وتحليل الاستخدام. يمكنكم قبول الكل أو رفض غير الضرورية أو اختيار الإعدادات.", accept: "قبول الكل", reject: "الضرورية فقط", settings: "الإعدادات", save: "حفظ الاختيار", nec: "ضرورية", necD: "مطلوبة لعمل الموقع – مفعّلة دائمًا", ana: "إحصائية", anaD: "تساعدنا على فهم كيفية استخدام الموقع", mkt: "تسويقية", mktD: "تخصيص المحتوى والإعلانات", more: "سياسة ملفات تعريف الارتباط" },
@@ -380,14 +388,14 @@ class Component extends DCLogic {
             "مشاركة المعلومات: قد تُحفظ المعلومات لدى مزودي خدمات (الاستضافة والبريد والتحليلات) ملتزمين بالسرية، وبالقدر اللازم فقط.",
             "الأمان والاحتفاظ: نتخذ تدابير أمان معقولة ونحتفظ بالمعلومات فقط للمدة اللازمة لأغراض جمعها.",
             "حقوقكم: وفق قانون حماية الخصوصية الإسرائيلي لعام 1981 يحق لكم الاطلاع على معلوماتكم وتصحيحها أو حذفها وسحب الموافقة على ملفات تعريف الارتباط في أي وقت.",
-            "التواصل: Osmo Softwares، جوال ‎+972-54-6615619، مكتب ‎+972-4-6777810، بريد إلكتروني rafi.osmo@gmail.com. آخر تحديث: ديسمبر 2026."]],
+            "التواصل: Osmo Softwares، جوال ‎{MI}، مكتب ‎{OI}، بريد إلكتروني rafi.osmo@gmail.com. آخر تحديث: ديسمبر 2026."]],
           a11y: ["بيان الإتاحة", [
             "تلتزم Osmo Softwares بتقديم خدمة متساوية لجميع الزوار، وتعمل على إتاحة الموقع للأشخاص ذوي الإعاقة وفق قانون المساواة في الحقوق للأشخاص ذوي الإعاقة وأنظمة إتاحة الخدمات (2013).",
             "يتوافق الموقع مع المعيار الإسرائيلي 5568 وإرشادات WCAG بمستوى AA، وقد جرى فحصه على المتصفحات الشائعة في الحاسوب والهاتف.",
             "التعديلات المنفذة: تنقل كامل بلوحة المفاتيح ورابط «تخطَّ إلى المحتوى»، وبنية عناوين سليمة، ونص بديل للصور، وتسميات لحقول النموذج، وتباين ألوان كافٍ، ودعم قارئات الشاشة، وتحديد اللغة والاتجاه لكل لغة في الموقع.",
             "تتيح قائمة الإتاحة تكبير النص وتصغيره، والتباين العالي، والتدرج الرمادي، وإبراز الروابط، والخط سهل القراءة، وإيقاف الحركة.",
             "قد لا تكون بعض الأجزاء، مثل محتوى المواقع الخارجية المرتبطة، متاحة بالكامل. نواصل تحسين الإتاحة باستمرار.",
-            "منسق الإتاحة: رفائيل أوسمو، ‎+972-54-6615619، بريد إلكتروني rafi.osmo@gmail.com. نرحب بملاحظاتكم واقتراحاتكم. آخر تحديث: ديسمبر 2026."]],
+            "منسق الإتاحة: رفائيل أوسمو، ‎{MI}، بريد إلكتروني rafi.osmo@gmail.com. نرحب بملاحظاتكم واقتراحاتكم. آخر تحديث: ديسمبر 2026."]],
           cookies: ["سياسة ملفات تعريف الارتباط", [
             "ملفات تعريف الارتباط ملفات نصية صغيرة تُحفظ في المتصفح وتتيح للموقع تذكّر تفضيلاتكم.",
             "الملفات الضرورية: لازمة لعمل الموقع، مثل تذكّر اللغة وإعدادات الإتاحة واختياركم بشأن الملفات. مفعّلة دائمًا.",
@@ -425,7 +433,7 @@ class Component extends DCLogic {
         pd: ["Projets et logements, catalogue produits et demandes d'achat – un seul système pour tout le flux de travail de l'entrepreneur.", "Une place de marché de trottinettes électriques INOKIM d'occasion, avec pièces et accessoires neufs.", "Une barrière de règles de code déterministe et indépendante du langage, qui empêche le code IA de mauvaise qualité d'entrer dans votre dépôt – Rust, Node et TypeScript, open source.", "Une passerelle IA auto-hébergée sur Cloudflare Workers – chat web, CLI et API compatible OpenAI, dans votre propre compte Cloudflare.", "Une collection de packages TypeScript réutilisables pour créer des applications web : authentification, facturation, recherche, envoi de fichiers et localisation.", "Un site d'agence de booking pour artistes trance : roster, pages de sorties et formulaire de réservation.", "Le siddour Tehilat Hachem avec vocalisation complète et lecture à voix haute – siddurchabad.co.il.", "Un site d'artiste complet : sorties, label, podcast, dates et contact.", "Un dossier de presse numérique bilingue pour les organisateurs, avec PDF.", "Un site communautaire : des personnes, des liens, une communauté – en phase finale.", "Un lecteur radio israélien : infos, musique, religion et régional, au design rétro.", "Un agrégateur de flashs et d'articles des principaux sites d'info israéliens.", "Détecte les morceaux générés par IA à partir d'un lien ou d'un fichier WAV.", "Un groove kick+basse prêt sur un seul canal MIDI, avec Yahel Sherman.", "Détecte la tonalité et le BPM, les ajoute au nom du fichier, et une « baguette magique » ordonne le set.", "Trouve des dates en Europe, en Israël et aux Amériques et envoie les prises de contact.", "Une extension Chrome qui indique si un e-mail Gmail a été lu."],
         stackT: "Technologies",
         su: ["Outils de bureau, agents et traitement audio", "Plugins VST3 pour Ableton et toute DAW", "Sites, lecteurs et applications web", "Grands systèmes web", "Interfaces et sites, y compris RTL", "Applications de bureau pour Windows 11", "Transformer des outils Python en logiciels Windows autonomes", "Compilation de plugins et d'installateurs Setup.exe", "Automatisation sur Gmail et Google", "Mise en ligne de sites sur un domaine propre", "Interfaces avancées et systèmes de gestion", "Bases de données pour systèmes métier et CRM", "Traitement et lecture audio dans le navigateur", "Extensions pour le navigateur Chrome", "Traitement et conversion vidéo et audio", "Automatisation, scripts et installateurs", "Outils en ligne de commande rapides et sûrs", "Serveurs et API cloud sans gérer de serveur"],
-        contactT: "Parlons-en", contactP: "Site, système de promo, EPK, plugin ou système de gestion d'entreprise – dites-nous ce dont vous avez besoin et nous vous recontacterons.", mobile: "Mobile", office: "Bureau",
+        contactT: "Parlons-en", contactP: "Site, système de promo, EPK, plugin ou système de gestion d'entreprise – dites-nous ce dont vous avez besoin et nous vous recontacterons.", showNum: "Afficher le numéro", prev: "Précédent", next: "Suivant", mobile: "Mobile", office: "Bureau",
         fName: "Nom complet", fPhone: "Téléphone", fMsg: "De quoi parle le projet ?", fConsent: "J'ai lu et j'accepte la politique de confidentialité", fSend: "Envoyer",
         rights: "© 2026 Osmo Softwares · Tous droits réservés", docLinks: ["Politique de confidentialité", "Déclaration d'accessibilité", "Politique de cookies"],
         ck: { text: "Nous utilisons des cookies pour assurer le bon fonctionnement du site, améliorer votre navigation et analyser son utilisation. Vous pouvez tout accepter, refuser les cookies non essentiels ou choisir vos paramètres.", accept: "Tout accepter", reject: "Essentiels uniquement", settings: "Paramètres", save: "Enregistrer mon choix", nec: "Essentiels", necD: "Nécessaires au fonctionnement du site – toujours actifs", ana: "Statistiques", anaD: "Nous aident à comprendre l'usage du site", mkt: "Marketing", mktD: "Contenus et publicités personnalisés", more: "Politique de cookies" },
@@ -439,14 +447,14 @@ class Component extends DCLogic {
             "Partage : les données peuvent être hébergées chez des prestataires (hébergement, e-mail, statistiques) tenus à la confidentialité, uniquement dans la mesure nécessaire.",
             "Sécurité et conservation : nous prenons des mesures de sécurité raisonnables et ne conservons les données que le temps nécessaire aux finalités de leur collecte.",
             "Vos droits : conformément à la loi israélienne de 1981 sur la protection de la vie privée, vous pouvez accéder à vos données, les rectifier ou les supprimer, et retirer votre consentement aux cookies à tout moment.",
-            "Contact : Osmo Softwares, mobile +972-54-6615619, bureau +972-4-6777810, e-mail rafi.osmo@gmail.com. Dernière mise à jour : décembre 2026."]],
+            "Contact : Osmo Softwares, mobile {MI}, bureau {OI}, e-mail rafi.osmo@gmail.com. Dernière mise à jour : décembre 2026."]],
           a11y: ["Déclaration d'accessibilité", [
             "Osmo Softwares s'engage à offrir un service égal à tous les visiteurs et rend ce site accessible aux personnes en situation de handicap, conformément à la loi israélienne sur l'égalité des droits des personnes handicapées et à ses règlements d'accessibilité des services (2013).",
             "Le site suit la norme israélienne 5568 et les recommandations WCAG de niveau AA, et il est testé sur les navigateurs courants, sur ordinateur et mobile.",
             "Adaptations réalisées : navigation complète au clavier et lien « Aller au contenu », structure de titres correcte, texte alternatif pour les images, champs de formulaire étiquetés, contraste des couleurs suffisant, compatibilité avec les lecteurs d'écran, et langue et sens de lecture adaptés à chaque langue du site.",
             "Le menu d'accessibilité permet d'agrandir ou de réduire le texte, d'activer le contraste élevé ou les niveaux de gris, de souligner les liens, d'utiliser une police lisible et d'arrêter les animations.",
             "Certaines parties, comme le contenu des sites externes liés, peuvent ne pas être entièrement accessibles. Nous améliorons l'accessibilité en continu.",
-            "Référent accessibilité : Rafael Osmo, +972-54-6615619, e-mail rafi.osmo@gmail.com. Vos retours et suggestions sont les bienvenus. Dernière mise à jour : décembre 2026."]],
+            "Référent accessibilité : Rafael Osmo, {MI}, e-mail rafi.osmo@gmail.com. Vos retours et suggestions sont les bienvenus. Dernière mise à jour : décembre 2026."]],
           cookies: ["Politique de cookies", [
             "Les cookies sont de petits fichiers texte enregistrés dans votre navigateur qui permettent au site de mémoriser vos préférences.",
             "Cookies essentiels : nécessaires au fonctionnement du site, par exemple pour mémoriser la langue, les réglages d'accessibilité et votre choix de cookies. Toujours actifs.",
@@ -462,40 +470,40 @@ class Component extends DCLogic {
         a: ["בשמחה! ספרו לנו בקצרה על הפרויקט – סוג המערכת, מה חשוב לכם ומתי תרצו לעלות לאוויר. אפשר גם לשלוח את הפרטים ישירות בוואטסאפ ונחזור עם הצעת מחיר.",
           "אנחנו מפתחים אתרים ומערכות ווב, מערכות CRM / ERP לעסקים, מערכות פרומו ו-EPK לאמנים, פלאגיני VST, כלי עזר ל-DJ וסוכנים חכמים מבוססי AI.",
           "משך הפיתוח תלוי בהיקף הפרויקט. אחרי שיחת אפיון קצרה נחזור אליכם עם הערכת זמנים ומחיר מסודרת.",
-          "נשמח לעזור. כתבו כאן את שם הפרויקט ומה צריך לתקן או לשפר, או התקשרו ל-054-6615619.",
-          "אפשר להמשיך איתנו בוואטסאפ, או להתקשר: נייד 054-6615619, משרד 04-6777810."],
+          "נשמח לעזור. כתבו כאן את שם הפרויקט ומה צריך לתקן או לשפר, או התקשרו ל-{M}.",
+          "אפשר להמשיך איתנו בוואטסאפ, או להתקשר: נייד {M}, משרד {O}."],
         thanks: "תודה! ההודעה שלכם מוכנה לשליחה – לחצו על הכפתור והיא תישלח ישירות אלינו בוואטסאפ, ונחזור אליכם בהקדם.", ph: "כתבו הודעה…", send: "שליחה", toWa: "שליחה בוואטסאפ" },
       en: { wa: "Chat on WhatsApp", waMsg: "Hello Osmo Software, I would like a quote for a project", chat: "Customer service chat", title: "Osmo customer service", online: "Here to help", hello: "Hi! How can we help? Pick a topic or write to us.",
         q: ["Request a quote", "What services do you offer?", "How long does development take?", "Support for an existing project", "Talk to a person"],
         a: ["Happy to help! Tell us briefly about the project – the type of system, what matters to you and when you'd like to launch. You can also send the details on WhatsApp and we'll come back with a quote.",
           "We build websites and web systems, CRM / ERP systems for businesses, promo systems and EPKs for artists, VST plugins, DJ tools and AI-powered agents.",
           "Timelines depend on the scope of the project. After a short discovery call we'll send you a clear time and price estimate.",
-          "We're glad to help. Write the project name and what needs fixing or improving here, or call +972-54-6615619.",
-          "You can continue with us on WhatsApp or call: mobile +972-54-6615619, office +972-4-6777810."],
+          "We're glad to help. Write the project name and what needs fixing or improving here, or call {MI}.",
+          "You can continue with us on WhatsApp or call: mobile {MI}, office {OI}."],
         thanks: "Thank you! Your message is ready – tap the button to send it straight to us on WhatsApp, and we'll get back to you soon.", ph: "Type a message…", send: "Send", toWa: "Send on WhatsApp" },
       ru: { wa: "Написать в WhatsApp", waMsg: "Здравствуйте, Osmo Software! Хочу получить расчёт стоимости проекта", chat: "Чат поддержки клиентов", title: "Поддержка Osmo", online: "Готовы помочь", hello: "Здравствуйте! Чем можем помочь? Выберите тему или напишите нам.",
         q: ["Запросить расчёт стоимости", "Какие услуги вы предлагаете?", "Сколько длится разработка?", "Поддержка существующего проекта", "Связаться с менеджером"],
         a: ["С удовольствием! Кратко расскажите о проекте: тип системы, что для вас важно и когда планируете запуск. Можно также отправить детали в WhatsApp – мы пришлём расчёт.",
           "Мы разрабатываем сайты и веб-системы, CRM / ERP для бизнеса, промо-системы и EPK для артистов, VST-плагины, инструменты для DJ и агентов на основе ИИ.",
           "Сроки зависят от объёма проекта. После короткого обсуждения мы пришлём понятную оценку сроков и стоимости.",
-          "Будем рады помочь. Напишите здесь название проекта и что нужно исправить или улучшить, или позвоните: +972-54-6615619.",
-          "Можно продолжить в WhatsApp или позвонить: мобильный +972-54-6615619, офис +972-4-6777810."],
+          "Будем рады помочь. Напишите здесь название проекта и что нужно исправить или улучшить, или позвоните: {MI}.",
+          "Можно продолжить в WhatsApp или позвонить: мобильный {MI}, офис {OI}."],
         thanks: "Спасибо! Сообщение готово – нажмите кнопку, чтобы отправить его нам в WhatsApp, и мы скоро ответим.", ph: "Введите сообщение…", send: "Отправить", toWa: "Отправить в WhatsApp" },
       ar: { wa: "محادثة عبر واتساب", waMsg: "مرحبًا Osmo Software، أرغب في الحصول على عرض سعر لمشروع", chat: "محادثة خدمة العملاء", title: "خدمة عملاء Osmo", online: "جاهزون للمساعدة", hello: "مرحبًا! كيف يمكننا المساعدة؟ اختاروا موضوعًا أو اكتبوا لنا.",
         q: ["طلب عرض سعر", "ما الخدمات التي تقدمونها؟", "كم يستغرق التطوير؟", "دعم لمشروع قائم", "التحدث مع ممثل"],
         a: ["بكل سرور! أخبرونا باختصار عن المشروع: نوع النظام وما يهمكم وموعد الإطلاق المطلوب. يمكنكم أيضًا إرسال التفاصيل عبر واتساب وسنعود إليكم بعرض سعر.",
           "نطوّر مواقع وأنظمة ويب، وأنظمة CRM / ERP للأعمال، وأنظمة ترويج وملفات EPK للفنانين، وإضافات VST، وأدوات للدي جي، ووكلاء أذكياء قائمين على الذكاء الاصطناعي.",
           "تعتمد مدة التطوير على حجم المشروع. بعد مكالمة تخطيط قصيرة سنرسل لكم تقديرًا واضحًا للوقت والسعر.",
-          "يسعدنا المساعدة. اكتبوا هنا اسم المشروع وما يجب إصلاحه أو تحسينه، أو اتصلوا على ‎+972-54-6615619.",
-          "يمكنكم المتابعة معنا عبر واتساب أو الاتصال: جوال ‎+972-54-6615619، مكتب ‎+972-4-6777810."],
+          "يسعدنا المساعدة. اكتبوا هنا اسم المشروع وما يجب إصلاحه أو تحسينه، أو اتصلوا على ‎{MI}.",
+          "يمكنكم المتابعة معنا عبر واتساب أو الاتصال: جوال ‎{MI}، مكتب ‎{OI}."],
         thanks: "شكرًا! رسالتكم جاهزة – اضغطوا على الزر لإرسالها إلينا مباشرة عبر واتساب، وسنعود إليكم قريبًا.", ph: "اكتبوا رسالة…", send: "إرسال", toWa: "إرسال عبر واتساب" },
       fr: { wa: "Discuter sur WhatsApp", waMsg: "Bonjour Osmo Software, je souhaite un devis pour un projet", chat: "Chat service client", title: "Service client Osmo", online: "À votre écoute", hello: "Bonjour ! Comment pouvons-nous vous aider ? Choisissez un sujet ou écrivez-nous.",
         q: ["Demander un devis", "Quels services proposez-vous ?", "Combien de temps dure un développement ?", "Support d'un projet existant", "Parler à un conseiller"],
         a: ["Avec plaisir ! Décrivez brièvement votre projet : le type de système, ce qui compte pour vous et la date de lancement souhaitée. Vous pouvez aussi envoyer les détails sur WhatsApp et nous reviendrons vers vous avec un devis.",
           "Nous développons des sites et systèmes web, des CRM / ERP pour les entreprises, des systèmes de promo et des EPK pour artistes, des plugins VST, des outils DJ et des agents basés sur l'IA.",
           "Les délais dépendent de l'ampleur du projet. Après un court échange de cadrage, nous vous envoyons une estimation claire des délais et du prix.",
-          "Avec plaisir. Indiquez ici le nom du projet et ce qu'il faut corriger ou améliorer, ou appelez le +972-54-6615619.",
-          "Vous pouvez continuer avec nous sur WhatsApp ou appeler : mobile +972-54-6615619, bureau +972-4-6777810."],
+          "Avec plaisir. Indiquez ici le nom du projet et ce qu'il faut corriger ou améliorer, ou appelez le {MI}.",
+          "Vous pouvez continuer avec nous sur WhatsApp ou appeler : mobile {MI}, bureau {OI}."],
         thanks: "Merci ! Votre message est prêt – appuyez sur le bouton pour nous l'envoyer directement sur WhatsApp, et nous vous répondrons rapidement.", ph: "Écrivez un message…", send: "Envoyer", toWa: "Envoyer sur WhatsApp" }
     };
     const lang = this.state.lang, t = TX[lang], S = this.state, set = (o) => this.setState(o);
@@ -556,11 +564,30 @@ class Component extends DCLogic {
     ].map(o => Object.assign(o, { style: optStyle(o.on) }));
     const c = CH[lang];
     const bubble = (me) => me ? 'align-self:flex-end;background:var(--btn);color:#fff;border-color:transparent;border-end-end-radius:6px' : 'align-self:flex-start;border-end-start-radius:6px';
-    const wa = (txt) => 'https://wa.me/972546615619?text=' + encodeURIComponent(txt);
+    const dg = (x) => x.replace(/[A-J]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 17));
+    const fmt = (n, k) => '0' + n.slice(0, k) + '-' + n.slice(k), fmtI = (n, k) => '+972-' + n.slice(0, k) + '-' + n.slice(k);
+    const PM = 'FEGGBFGBJ', PO = 'EGHHHIBA';
+    const fill = (x) => String(x).replace(/\{(MI|OI|M|O)\}/g, (_, k) => '\u2066' + (k === 'M' ? fmt(dg(PM), 2) : k === 'O' ? fmt(dg(PO), 1) : k === 'MI' ? fmtI(dg(PM), 2) : fmtI(dg(PO), 1)).replace(/-/g, '\u2011') + '\u2069');
+    const link = (e, href) => { const a = e && e.target && e.target.closest ? e.target.closest('a') : null; if (a) a.href = href; };
+    const wa = (txt) => 'https://wa.me/972' + dg(PM) + '?text=' + encodeURIComponent(txt);
+    const phones = [{ key: 'telM', label: t.mobile, n: PM, k: 2 }, { key: 'telO', label: t.office, n: PO, k: 1 }].map(p => { const shown = !!S[p.key]; return {
+      label: p.label, shown, hidden: !shown, text: shown ? fmt(dg(p.n), p.k) : '', href: shown ? 'tel:0' + dg(p.n) : '',
+      masked: fmt(dg(p.n), p.k).slice(0, -4) + '\u2022\u2022\u2022\u2022', show: () => set({ [p.key]: true }) }; });
+    const car = (d) => (e) => {
+      const box = e && e.target && e.target.closest ? e.target.closest('.marqw') : null; const tr = box && box.querySelector('.track'); if (!tr) return;
+      const an = tr.getAnimations ? tr.getAnimations()[0] : null;
+      if (!an) { const m = box.querySelector('.marq'); if (m) m.scrollBy({ left: (rtl ? -1 : 1) * d * (tr.scrollWidth / Math.max(1, loop.length)), behavior: 'smooth' }); return; }
+      const dur = 260000, step = dur / (loop.length / 2); let cur = Number(an.currentTime) || 0;
+      let to = (tr._busy ? tr._to : cur) + d * step; if (to < 0) { cur += dur; to += dur; }
+      tr._to = to; tr._busy = true; const tok = tr._tok = (tr._tok || 0) + 1, t0 = performance.now();
+      const tick = (now) => { if (tr._tok !== tok) return; const k = Math.min(1, (now - t0) / 450), ez = 1 - Math.pow(1 - k, 3);
+        try { an.currentTime = cur + (to - cur) * ez; } catch (x) {} if (k < 1) requestAnimationFrame(tick); else tr._busy = false; };
+      requestAnimationFrame(tick);
+    };
     const msgs = [{ me: false, text: c.hello }].concat(S.msgs.map(m => ({ me: m.me, wa: !!m.wa,
-        waHref: wa(m.waText != null ? c.waMsg.split(',')[0] + ',\n' + m.waText : m.waQ != null ? c.waMsg.split(',')[0] + ' – ' + c.q[m.waQ] : c.waMsg),
-        text: m.text != null ? m.text : m.q != null ? c.q[m.q] : m.a != null ? c.a[m.a] : c.thanks })))
-      .map(m => Object.assign(m, { style: bubble(m.me) }));
+        waTxt: (m.waText != null ? c.waMsg.split(',')[0] + ',\n' + m.waText : m.waQ != null ? c.waMsg.split(',')[0] + ' – ' + c.q[m.waQ] : c.waMsg),
+        text: m.text != null ? m.text : m.q != null ? c.q[m.q] : m.a != null ? fill(c.a[m.a]) : c.thanks })))
+      .map(m => Object.assign(m, { style: bubble(m.me), waGo: (e) => link(e, wa(m.waTxt)) }));
     const sendChat = () => { const v = (S.chatInput || '').trim(); if (!v) return; set({ chatInput: '', msgs: S.msgs.concat([{ me: true, text: v }, { me: false, thanks: true, wa: true, waText: v }]) }); };
     const ICONS = {"biz": "M10 3h4v4h-4z M4 17h4v4H4z M16 17h4v4h-4z M12 7v5 M6 17v-3h12v3", "dev": "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16", "web": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18", "vst": "M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4", "desktop": "M4 15v-3a8 8 0 0 1 16 0v3 M4 15h3v6H4z M17 15h3v6h-3z", "ai": "M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"};
     const docKeys = ['privacy', 'a11y', 'cookies'];
@@ -593,11 +620,11 @@ class Component extends DCLogic {
       ckSecond: S.cookie === 'settings' ? () => set({ cookie: 'done' }) : () => set({ cookie: 'settings' }),
       ckSecondLabel: S.cookie === 'settings' ? t.ck.save : t.ck.settings,
       openCookieDoc: () => set({ doc: 'cookies' }),
-      c, waUrl: 'https://wa.me/972546615619?text=' + encodeURIComponent(c.waMsg),
+      c, waGo: (e) => link(e, wa(c.waMsg)), callGo: (e) => link(e, 'tel:0' + dg(PM)), phones, moving, carPrev: car(-1), carNext: car(1),
       chatOpen: S.chatOpen, toggleChat: tg('chatOpen'), msgs, chatInput: S.chatInput, sendChat,
       onChatInput: (e) => set({ chatInput: e.target.value }), onChatKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } },
       quick: c.q.map((label, i) => ({ label, pick: () => set({ msgs: S.msgs.concat([{ me: true, q: i }, { me: false, a: i, wa: true, waQ: i }]) }) })),
-      showDoc: !!doc, docTitle: doc ? doc[0] : '', docBody: doc ? doc[1] : [], closeDoc: () => set({ doc: null })
+      showDoc: !!doc, docTitle: doc ? doc[0] : '', docBody: doc ? doc[1].map(fill) : [], closeDoc: () => set({ doc: null })
     };
   }
 }
@@ -650,18 +677,18 @@ ${(isLight)?`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" 
 <div class="aur" aria-hidden="true" style="width:460px;height:460px;top:80px;inset-inline-end:-60px;background:var(--glow2);animation-delay:-6s"></div>
 <div class="aur" aria-hidden="true" style="width:380px;height:380px;bottom:-140px;inset-inline-start:40%;background:var(--glow3);animation-delay:-11s"></div>
 <div class="gridbg" aria-hidden="true"></div>
-<div class="wrap hero-in" style="padding-bottom:40px">
+<div class="wrap hero-in" style="padding-bottom:28px">
 <div class="hero-grid" style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center">
 <div style="display:flex;flex-direction:column;gap:24px">
 <div dir="ltr" class="pill lat" style="align-self:flex-start"><span class="dot"></span>SOFTWARE &amp; AI STUDIO</div>
-<h1 dir="ltr" class="lat" style="margin:0;font-size:clamp(48px,7.4vw,88px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--tx);text-align:start">OSMO<br><span class="grad">SOFTWARE</span></h1>
+<h1 class="lat" style="margin:0;font-size:clamp(48px,7.4vw,88px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--tx);text-align:start"><span dir="ltr">OSMO</span><br><span dir="ltr" class="grad">SOFTWARE</span></h1>
 <p class="lead" style="font-size:19.5px;color:var(--tx2);max-width:560px">${h(t.heroSub)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
 <a href="#live" class="btn btn-p mag" style="${h(arrowVar)}">${h(t.heroBtn1)} <span class="arr" aria-hidden="true">${h(t.arrow)}</span></a>
 <a href="#contact" class="btn btn-g mag">${h(t.heroBtn2)}</a>
 </div>
 <div class="hstats" style="display:flex;flex-wrap:wrap;gap:22px;margin-top:10px">
-${(heroStats||[]).map((hs)=>`<div style="display:flex;flex-direction:column;gap:2px"><span dir="ltr" class="num" style="font-size:30px;font-weight:700;color:var(--tx);text-align:start">${h(hs.value)}</span><span style="font-size:13.5px;color:var(--mu);max-width:150px;line-height:1.35">${h(hs.label)}</span></div>`).join("")}
+${(heroStats||[]).map((hs)=>`<div style="display:flex;flex-direction:column;gap:2px"><span dir="ltr" class="num" style="align-self:flex-start;font-size:30px;font-weight:700;color:var(--tx)">${h(hs.value)}</span><span style="font-size:13.5px;color:var(--mu);max-width:150px;line-height:1.35">${h(hs.label)}</span></div>`).join("")}
 </div>
 </div>
 <div class="hv" aria-hidden="true">
@@ -674,7 +701,7 @@ ${(heroStats||[]).map((hs)=>`<div style="display:flex;flex-direction:column;gap:
 <div class="stat-chip" style="inset-inline-end:-4%;bottom:6%;animation-delay:-1s"><span class="ico" style="width:38px;height:38px;border-radius:11px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="display:flex;flex-direction:column;line-height:1.2"><b class="num" style="font-size:20px">${h(chipValue)}</b><span style="font-size:12.5px;color:var(--mu)">${h(chipLabel)}</span></span></div>
 </div>
 </div>
-<div class="g3" style="margin-top:84px;grid-template-columns:repeat(6,minmax(0,1fr))" data-svc="1">
+<div class="g3" style="margin-top:56px;grid-template-columns:repeat(6,minmax(0,1fr))" data-svc="1">
 ${(services||[]).map((sv)=>`
 <a href="#projects" data-on="${reg(sv.pick)}" class="card lift" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:22px 14px;color:var(--tx);text-decoration:none">
 <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${h(sv.icon)}"/></svg></span>
@@ -690,13 +717,13 @@ ${(services||[]).map((sv)=>`
 <div class="sec-h" style="margin:0;position:sticky;top:110px"><h2 class="ttl">${h(t.aboutT)}</h2><p class="lead" style="color:var(--tx2)">${h(t.aboutP)}</p></div>
 <div class="g2 keep2">
 ${(stats||[]).map((s)=>`
-<div class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:30px 26px;min-height:150px;justify-content:space-between"><div dir="ltr" class="num grad" style="font-size:58px;font-weight:700;line-height:1;letter-spacing:-.03em;text-align:start">${h(s.value)}</div><div style="font-size:15.5px;font-weight:600;color:var(--mu)">${h(s.label)}</div></div>
+<div class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:30px 26px;min-height:150px;justify-content:space-between"><div style="text-align:start;line-height:1"><span dir="ltr" class="num grad" style="display:inline-block;font-size:58px;font-weight:700;line-height:1;letter-spacing:-.03em">${h(s.value)}</span></div><div style="font-size:15.5px;font-weight:600;color:var(--mu)">${h(s.label)}</div></div>
 `).join("")}
 </div>
 </div>
 </section>
 
-<section id="live" class="sec" style="padding-top:20px">
+<section id="live" class="sec">
 <div class="wrap">
 <div class="sec-h"><h2 class="ttl">${h(t.liveT)}</h2><p class="lead">${h(t.liveP)}</p></div>
 <div style="display:flex;flex-direction:column;gap:20px">
@@ -748,7 +775,7 @@ ${(pr.points||[]).map((pt)=>`<li style="display:flex;gap:12px;align-items:flex-s
 </div>
 </section>
 
-<section id="advantages" class="sec" style="padding-top:40px">
+<section id="advantages" class="sec">
 <div class="wrap">
 <div class="sec-h"><h2 class="ttl">${h(t.advT)}</h2></div>
 <div class="g2">
@@ -759,24 +786,30 @@ ${(adv||[]).map((ad)=>`
 </div>
 </section>
 
-<section id="projects" class="sec" style="padding-top:40px">
+<section id="projects" class="sec">
 <div class="wrap">
 <div class="sec-h"><h2 class="ttl">${h(t.projT)}</h2><p class="lead">${h(t.projP)}</p></div>
 <div class="chips" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
-${(filters||[]).map((fl)=>`<button type="button" class="chip" aria-pressed="${h(fl.on)}" data-on="${reg(fl.pick)}" style="${h(fl.style)}">${h(fl.label)} <span class="num" style="opacity:.65">${h(fl.count)}</span></button>`).join("")}
+${(filters||[]).map((fl)=>`<button type="button" class="chip" aria-pressed="${h(fl.on)}" data-on="${reg(fl.pick)}" style="${h(fl.style)}"><span>${h(fl.label)}</span><span class="num" style="opacity:.65">${h(fl.count)}</span></button>`).join("")}
 </div>
 </div>
+<div class="marqw" style="position:relative">
 <div class="marq" style="overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
-<div class="${h(trackClass)}" style="display:flex;gap:22px;width:max-content;padding:14px 22px 30px">
+<div class="${h(trackClass)}" style="display:flex;gap:22px;width:max-content;padding:14px 0 30px;padding-inline-end:22px">
 ${(loop||[]).map((p)=>`
 <article class="card pcard" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
 <img src="${h(p.img)}" alt="${h(p.name)}" style="width:100%;height:196px;object-fit:cover;display:block;border-radius:15px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 0"><span style="font-size:12.5px;font-weight:700;color:var(--mu)">${h(p.catLabel)}</span><span style="${h(p.badgeStyle)};font-weight:700">${h(p.badge)}</span></div>
-<h3 dir="auto" style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start">${h(p.name)}</h3>
+<h3 style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start"><bdi>${h(p.name)}</bdi></h3>
 <p style="margin:0 8px;font-size:14.5px;line-height:1.55;color:var(--tx2)">${h(p.desc)}</p>
 </article>
 `).join("")}
 </div>
+</div>
+${(moving)?`
+<button type="button" class="cnav start" aria-label="${h(t.prev)}" data-on="${reg(carPrev)}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="cnav end" aria-label="${h(t.next)}" data-on="${reg(carNext)}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+`:""}
 </div>
 </section>
 
@@ -788,8 +821,10 @@ ${(loop||[]).map((p)=>`
 <h2 class="ttl">${h(t.contactT)}</h2>
 <p class="lead" style="color:var(--tx2)">${h(t.contactP)}</p>
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
-<a href="tel:0546615619" class="card lift" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:16px;text-decoration:none"><span style="font-size:15px;font-weight:600;color:var(--mu)">${h(t.mobile)}</span><span dir="ltr" class="num" style="font-size:24px;font-weight:700;color:var(--tx)">054-6615619</span></a>
-<a href="tel:046777810" class="card lift" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:16px;text-decoration:none"><span style="font-size:15px;font-weight:600;color:var(--mu)">${h(t.office)}</span><span dir="ltr" class="num" style="font-size:24px;font-weight:700;color:var(--tx)">04-6777810</span></a>
+${(phones||[]).map((ph)=>`
+${(ph.hidden)?`<button type="button" data-on="${reg(ph.show)}" class="card lift" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:16px;text-decoration:none;width:100%;font:inherit;cursor:pointer;text-align:start;color:var(--tx)"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:3px"><span style="font-size:15px;font-weight:600;color:var(--mu)">${h(ph.label)}</span><span style="font-size:13px;font-weight:700;color:var(--p1)">${h(t.showNum)}</span></span><span dir="ltr" class="num" style="font-size:24px;font-weight:700;color:var(--tx)">${h(ph.masked)}</span></button>`:""}
+${(ph.shown)?`<a href="${h(ph.href)}" class="card lift" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:16px;text-decoration:none"><span style="font-size:15px;font-weight:600;color:var(--mu)">${h(ph.label)}</span><span dir="ltr" class="num" style="font-size:24px;font-weight:700;color:var(--tx)">${h(ph.text)}</span></a>`:""}
+`).join("")}
 </div>
 </div>
 <form aria-label="${h(t.contactT)}" class="g2" style="gap:16px;align-content:start">
@@ -815,15 +850,15 @@ ${(docLinks||[]).map((dl)=>`<button type="button" data-on="${reg(dl.open)}" styl
 </footer>
 </div>
 
-<div dir="${h(t.dir)}" class="dock" style="position:fixed;inset-inline-end:22px;bottom:22px;z-index:47;display:flex;flex-direction:column;gap:10px">
-<a href="tel:0546615619" class="fab dock-only" aria-label="${h(t.mobile)} 054-6615619" style="background:var(--sf2);color:var(--tx)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+<div dir="${h(t.dir)}" class="dock" style="position:fixed;inset-inline-end:22px;bottom:22px;z-index:47;display:flex;flex-direction:row;gap:10px">
+<a href="tel:" class="fab dock-only" aria-label="${h(t.mobile)}" data-on="${reg(callGo)}" style="background:var(--sf2);color:var(--tx)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
 <button type="button" class="fab" aria-label="${h(t.a11y.open)}" aria-expanded="${h(a11yOpen)}" data-on="${reg(toggleA11y)}" style="background:var(--sf2);color:var(--tx);backdrop-filter:blur(14px)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M5 8 L12 9.5 L19 8 M12 9.5 V14 M12 14 L8.5 21 M12 14 L15.5 21"/></svg></button>
-<a href="${h(waUrl)}" target="_blank" rel="noopener" class="fab" aria-label="${h(c.wa)}" title="${h(c.wa)}" style="background:#15803D;border-color:transparent"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5.3 16.2 A8.5 8.5 0 1 1 8 18.8 Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.5-1.6-1.1-2.1-2.1l.8-1-1-2Z" fill="#fff" stroke="none"/></svg></a>
+<a href="https://wa.me/" target="_blank" rel="noopener" class="fab" data-on="${reg(waGo)}" aria-label="${h(c.wa)}" title="${h(c.wa)}" style="background:#15803D;border-color:transparent"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5.3 16.2 A8.5 8.5 0 1 1 8 18.8 Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.5-1.6-1.1-2.1-2.1l.8-1-1-2Z" fill="#fff" stroke="none"/></svg></a>
 <button type="button" class="fab" aria-label="${h(c.chat)}" aria-expanded="${h(chatOpen)}" data-on="${reg(toggleChat)}" style="background:var(--btn);border-color:transparent"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
 </div>
 
 ${(a11yOpen)?`
-<div role="dialog" aria-label="${h(t.a11y.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet" style="position:fixed;inset-inline-end:88px;bottom:22px;z-index:48;width:310px;max-width:calc(100vw - 104px);box-sizing:border-box;padding:18px;font-family:${h(fontStack)}">
+<div role="dialog" aria-label="${h(t.a11y.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet" style="position:fixed;inset-inline-end:22px;bottom:88px;z-index:48;width:310px;max-width:calc(100vw - 44px);box-sizing:border-box;padding:18px;font-family:${h(fontStack)}">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0;font-size:18px">${h(t.a11y.title)}</h2><button type="button" class="ibtn" data-on="${reg(toggleA11y)}" aria-label="${h(t.a11y.close)}" style="width:36px;height:36px">✕</button></div>
 <div class="g2" style="gap:8px">
 ${(a11yOpts||[]).map((o)=>`<button type="button" class="opt" aria-pressed="${h(o.on)}" data-on="${reg(o.act)}" style="${h(o.style)}">${h(o.label)}</button>`).join("")}
@@ -833,7 +868,7 @@ ${(a11yOpts||[]).map((o)=>`<button type="button" class="opt" aria-pressed="${h(o
 `:""}
 
 ${(chatOpen)?`
-<div role="dialog" aria-label="${h(c.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet chatp" style="position:fixed;inset-inline-end:88px;bottom:22px;z-index:48;width:380px;max-width:calc(100vw - 104px);height:560px;max-height:calc(100vh - 44px);display:flex;flex-direction:column;overflow:hidden;font-family:${h(fontStack)}">
+<div role="dialog" aria-label="${h(c.title)}" dir="${h(t.dir)}" lang="${h(lang)}" class="panel sheet chatp" style="position:fixed;inset-inline-end:22px;bottom:88px;z-index:48;width:380px;max-width:calc(100vw - 44px);height:560px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;overflow:hidden;font-family:${h(fontStack)}">
 <div style="display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--btn);color:#fff">
 <span style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
 <div style="flex:1;display:flex;flex-direction:column"><b style="font-size:16px">${h(c.title)}</b><span style="font-size:12.5px;opacity:.9;display:flex;align-items:center;gap:6px"><span class="dot" style="width:7px;height:7px"></span>${h(c.online)}</span></div>
@@ -842,7 +877,7 @@ ${(chatOpen)?`
 <div role="log" aria-live="polite" style="flex:1;overflow:auto;display:flex;flex-direction:column-reverse;padding:16px;background:var(--bg)">
 <div style="display:flex;flex-direction:column;gap:10px">
 ${(msgs||[]).map((m)=>`
-<div class="bub" style="${h(m.style)}">${h(m.text)}${(m.wa)?`<a href="${h(m.waHref)}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:8px;padding:7px 14px;border-radius:999px;background:#15803D;color:#fff;font-weight:700;font-size:14px;text-decoration:none">${h(c.toWa)} ${h(t.arrow)}</a>`:""}</div>
+<div class="bub" style="${h(m.style)}">${h(m.text)}${(m.wa)?`<a href="https://wa.me/" target="_blank" rel="noopener" data-on="${reg(m.waGo)}" style="display:inline-flex;margin-top:8px;padding:7px 14px;border-radius:999px;background:#15803D;color:#fff;font-weight:700;font-size:14px;text-decoration:none">${h(c.toWa)} ${h(t.arrow)}</a>`:""}</div>
 `).join("")}
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
 ${(quick||[]).map((qr)=>`<button type="button" class="chip" data-on="${reg(qr.pick)}" style="min-height:34px;padding:0 12px;font-size:13.5px">${h(qr.label)}</button>`).join("")}
@@ -941,11 +976,15 @@ addEventListener("scroll", () => {
   document.documentElement.classList.toggle("scrolled", scrollY > 20);
   const hero = document.getElementById("top"); if (hero && !RM) hero.style.setProperty("--py", Math.min(scrollY, 900) * .25 + "px");
 }, { passive: true });
+let lastCat = null;
 function render() {
   REG = [];
   const V = comp.renderVals();
   const y = window.scrollY;
+  let keep = null; try { const tr0 = document.querySelector(".track"), a0 = tr0 && tr0.getAnimations && tr0.getAnimations()[0]; if (a0 && lastCat === comp.state.cat) keep = a0.currentTime; } catch (e) {}
+  lastCat = comp.state.cat;
   document.getElementById("app").innerHTML = view(V);
+  try { const tr1 = document.querySelector(".track"), a1 = keep != null && tr1 && tr1.getAnimations && tr1.getAnimations()[0]; if (a1) a1.currentTime = keep; } catch (e) {}
   document.documentElement.lang = V.lang; document.documentElement.dir = V.t.dir; document.documentElement.style.background = V.theme === "dark" ? "#060A14" : "#F6F7FB"; document.querySelector('meta[name=theme-color]') && (document.querySelector('meta[name=theme-color]').content = V.theme === "dark" ? "#060A14" : "#F6F7FB");
   window.scrollTo(0, y);
   enhance();
