@@ -2,7 +2,7 @@
 
 The website of Osmo Software – software & AI studio: websites, artist promo systems, audio plugins and smart business systems.
 
-Live: https://osmosoftwares.co.il
+Live: https://osmosoftware.co.il
 
 - Languages: Hebrew, English, Russian, Arabic, French
 - Accessibility menu, cookie consent, privacy policy and accessibility statement
