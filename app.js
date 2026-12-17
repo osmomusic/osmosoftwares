@@ -85,6 +85,21 @@ class Component extends DCLogic {
     const phones = [{ key: 'telM', label: t.mobile, n: PM, k: 2 }, { key: 'telO', label: t.office, n: PO, k: 1 }].map(p => { const shown = !!S[p.key]; return {
       label: p.label, shown, hidden: !shown, text: shown ? fmt(dg(p.n), p.k) : '', href: shown ? 'tel:0' + dg(p.n) : '',
       masked: fmt(dg(p.n), p.k).slice(0, -4) + '\u2022\u2022\u2022\u2022', show: () => set({ [p.key]: true }) }; });
+    const whSpin = (st, dev) => {
+      const T = 56000, devs = [...st.querySelectorAll('.dev')], sets = devs.map(d => (d.getAnimations ? d.getAnimations().filter(a => a.animationName) : []));
+      const a0 = sets[devs.indexOf(dev)][0]; if (!a0 || !a0.effect) return false;
+      const p = a0.effect.getComputedTiming().progress || 0, dl = (p <= .5 ? -p : 1 - p) * T; if (Math.abs(dl) < T * .03) return false;
+      const all = sets.flat(); let base = all.map(a => Number(a.currentTime) || 0); if (Math.min(...base) + dl < 0) base = base.map(b => b + T);
+      st.style.setProperty('--ps', 'paused'); clearTimeout(st._tm); const tok = st._tok = (st._tok || 0) + 1, t0 = performance.now();
+      const step = (now) => { if (st._tok !== tok) return; const k = Math.min(1, (now - t0) / 900), ez = 1 - Math.pow(1 - k, 3); all.forEach((a, i) => { a.currentTime = base[i] + dl * ez; });
+        if (k < 1) requestAnimationFrame(step); else st._tm = setTimeout(() => st.style.removeProperty('--ps'), 4500); };
+      requestAnimationFrame(step); return true;
+    };
+    const whTap = (e) => {
+      const dev = e && e.target && e.target.closest ? e.target.closest('.dev') : null, st = dev && dev.closest('.stage'); if (!st) return;
+      if ((st._drag && Date.now() - st._drag < 400) || whSpin(st, dev)) { e.preventDefault(); return; }
+      if (dev.classList.contains('d5')) set({ cat: 'biz' });
+    };
     const car = (d) => (e) => {
       const box = e && e.target && e.target.closest ? e.target.closest('.marqw') : null; const tr = box && box.querySelector('.track'); if (!tr) return;
       const an = tr.getAnimations ? tr.getAnimations()[0] : null;
@@ -125,7 +140,7 @@ class Component extends DCLogic {
       projTitle: isHome ? t.projT : t.divProjT, pageTitle: isHome ? '' : t.divs[di][0] + ' | Osmo Software',
       dp: (function (d, pg) { return { kicker: t.divK + ' 0' + (di + 1), name: d[0], lead: pg.lead, grid: pg.svc.length === 4 ? 'g2' : 'g3',
         svc: pg.svc.map((x, i) => ({ n: '0' + (i + 1), a: x[0], b: x[1] })), hasClients: !!pg.clients, expT: pg.expT || '', expP: pg.expP || '', clients: pg.clients || [] }; })(t.divs[di], t.divPg[di]),
-      dvBm: t.pn[2], dvSid: t.pn[7], dvEpk: t.pn[9],
+      dvBm: t.pn[2], dvSid: t.pn[7], dvEpk: t.pn[9], dvKab: t.pn[0], dvXer: t.pn[10], dvRaf: t.pn[8], whTap,
       divisions: t.divs.map((d, i) => ({ name: d[0], desc: d[1], points: d[2], kicker: t.divK + ' 0' + (i + 1), url: DIVK[i] + '.html', open: go(DIVK[i]),
         icon: [ICONS.ai, 'M4 5h16v11H4z M9 20h6 M12 16v4 M7 9h5 M7 12h8', 'M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'][i],
         links: [['ai'], ['biz', 'web', 'dev'], ['vst', 'desktop', '#promo']][i].map(k => k[0] === '#' ? { href: k, label: t.nav[2], pick: () => {} } : { href: '#projects', label: t.cats[k], pick: () => set({ cat: k }) }) })),
@@ -223,12 +238,14 @@ ${(heroStats||[]).map((hs)=>`<div style="display:flex;flex-direction:column;gap:
 </div>
 <div class="hv">
 <div class="stage" aria-hidden="true">
-<a class="dev lap d1" href="https://barmizvah.net/" target="_blank" rel="noopener" tabindex="-1" title="${h(dvBm)}"><span class="scr"><img src="images/t_barmitzvah.webp" width="840" height="525" decoding="async" alt=""></span><span class="base"></span></a>
-<a class="dev lap d2" href="https://reversalagency.com" target="_blank" rel="noopener" tabindex="-1" title="Reversal Agency"><span class="scr"><img src="images/t_reversal.webp" width="600" height="375" loading="lazy" decoding="async" alt=""></span><span class="base"></span></a>
-<a class="dev ph d3" href="https://siddurchabad.co.il" target="_blank" rel="noopener" tabindex="-1" title="${h(dvSid)}"><img src="images/shot_siddur.webp" width="260" height="563" loading="lazy" decoding="async" alt=""></a>
-<a class="dev tab d4" href="https://www.rafaelosmo.com/epk/" target="_blank" rel="noopener" tabindex="-1" title="${h(dvEpk)}"><img src="images/t_epk.webp" width="480" height="300" loading="lazy" decoding="async" alt=""></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev lap d1" href="https://barmizvah.net/" target="_blank" rel="noopener" tabindex="-1" title="${h(dvBm)}"><span class="scr"><img src="images/t_barmitzvah.webp" width="760" height="475" decoding="async" alt=""></span><span class="base"></span></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev lap d2" href="https://reversalagency.com" target="_blank" rel="noopener" tabindex="-1" title="Reversal Agency"><span class="scr"><img src="images/t_reversal.webp" width="620" height="388" loading="lazy" decoding="async" alt=""></span><span class="base"></span></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev ph d3" href="https://siddurchabad.co.il" target="_blank" rel="noopener" tabindex="-1" title="${h(dvSid)}"><img src="images/shot_siddur.webp" width="260" height="563" loading="lazy" decoding="async" alt=""></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev tab d4" href="https://www.rafaelosmo.com/epk/" target="_blank" rel="noopener" tabindex="-1" title="${h(dvEpk)}"><img src="images/t_epk.webp" width="480" height="300" loading="lazy" decoding="async" alt=""></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev mon d5" href="#projects" tabindex="-1" title="${h(dvKab)}"><span class="scr"><img src="images/t_kablan.webp" width="540" height="338" loading="lazy" decoding="async" alt=""></span><span class="neck"></span><span class="foot"></span></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev ph d6" href="https://xeroxmusic.com/" target="_blank" rel="noopener" tabindex="-1" title="${h(dvXer)}"><img src="images/m_xerox.webp" width="240" height="519" loading="lazy" decoding="async" alt=""></a>
+<a draggable="false" data-on="${reg(whTap)}" class="dev brw d7" href="https://www.rafaelosmo.com/" target="_blank" rel="noopener" tabindex="-1" title="${h(dvRaf)}"><span class="bar2"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span><img src="images/t_rafael.webp" width="540" height="338" loading="lazy" decoding="async" alt=""></a>
 </div>
-<div class="stat-chip" aria-hidden="true" style="inset-inline-end:-3%;top:-2%;animation-delay:-1s"><span class="ico" style="width:38px;height:38px;border-radius:11px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="display:flex;flex-direction:column;line-height:1.2"><b class="num" style="font-size:20px">${h(chipValue)}</b><span style="font-size:12.5px;color:var(--mu)">${h(chipLabel)}</span></span></div>
 </div>
 </div>
 <div id="divisions" style="margin-top:52px;scroll-margin-top:96px;content-visibility:auto;contain-intrinsic-size:auto 900px">
@@ -644,12 +661,24 @@ const prog = document.createElement("div"); prog.id = "sprog"; document.body.app
 addEventListener("scroll", () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.setProperty("--sp", (h > 0 ? scrollY / h * 100 : 0) + "%"); }, { passive: true });
 document.addEventListener("click", (e) => { if (comp.state.langOpen && !e.target.closest(".lmenu") && !e.target.closest('[aria-haspopup="true"]')) comp.setState({ langOpen: false }); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && comp.state.langOpen) comp.setState({ langOpen: false }); });
+{ let W = null; const T = 56000, anims = (st) => [...st.querySelectorAll(".dev")].flatMap((d) => d.getAnimations().filter((a) => a.animationName));
+  addEventListener("pointerdown", (e) => { const st = e.target.closest && e.target.closest(".stage"); if (!st || (e.pointerType === "mouse" && e.button)) return; const all = anims(st); if (!all.length) return;
+    W = { st, all, x: e.clientX, w: st.clientWidth || 1, base: null, on: false }; }, { passive: true });
+  addEventListener("pointermove", (e) => { if (!W) return; const dx = e.clientX - W.x; if (!W.on) { if (Math.abs(dx) < 8) return; W.on = true; W.x = e.clientX; W.st._tok = (W.st._tok || 0) + 1; clearTimeout(W.st._tm); W.st.style.setProperty("--ps", "paused"); W.base = W.all.map((a) => (Number(a.currentTime) || 0) + T); return; }
+    W.all.forEach((a, i) => { a.currentTime = W.base[i] + dx / W.w * T * .5; }); }, { passive: true });
+  const end = () => { const w = W; W = null; if (!w || !w.on) return; const st = w.st; st._drag = Date.now(); let best = null, bd = 9;
+    st.querySelectorAll(".dev").forEach((d) => { const a = d.getAnimations().filter((x) => x.animationName)[0]; if (!a) return; const p = a.effect.getComputedTiming().progress || 0, dl = p <= .5 ? -p : 1 - p; if (Math.abs(dl) < Math.abs(bd)) { bd = dl; best = d; } });
+    const base = w.all.map((a) => Number(a.currentTime) || 0), tok = st._tok = (st._tok || 0) + 1, t0 = performance.now(), dl = bd * T;
+    const step = (now) => { if (st._tok !== tok) return; const k = Math.min(1, (now - t0) / 500), ez = 1 - Math.pow(1 - k, 3); w.all.forEach((a, i) => { a.currentTime = base[i] + dl * ez; });
+      if (k < 1) requestAnimationFrame(step); else st._tm = setTimeout(() => st.style.removeProperty("--ps"), 4500); };
+    if (best) requestAnimationFrame(step); };
+  addEventListener("pointerup", end, { passive: true }); addEventListener("pointercancel", end, { passive: true }); }
 if (!RM && matchMedia("(pointer: fine)").matches) addEventListener("mousemove", (e) => {
   const hv = document.querySelector(".hv"); if (!hv || comp.state.noanim) return; const r = hv.getBoundingClientRect();
   if (e.clientY > r.bottom + 200) return; const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
   const w = hv.querySelector(".win"); if (w) { w.style.setProperty("--ry", (px * 14 - 6).toFixed(2) + "deg"); w.style.setProperty("--rx", (-py * 10 + 3).toFixed(2) + "deg"); }
-  hv.querySelectorAll(".dev,.stat-chip").forEach((f, i) => { f.style.translate = `${(px * (i + 1) * 14).toFixed(1)}px ${(py * (i + 1) * 12).toFixed(1)}px`; });
+  hv.querySelectorAll(".stat-chip").forEach((f, i) => { f.style.translate = `${(px * (i + 1) * 14).toFixed(1)}px ${(py * (i + 1) * 12).toFixed(1)}px`; });
 }, { passive: true });
-addEventListener("popstate", () => { comp.setState({ page: pageFromUrl(), menuOpen: false, cat: "all" }); const el = location.hash.length > 1 ? document.querySelector(location.hash) : null; if (el) el.scrollIntoView(); else scrollTo(0, 0); });
+addEventListener("popstate", () => { const pg = pageFromUrl(); if (pg === comp.state.page) return; comp.setState({ page: pg, menuOpen: false, cat: "all" }); const el = location.hash.length > 1 ? document.querySelector(location.hash) : null; if (el) el.scrollIntoView(); else scrollTo(0, 0); });
 const isPre = () => { const s = comp.state, a = document.getElementById("app"); return !!a.firstElementChild && s.lang === "he" && s.theme === "light" && s.cookie === "banner" && !s.size && !s.hc && !s.gray && !s.links && !s.font && !s.noanim; };
 setTimeout(() => { if (isPre()) hydrateFast(); else render(); if (location.hash.length > 1) { try { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } catch (e) {} } }, 0);
