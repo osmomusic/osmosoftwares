@@ -71,7 +71,7 @@ html.dk .th,.th[data-theme=dark]{--bg:#060A14;--bg2:#0B1222;--sf:rgba(18,25,43,.
 .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--bd);background:var(--sf)}.bar i{width:10px;height:10px;border-radius:50%;display:block}
 .flt{position:absolute;border-radius:18px;overflow:hidden;border:1px solid var(--bd2);box-shadow:0 30px 60px -24px rgba(15,23,42,.6);animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-14px)}}
 .stage{position:relative;aspect-ratio:1/.86;margin-inline-start:8%;container-type:inline-size;isolation:isolate;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.dev{position:absolute;left:50%;top:50%;display:block;will-change:transform;animation:orb 56s linear infinite,orbz 56s linear infinite;animation-delay:calc(var(--i)*-8s);animation-play-state:var(--ps,running);transition:filter .35s;-webkit-tap-highlight-color:transparent}
+.dev{position:absolute;left:50%;top:50%;display:block;will-change:transform;animation:orb 56s linear infinite,orbz 56s linear infinite;animation-delay:calc(var(--i)*-7s);animation-play-state:var(--ps,running);transition:filter .35s;-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.stage:hover{--ps:paused}}
 .dev:hover{filter:drop-shadow(0 0 20px rgba(99,102,241,.6))}
 @keyframes orb{0%{transform:translate(calc(-50% + 0cqw),calc(-50% + 15cqw)) rotate(0deg) scale(1)}2.5%{transform:translate(calc(-50% + 4.85cqw),calc(-50% + 15.21cqw)) rotate(0.8deg) scale(1)}5%{transform:translate(calc(-50% + 9.58cqw),calc(-50% + 14.73cqw)) rotate(1.16deg) scale(0.98)}7.5%{transform:translate(calc(-50% + 14.07cqw),calc(-50% + 13.47cqw)) rotate(1.17deg) scale(0.96)}10%{transform:translate(calc(-50% + 18.22cqw),calc(-50% + 11.46cqw)) rotate(1.03deg) scale(0.93)}12.5%{transform:translate(calc(-50% + 21.92cqw),calc(-50% + 8.85cqw)) rotate(0.98deg) scale(0.89)}15%{transform:translate(calc(-50% + 25.08cqw),calc(-50% + 5.87cqw)) rotate(1.21deg) scale(0.85)}17.5%{transform:translate(calc(-50% + 27.62cqw),calc(-50% + 2.77cqw)) rotate(1.79deg) scale(0.8)}20%{transform:translate(calc(-50% + 29.48cqw),calc(-50% + -0.27cqw)) rotate(2.6deg) scale(0.75)}22.5%{transform:translate(calc(-50% + 30.62cqw),calc(-50% + -3.19cqw)) rotate(3.42deg) scale(0.7)}25%{transform:translate(calc(-50% + 31cqw),calc(-50% + -6cqw)) rotate(4deg) scale(0.65)}27.5%{transform:translate(calc(-50% + 30.62cqw),calc(-50% + -8.81cqw)) rotate(4.12deg) scale(0.6)}30%{transform:translate(calc(-50% + 29.48cqw),calc(-50% + -11.73cqw)) rotate(3.73deg) scale(0.56)}32.5%{transform:translate(calc(-50% + 27.62cqw),calc(-50% + -14.77cqw)) rotate(2.92deg) scale(0.52)}35%{transform:translate(calc(-50% + 25.08cqw),calc(-50% + -17.87cqw)) rotate(1.91deg) scale(0.48)}37.5%{transform:translate(calc(-50% + 21.92cqw),calc(-50% + -20.85cqw)) rotate(0.98deg) scale(0.45)}40%{transform:translate(calc(-50% + 18.22cqw),calc(-50% + -23.46cqw)) rotate(0.33deg) scale(0.43)}42.5%{transform:translate(calc(-50% + 14.07cqw),calc(-50% + -25.47cqw)) rotate(0.04deg) scale(0.42)}45%{transform:translate(calc(-50% + 9.58cqw),calc(-50% + -26.73cqw)) rotate(0.03deg) scale(0.41)}47.5%{transform:translate(calc(-50% + 4.85cqw),calc(-50% + -27.21cqw)) rotate(0.1deg) scale(0.4)}50%{transform:translate(calc(-50% + 0cqw),calc(-50% + -27cqw)) rotate(0deg) scale(0.4)}52.5%{transform:translate(calc(-50% + -4.85cqw),calc(-50% + -26.27cqw)) rotate(-0.45deg) scale(0.4)}55%{transform:translate(calc(-50% + -9.58cqw),calc(-50% + -25.21cqw)) rotate(-1.31deg) scale(0.41)}57.5%{transform:translate(calc(-50% + -14.07cqw),calc(-50% + -23.95cqw)) rotate(-2.46deg) scale(0.42)}60%{transform:translate(calc(-50% + -18.22cqw),calc(-50% + -22.52cqw)) rotate(-3.68deg) scale(0.43)}62.5%{transform:translate(calc(-50% + -21.92cqw),calc(-50% + -20.85cqw)) rotate(-4.68deg) scale(0.45)}65%{transform:translate(calc(-50% + -25.08cqw),calc(-50% + -18.81cqw)) rotate(-5.26deg) scale(0.48)}67.5%{transform:translate(calc(-50% + -27.62cqw),calc(-50% + -16.29cqw)) rotate(-5.34deg) scale(0.52)}70%{transform:translate(calc(-50% + -29.48cqw),calc(-50% + -13.25cqw)) rotate(-5.01deg) scale(0.56)}72.5%{transform:translate(calc(-50% + -30.62cqw),calc(-50% + -9.76cqw)) rotate(-4.48deg) scale(0.6)}75%{transform:translate(calc(-50% + -31cqw),calc(-50% + -6cqw)) rotate(-4deg) scale(0.65)}77.5%{transform:translate(calc(-50% + -30.62cqw),calc(-50% + -2.24cqw)) rotate(-3.78deg) scale(0.7)}80%{transform:translate(calc(-50% + -29.48cqw),calc(-50% + 1.25cqw)) rotate(-3.88deg) scale(0.75)}82.5%{transform:translate(calc(-50% + -27.62cqw),calc(-50% + 4.29cqw)) rotate(-4.21deg) scale(0.8)}85%{transform:translate(calc(-50% + -25.08cqw),calc(-50% + 6.81cqw)) rotate(-4.56deg) scale(0.85)}87.5%{transform:translate(calc(-50% + -21.92cqw),calc(-50% + 8.85cqw)) rotate(-4.68deg) scale(0.89)}90%{transform:translate(calc(-50% + -18.22cqw),calc(-50% + 10.52cqw)) rotate(-4.37deg) scale(0.93)}92.5%{transform:translate(calc(-50% + -14.07cqw),calc(-50% + 11.95cqw)) rotate(-3.59deg) scale(0.96)}95%{transform:translate(calc(-50% + -9.58cqw),calc(-50% + 13.21cqw)) rotate(-2.44deg) scale(0.98)}97.5%{transform:translate(calc(-50% + -4.85cqw),calc(-50% + 14.27cqw)) rotate(-1.15deg) scale(1)}100%{transform:translate(calc(-50% + 0cqw),calc(-50% + 15cqw)) rotate(0deg) scale(1)}}
@@ -92,7 +92,7 @@ html.dk .th,.th[data-theme=dark]{--bg:#060A14;--bg2:#0B1222;--sf:rgba(18,25,43,.
 .brw .bar2{display:flex;gap:4px;padding:6px 9px;background:var(--bg2)}.brw .bar2 i{display:block;width:6px;height:6px;border-radius:50%}
 .brw img{aspect-ratio:16/10}
 .lap{width:50%}.mon,.brw{width:44%}.ph{width:19%}.tab{width:40%}
-.d1{--i:0;transform:translate(calc(-50% + 0cqw),calc(-50% + 15cqw)) rotate(0deg) scale(1);z-index:1000}.d6{--i:1;transform:translate(calc(-50% + 24.24cqw),calc(-50% + 6.75cqw)) rotate(1.11deg) scale(0.86);z-index:812}.d5{--i:2;transform:translate(calc(-50% + 30.22cqw),calc(-50% + -10.05cqw)) rotate(4.02deg) scale(0.58);z-index:389}.d4{--i:3;transform:translate(calc(-50% + 13.45cqw),calc(-50% + -25.7cqw)) rotate(0.02deg) scale(0.41);z-index:50}.d2{--i:4;transform:translate(calc(-50% + -13.45cqw),calc(-50% + -24.14cqw)) rotate(-2.29deg) scale(0.41);z-index:50}.d3{--i:5;transform:translate(calc(-50% + -30.22cqw),calc(-50% + -11.3cqw)) rotate(-4.71deg) scale(0.58);z-index:389}.d7{--i:6;transform:translate(calc(-50% + -24.24cqw),calc(-50% + 7.44cqw)) rotate(-4.63deg) scale(0.86);z-index:812}
+.d1{--i:0;transform:translate(calc(-50% + 0cqw),calc(-50% + 15cqw)) rotate(0deg) scale(1);z-index:1000}.d6{--i:1;transform:translate(calc(-50% + 21.92cqw),calc(-50% + 8.85cqw)) rotate(0.98deg) scale(0.89);z-index:854}.d5{--i:2;transform:translate(calc(-50% + 31cqw),calc(-50% + -6cqw)) rotate(4deg) scale(0.65);z-index:500}.d4{--i:3;transform:translate(calc(-50% + 21.92cqw),calc(-50% + -20.85cqw)) rotate(0.98deg) scale(0.45);z-index:146}.d2{--i:4;transform:translate(calc(-50% + 0cqw),calc(-50% + -27cqw)) rotate(0deg) scale(0.4);z-index:0}.d3{--i:5;transform:translate(calc(-50% + -21.92cqw),calc(-50% + -20.85cqw)) rotate(-4.68deg) scale(0.45);z-index:146}.d7{--i:6;transform:translate(calc(-50% + -31cqw),calc(-50% + -6cqw)) rotate(-4deg) scale(0.65);z-index:500}.d8{--i:7;transform:translate(calc(-50% + -21.92cqw),calc(-50% + 8.85cqw)) rotate(-4.68deg) scale(0.89);z-index:854}
 .stat-chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--sf2);border:1px solid var(--bd);box-shadow:var(--sh2);backdrop-filter:blur(16px);animation:bob 6s ease-in-out infinite}
 .track{animation:marqR 260s linear infinite}.track.ltr{animation-name:marqL}.marq:hover .track,.marq:focus-within .track{animation-play-state:paused}.na .track,.track.still{animation:none!important}
 @keyframes marqR{from{transform:translateX(0)}to{transform:translateX(50%)}}@keyframes marqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -270,7 +270,7 @@ html{-webkit-text-size-adjust:100%}
 </ul>
 </a>
 
-<div class="g3">
+<div class="g2">
 
 
 <a href="https://www.rafaelosmo.com/" target="_blank" rel="noopener" class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:var(--tx);text-decoration:none">
@@ -283,6 +283,10 @@ html{-webkit-text-size-adjust:100%}
 
 <a href="https://xeroxmusic.com/" target="_blank" rel="noopener" class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:var(--tx);text-decoration:none">
 <h3 style="margin:0;font-size:22px;font-weight:800">Xerox – האתר הרשמי</h3><p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--tx2);flex-grow:1">אתר רשמי ו-EPK לאמן הפסיטראנס Xerox: ביוגרפיה, ריליסים, סטים להאזנה, פרטי בוקינג ו-Press Kit להורדה – באנגלית ובעברית.</p><span style="color:var(--p1);font-weight:700;font-size:15px">לכניסה לאתר ←</span>
+</a>
+
+<a href="https://l-run.com/" target="_blank" rel="noopener" class="card lift" style="display:flex;flex-direction:column;gap:10px;padding:26px;color:var(--tx);text-decoration:none">
+<h3 style="margin:0;font-size:22px;font-weight:800">L-Run – האתר הרשמי</h3><p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--tx2);flex-grow:1">אתר רשמי ו-EPK לאמן הטראנס והמלודיק טכנו L-Run: סט חי מבאלי, ריליסים אחרונים, ביוגרפיה, מדיה להאזנה וטופס להזמנת הופעה – הכול בעמוד אחד ממוקד.</p><span style="color:var(--p1);font-weight:700;font-size:15px">לכניסה לאתר ←</span>
 </a>
 
 </div>
@@ -361,6 +365,13 @@ html{-webkit-text-size-adjust:100%}
 </article>
 
 <article class="card pcard" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
+<img src="images/lrun.webp" width="640" height="427" loading="lazy" decoding="async" alt="L-RUN – האתר הרשמי" style="width:100%;height:196px;object-fit:cover;display:block;border-radius:15px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 0"><span style="font-size:12.5px;font-weight:700;color:var(--mu)">אתרים</span><span style="padding:3px 10px;border-radius:999px;font-size:12.5px;background:var(--okbg);color:var(--ok);font-weight:700">באוויר</span></div>
+<h3 style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start"><bdi>L-RUN – האתר הרשמי</bdi></h3>
+<p style="margin:0 8px;font-size:14.5px;line-height:1.55;color:var(--tx2)">אתר רשמי ו-EPK לאמן הטראנס והמלודיק טכנו L-Run: סט חי מבאלי, ריליסים אחרונים, ביוגרפיה, מדיה להאזנה וטופס להזמנת הופעה – הכול בעמוד אחד ממוקד.</p>
+</article>
+
+<article class="card pcard" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
 <img src="images/dualcore.webp" width="640" height="427" loading="lazy" decoding="async" alt="DUALCORE AUDIO" style="width:100%;height:196px;object-fit:cover;display:block;border-radius:15px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 0"><span style="font-size:12.5px;font-weight:700;color:var(--mu)">VST PLUGINS</span><span style="padding:3px 10px;border-radius:999px;font-size:12.5px;background:var(--warnbg);color:var(--warn);font-weight:700">בפיתוח</span></div>
 <h3 style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start"><bdi>DUALCORE AUDIO</bdi></h3>
@@ -414,6 +425,13 @@ html{-webkit-text-size-adjust:100%}
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 0"><span style="font-size:12.5px;font-weight:700;color:var(--mu)">אתרים</span><span style="padding:3px 10px;border-radius:999px;font-size:12.5px;background:var(--okbg);color:var(--ok);font-weight:700">באוויר</span></div>
 <h3 style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start"><bdi>XEROX – האתר הרשמי</bdi></h3>
 <p style="margin:0 8px;font-size:14.5px;line-height:1.55;color:var(--tx2)">אתר רשמי ו-EPK לאמן הפסיטראנס Xerox: ביוגרפיה, ריליסים, סטים להאזנה, פרטי בוקינג ו-Press Kit להורדה – באנגלית ובעברית.</p>
+</article>
+
+<article class="card pcard" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
+<img src="images/lrun.webp" width="640" height="427" loading="lazy" decoding="async" alt="L-RUN – האתר הרשמי" style="width:100%;height:196px;object-fit:cover;display:block;border-radius:15px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 0"><span style="font-size:12.5px;font-weight:700;color:var(--mu)">אתרים</span><span style="padding:3px 10px;border-radius:999px;font-size:12.5px;background:var(--okbg);color:var(--ok);font-weight:700">באוויר</span></div>
+<h3 style="margin:0 8px;font-size:18.5px;font-weight:800;line-height:1.25;color:var(--tx);text-align:start"><bdi>L-RUN – האתר הרשמי</bdi></h3>
+<p style="margin:0 8px;font-size:14.5px;line-height:1.55;color:var(--tx2)">אתר רשמי ו-EPK לאמן הטראנס והמלודיק טכנו L-Run: סט חי מבאלי, ריליסים אחרונים, ביוגרפיה, מדיה להאזנה וטופס להזמנת הופעה – הכול בעמוד אחד ממוקד.</p>
 </article>
 
 <article class="card pcard" style="flex:0 0 310px;display:flex;flex-direction:column;gap:10px;padding:10px 10px 20px;overflow:hidden">
@@ -520,6 +538,6 @@ html{-webkit-text-size-adjust:100%}
 
 </div>
 </div>
-<script defer src="app.js?v=fbdf085e69"></script>
+<script defer src="app.js?v=5c9f3b047d"></script>
 </body>
 </html>
